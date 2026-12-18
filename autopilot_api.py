@@ -117,3 +117,29 @@ def api_autopilot_video_download(slug):
         return jsonify({"error": "Not found."}), 404
     return send_file(path, as_attachment=request.args.get("download") == "1", download_name=f"{slug}.mp4",
                      conditional=True)
+
+
+# ---------- channel playbooks (playbook.py): study the reference channels, learn from our own results ----------
+
+@bp.route("/api/playbooks")
+def api_playbooks():
+    import playbook
+
+    out = []
+    for name in playbook.all_channels():
+        learned = playbook.load_learned(name)
+        out.append({"channel": name, "guide": playbook.guide(name), "lessons": learned.get("lessons", [])[-12:],
+                    "measured": learned.get("measured", {}), "last_learned": learned.get("last_learned")})
+    return jsonify({"playbooks": out, "job": playbook.status()})
+
+
+@bp.route("/api/playbooks/<action>", methods=["POST"])
+def api_playbooks_action(action):
+    import playbook
+
+    channel = str((request.get_json(silent=True) or {}).get("channel") or "").strip()
+    if action not in ("study", "learn") or channel not in playbook.all_channels():
+        return jsonify({"error": "Pick study or learn and one of: " + ", ".join(playbook.all_channels())}), 400
+    if not playbook.start(action, channel):
+        return jsonify({"error": "A playbook job is already running."}), 409
+    return jsonify(playbook.status())

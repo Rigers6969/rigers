@@ -239,7 +239,10 @@ def produce_video(
     shape: "short" gets 9:16 vertical video with centered auto-captions,
     "long" stays 16:9 with no captions. Both get automatic background
     music, picked from the topic once the video is assembled."""
-    if voice not in UK_MALE_VOICES.values():
+    import playbook
+
+    pb_voice = ((playbook.load(channel) or {}).get("voice") or {}).get("edge_tts")
+    if voice not in UK_MALE_VOICES.values() and voice != pb_voice:
         voice = "en-GB-RyanNeural"
 
     is_short = (length or "").strip().lower() == "short"
@@ -264,18 +267,26 @@ def produce_video(
     video_dir.mkdir(parents=True)
     media_dir = video_dir / "media"
 
+    script_guide = playbook.guide(channel)  # '' for a channel without a playbook: nothing changes
+    if style is None and playbook.editing_pace(channel):
+        style = {"avg_shot_seconds": playbook.editing_pace(channel)}  # the channel's own cut rhythm
+    if script_guide:
+        report(f"Using the {channel} playbook" + (" + learned lessons" if playbook.load_learned(channel).get("lessons") else ""))
+
     prepared = prepared or {}
     if prepared.get("script"):
         report("Script: using the ready-made script")
         script = prepared["script"].strip()
     else:
         report("Writing script...")
-        script = writer.generate_script(topic, target_words=target_words, progress=lambda m: report(f"Script: {m}"))
+        script = writer.generate_script(topic, target_words=target_words, progress=lambda m: report(f"Script: {m}"),
+                                        **({"guide": script_guide} if script_guide else {}))
     if writer is not None and not prepared.get("script"):
         report("Writing and testing hooks for the first 15 seconds...")
         from hooks import improve_opening
 
-        script, _hooks = improve_opening(writer, topic, channel, script, video_dir)
+        script, _hooks = improve_opening(writer, topic, channel, script, video_dir,
+                                         guide=playbook.guide(channel, "hook"))
     (video_dir / "script.txt").write_text(script, encoding="utf-8")
 
     report("Planning shots...")

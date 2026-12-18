@@ -95,12 +95,21 @@ Write this section as natural spoken narration for a voiceover: plain prose only
 """
 
 
+def _with_guide(prompt: str, guide: str) -> str:
+    """Puts the channel playbook on top of a prompt; its rules win over the default psychology framing."""
+    prompt = prompt.replace("a psychology educator", "a documentary scriptwriter").replace("about psychology", "")
+    return (f"{guide}\n\nThe playbook above decides the structure, tone and rules; where the task below "
+            f"says otherwise, follow the playbook.\n\n{prompt}")
+
+
 class BaseScriptWriter:
     def _call_model(self, prompt: str, max_tokens: int) -> str:
         raise NotImplementedError
 
-    def generate_outline(self, topic: str, num_sections: int) -> list[str]:
+    def generate_outline(self, topic: str, num_sections: int, guide: str = "") -> list[str]:
         prompt = OUTLINE_PROMPT_TEMPLATE.format(topic=topic, num_sections=num_sections)
+        if guide:
+            prompt = _with_guide(prompt, guide)
         raw = self._call_model(prompt, max_tokens=1024)
         lines = [re.sub(r"^\s*\d+[\.\)]\s*", "", line).strip() for line in raw.splitlines()]
         lines = [line for line in lines if line]
@@ -109,10 +118,15 @@ class BaseScriptWriter:
         return lines[:num_sections]
 
     def generate_script(
-        self, topic: str, target_words: int = DEFAULT_TARGET_WORDS, progress: Optional[ProgressCB] = None
+        self, topic: str, target_words: int = DEFAULT_TARGET_WORDS, progress: Optional[ProgressCB] = None,
+        guide: str = "",
     ) -> str:
-        """Writes a spoken-word psychology script of roughly `target_words` words
-        on `topic`, section by section, and returns the joined text."""
+        """Writes a spoken-word script of roughly `target_words` words on
+        `topic`, section by section, and returns the joined text.
+
+        guide: the channel's playbook (playbook.guide()) - its structure,
+        rules, tone and learned lessons replace the default psychology
+        framing in every prompt."""
         if not topic.strip():
             raise ValueError("topic must not be empty")
         if target_words <= 0:
@@ -129,7 +143,7 @@ class BaseScriptWriter:
         words_per_section = max(40, round(target_words / num_sections))
         if progress:
             progress(f"Planning {num_sections} sections...")
-        outline = self.generate_outline(topic, num_sections)
+        outline = self.generate_outline(topic, num_sections, guide)
         outline_text = "\n".join(f"{i + 1}. {title}" for i, title in enumerate(outline))
 
         sections: list[str] = []
@@ -156,6 +170,8 @@ class BaseScriptWriter:
                 tail=tail,
                 words_per_section=words_per_section,
             )
+            if guide:
+                prompt = _with_guide(prompt, guide)
             if progress:
                 progress(f"Writing section {index} ({total_words}/{target_words} words so far)...")
             text = self._call_model(prompt, max_tokens=2048).strip()

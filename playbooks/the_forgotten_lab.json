@@ -1,0 +1,111 @@
+{
+  "channel": "The Forgotten Lab",
+  "format": "long",
+  "length": "12-18 minutes (1,800-2,600 words)",
+  "posting": "1 video a week, Wednesday 17:00",
+  "audience": "20-55, documentary watchers, science and history fans; long watch sessions",
+  "voice": {
+    "edge_tts": "en-GB-RyanNeural",
+    "style": "quiet, serious, respectful; a storyteller in a dark room",
+    "pace_wps": 2.3,
+    "rules": [
+      "slow down at the emotional turn",
+      "silence of ~1 s before a reveal",
+      "never sensational about victims"
+    ]
+  },
+  "script": {
+    "structure": [
+      "0:00-0:45 COLD OPEN: the single most striking moment of the story, told in present tense",
+      "0:45-2:00 WHO AND WHERE: the person, the place, the year, what they wanted",
+      "2:00-10:00 THE STORY in 3-4 chapters, each ending on a question or a new problem",
+      "10:00-13:00 WHAT IT CHANGED: why the world still feels this story today",
+      "end: a quiet final image and one line that reframes the cold open"
+    ],
+    "rules": [
+      "true stories only; every date, name and figure checked against at least two sources (encyclopedias, museum or university pages, books)",
+      "say when something is uncertain or disputed",
+      "respect for real victims and families; no gore, no mockery",
+      "one human detail per chapter (a letter, a quote, a habit) - it's what makes viewers stay"
+    ]
+  },
+  "hook": {
+    "types": [
+      "cold open in the dramatic moment",
+      "'this woman changed medicine and nobody knows her name'",
+      "an object with a secret"
+    ],
+    "rules": [
+      "a person and a year in the first 15 seconds",
+      "promise the payoff ('by the end you'll know why...')",
+      "no greetings"
+    ]
+  },
+  "editing": {
+    "sec_per_cut": "4-7",
+    "visuals": "public-domain archive photos and documents with slow pans, maps, 3D or illustrated reconstructions, dark grade",
+    "captions": "none; chapter titles on screen",
+    "music": "dark ambient, sparse piano; silence used on purpose"
+  },
+  "packaging": {
+    "title_patterns": [
+      "The [Person] Who [Did Impossible Thing]",
+      "The Experiment That [Shocking Result]",
+      "Why Nobody Talks About [X]"
+    ],
+    "thumbnail": "one old photo or object, desaturated, one red element, 2-4 words"
+  },
+  "references": [
+    {
+      "name": "LEMMiNO",
+      "why": "the benchmark for faceless documentary storytelling",
+      "hook": "a slow, mysterious cold open that withholds the key fact",
+      "script": "tightly researched, layered reveals, nothing wasted",
+      "voice": "calm, precise, never rushed",
+      "editing": "custom motion graphics, original music, clean typography",
+      "take": "withholding the key fact until the right moment, and calm confidence",
+      "url": "https://www.youtube.com/@LEMMiNO"
+    },
+    {
+      "name": "Mustard",
+      "why": "faceless history of aviation and engineering with 3D reconstructions",
+      "hook": "the machine or the moment that seems impossible",
+      "script": "human ambition -> technical problem -> solution -> legacy",
+      "voice": "warm, clear, slightly nostalgic",
+      "editing": "3D reconstructions mixed with archive photos",
+      "take": "the 'impossible machine' angle and reconstructing scenes nobody filmed"
+    },
+    {
+      "name": "Plainly Difficult",
+      "why": "engineering and radiation disasters on simple visuals; proves cheap visuals work",
+      "hook": "states the disaster plainly, then 'how did it happen?'",
+      "script": "timeline, step by step, clear on causes and failures",
+      "voice": "dry, plain, slightly humorous",
+      "editing": "simple diagrams and maps, minimal animation",
+      "take": "simple diagrams for technical moments - cheap to make with our tools"
+    },
+    {
+      "name": "Fern",
+      "why": "investigative 3D documentaries on dark true stories",
+      "hook": "a tense scene rebuilt in 3D, then the question",
+      "script": "investigation format: evidence, suspects, unanswered questions",
+      "voice": "low, serious, intense",
+      "editing": "atmospheric 3D scenes, sound design",
+      "take": "atmosphere: sound design and a dark grade make simple visuals feel cinematic"
+    },
+    {
+      "name": "Simple History",
+      "why": "animated faceless history with a huge back catalogue",
+      "hook": "puts the viewer in the time and place",
+      "script": "straightforward chronological story",
+      "voice": "clear, neutral",
+      "editing": "simple 2D animation",
+      "take": "clear chronology so viewers never feel lost"
+    }
+  ],
+  "avoid": [
+    "copying another documentary's script or reconstructions",
+    "copyrighted archive footage (use public domain or licensed)",
+    "sensational thumbnails of real victims"
+  ]
+}

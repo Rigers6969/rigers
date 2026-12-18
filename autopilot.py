@@ -72,6 +72,10 @@ DEFAULT_SETTINGS = {
          "voice": "en-GB-ThomasNeural", "publish": "review", "publish_hour": 17},
         {"name": "The Forgotten Lab", "enabled": False, "per_week": 1, "length": "long",
          "voice": "en-GB-RyanNeural", "publish": "review", "publish_hour": 17},
+        {"name": "How They Profit", "enabled": False, "per_week": 1, "length": "long",
+         "voice": "en-GB-RyanNeural", "publish": "review", "publish_hour": 18},
+        {"name": "What If Lab", "enabled": False, "per_week": 7, "length": "short",
+         "voice": "en-US-GuyNeural", "publish": "review", "publish_hour": 19},
     ],
 }
 
@@ -212,6 +216,23 @@ def publish_time(hour: int, now: Optional[datetime] = None) -> str:
     return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _learn_if_due(name: str, settings: dict, progress: Callable[[str], None]) -> None:
+    """Once a week, read this channel's YouTube results and update its lessons before writing the next script."""
+    import playbook
+
+    if not playbook.load(name) or not playbook.learning_due(name):
+        return
+    progress(f"{name}: learning from last videos' results...")
+    try:
+        from studio_api import make_writer
+
+        out = playbook.learn(name, progress=lambda m: progress(f"{name}: {m}"), writer=make_writer(settings["engine"], settings))
+        if out.get("lessons"):
+            progress(f"{name}: {len(out['lessons'])} new lesson(s) for the next scripts")
+    except Exception as exc:  # learning is a bonus - the video still gets made
+        progress(f"{name}: learning skipped ({type(exc).__name__}: {exc})")
+
+
 def make_one(chan: dict, settings: dict, st: dict, progress: Callable[[str], None] = lambda m: None,
              brief: str = "") -> dict:
     """brief: your own few lines about what the video should say; empty = today's best Research topic."""
@@ -229,6 +250,7 @@ def make_one(chan: dict, settings: dict, st: dict, progress: Callable[[str], Non
         topic = pick_topic(chan, st, progress)
         prompt_topic = f"{topic['title']}. Angle: {topic['angle']}"
     _status["topic"] = topic["title"]
+    _learn_if_due(name, settings, progress)
     progress(f"{name}: making '{topic['title'][:60]}'...")
     writer = make_writer(settings["engine"], settings)
     result = produce_video(prompt_topic, name, writer, voice=chan["voice"],

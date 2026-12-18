@@ -47,3 +47,6 @@ luts/*.cube
 
 # face detector model (downloaded on first use)
 clip-factory/models/
+
+# Channel playbooks: what each channel learned (stays on your PC)
+playbooks/learned/

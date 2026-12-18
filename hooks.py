@@ -77,15 +77,20 @@ def strip_filler_opening(script: str) -> str:
     return " ".join(sentences)
 
 
-def improve_opening(writer, topic: str, channel: str, script: str, video_dir: Path | None = None) -> tuple[str, dict]:
-    """Returns (new script, report). Falls back to the script with only filler removed."""
+def improve_opening(writer, topic: str, channel: str, script: str, video_dir: Path | None = None,
+                    guide: str = "") -> tuple[str, dict]:
+    """Returns (new script, report). Falls back to the script with only filler removed.
+
+    guide: the channel playbook's hook rules and learned lessons (playbook.guide(channel, "hook"))."""
     script = strip_filler_opening(script)
     paras = [p for p in re.split(r"\n\s*\n", script) if p.strip()]
     opening = "\n\n".join(paras[:2])[:1500]
     hooks = []
     try:
-        hooks = _json_list(writer._call_model(HOOK_PROMPT.format(channel=channel, topic=topic, opening=opening),
-                                              max_tokens=900))
+        prompt = HOOK_PROMPT.format(channel=channel, topic=topic, opening=opening)
+        if guide:
+            prompt = f"{guide}\n\n{prompt}"
+        hooks = _json_list(writer._call_model(prompt, max_tokens=900))
     except Exception as exc:  # the video still gets made with its own opening
         report = {"hooks": [], "chosen": None, "error": str(exc)}
         return script, report

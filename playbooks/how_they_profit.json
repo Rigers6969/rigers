@@ -1,0 +1,111 @@
+{
+  "channel": "How They Profit",
+  "format": "long",
+  "length": "8-12 minutes (1,300-1,800 words)",
+  "posting": "1 video a week, Sunday 18:00",
+  "audience": "18-45, curious about money and business, mostly US/UK/EU viewers (high ad rates)",
+  "voice": {
+    "edge_tts": "en-GB-RyanNeural",
+    "style": "calm, confident, slightly dry; like explaining a secret to a smart friend",
+    "pace_wps": 2.5,
+    "rules": [
+      "no hype words (insane, crazy)",
+      "pause after every big number",
+      "one idea per sentence"
+    ]
+  },
+  "script": {
+    "structure": [
+      "0:00-0:20 HOOK: a surprising 'it's not what you think' claim with a real number",
+      "0:20-1:30 THE OBVIOUS ANSWER: what people think the company sells",
+      "1:30-6:00 THE REAL MONEY MACHINE: 3 parts, each with one big number and one real person or decision",
+      "6:00-8:00 THE TWIST: who loses, what could break it",
+      "8:00-end: one-line summary and one question for the comments; no long outro"
+    ],
+    "rules": [
+      "every number must come from the company's latest annual report or a named source; never invent figures",
+      "add a mini open loop every 60-90 seconds ('but that's not even the biggest part')",
+      "give your own verdict at least twice (is this model clever, fragile, unfair?) - this is what makes it not 'mass-produced'",
+      "plain English: explain every business term in one sentence the first time"
+    ]
+  },
+  "hook": {
+    "types": [
+      "paradox (cheap product, huge profit)",
+      "'X isn't really a Y company'",
+      "hidden money flow",
+      "number reveal"
+    ],
+    "rules": [
+      "the company name in the first sentence",
+      "a number in the first 10 seconds",
+      "end the hook on an unanswered question"
+    ]
+  },
+  "editing": {
+    "sec_per_cut": "3-5",
+    "visuals": "stock footage of the brand's world, animated numbers, simple bar charts, maps; Money-gold grade",
+    "captions": "none on long videos; key numbers as big on-screen text",
+    "music": "low, ambient, changes at each part"
+  },
+  "packaging": {
+    "title_patterns": [
+      "How [Company] Really Makes Money",
+      "[Company] Isn't a [X] Company",
+      "Why [Company] Is Cheaper Than Everyone"
+    ],
+    "thumbnail": "the product + one big number or a red arrow, max 3 words, high contrast"
+  },
+  "references": [
+    {
+      "name": "Logically Answered",
+      "why": "closest format: faceless business explainers on stock footage",
+      "hook": "opens on a paradox or a shocking stat about a famous brand, answered only at the end",
+      "script": "question -> background -> 3-4 reasons -> future outlook; very clear sections",
+      "voice": "neutral, steady narrator; no jokes",
+      "editing": "stock footage and news clips, cut every few seconds, simple text overlays",
+      "take": "the 'How X makes money' title formula and the clean section structure"
+    },
+    {
+      "name": "Company Man",
+      "why": "proves a calm single narrator and simple visuals can hold 10+ minutes",
+      "hook": "a short story moment or odd fact about the company, then 'so what happened?'",
+      "script": "company history told as a story, with dry humour and the narrator's opinion",
+      "voice": "deadpan, personal, opinionated",
+      "editing": "still photos, logos, archive ads with slow zooms; not fast cutting",
+      "take": "personal opinion and light humour - the human touch that keeps the channel safe from 'inauthentic content'"
+    },
+    {
+      "name": "MagnatesMedia",
+      "why": "documentary-grade business stories with very high retention",
+      "hook": "cold open in the most dramatic moment, then rewind",
+      "script": "chaptered documentary, character-driven (founder as protagonist), cliffhanger at each chapter",
+      "voice": "dramatic but controlled, varied pace",
+      "editing": "dense b-roll, archive footage, sound design, music swells at turns",
+      "take": "chapter cliffhangers and telling the money story through a person"
+    },
+    {
+      "name": "Business Casual",
+      "why": "animated, faceless business stories that do well with a general audience",
+      "hook": "frames the company as an underdog or a villain in one line",
+      "script": "story arc: rise, problem, clever move, result",
+      "voice": "friendly, upbeat, clear",
+      "editing": "simple 2D animation and icons, motion on every line",
+      "take": "turning dry numbers into a story with a clear 'clever move' moment"
+    },
+    {
+      "name": "Modern MBA",
+      "why": "deep dives on business models with charts and data",
+      "hook": "the strategic question in one sentence ('why does X do Y when everyone else does Z?')",
+      "script": "thesis -> data -> competitor comparison -> conclusion",
+      "voice": "analytical, measured",
+      "editing": "charts, annotated screenshots, slower pace",
+      "take": "one competitor comparison per video and a clear chart for every big number"
+    }
+  ],
+  "avoid": [
+    "copying any reference's script, footage or thumbnail",
+    "numbers without a source",
+    "clickbait the video doesn't pay off"
+  ]
+}

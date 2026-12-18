@@ -1,0 +1,112 @@
+{
+  "channel": "What If Lab",
+  "format": "short",
+  "length": "30-40 seconds (85-110 words)",
+  "posting": "1 Short a day, 19:00",
+  "audience": "13-35, curious, scrolling Shorts; global English",
+  "voice": {
+    "edge_tts": "en-US-GuyNeural",
+    "style": "fast, curious, slightly amazed; storyteller, not lecturer",
+    "pace_wps": 3.0,
+    "rules": [
+      "first word at 0.0 s",
+      "no breaths or filler at the start",
+      "rise in energy at the twist"
+    ]
+  },
+  "script": {
+    "structure": [
+      "0-3 s: the 'What happens if...' question out loud, word for word the same as the on-screen title",
+      "3-25 s: step by step, cause and effect, one new image every ~2 s",
+      "25-35 s: the twist or myth-buster",
+      "last line: repeat the question so the end loops into the start"
+    ],
+    "rules": [
+      "one topic, no intro, no outro, no 'follow for more'",
+      "only facts that a reliable source (NHS, Mayo Clinic, NASA, a review paper) confirms; never give medical advice",
+      "health topics: say 'doctors say' and point to a professional, never 'you should' or 'cure'",
+      "second person: 'your body', 'you'd feel' - put the viewer inside the scenario"
+    ]
+  },
+  "hook": {
+    "types": [
+      "what happens if you...",
+      "what if [impossible thing]",
+      "myth you've believed"
+    ],
+    "rules": [
+      "the question in the first 3 words when possible",
+      "a concrete, visual scenario",
+      "big title on frame 1"
+    ]
+  },
+  "editing": {
+    "sec_per_cut": "1.5-2.5",
+    "visuals": "3D-style or bold illustrated scenes, close-ups of the body or object, zoom punches on key words",
+    "captions": "big centred word-by-word captions, key word highlighted",
+    "music": "tense pulse, drop at the twist"
+  },
+  "packaging": {
+    "title_patterns": [
+      "What Happens If You [Do X]?",
+      "What If [Impossible Thing]?",
+      "Why You Should Never [X]"
+    ],
+    "thumbnail": "Shorts use the first frame: the question as big text over the strongest image"
+  },
+  "references": [
+    {
+      "name": "Zack D. Films",
+      "why": "the model for this format: 3D 'what happens if' Shorts with huge views",
+      "hook": "the question as the first spoken line, over a striking 3D shot of the scenario",
+      "script": "very short sentences, cause -> effect -> consequence, surprising end",
+      "voice": "fast, flat-calm narrator that lets the visuals shock",
+      "editing": "3D animation, new shot every 1-2 s, camera always moving, no dead frames",
+      "take": "question-first hook and constant motion; our version uses our own art style and topics",
+      "url": "https://www.youtube.com/@zackdfilms"
+    },
+    {
+      "name": "What If",
+      "why": "long-form 3D science what-ifs; shows how deep a single scenario can go",
+      "hook": "a vivid scenario in second person ('you wake up and the sun is gone')",
+      "script": "timeline of consequences: seconds, minutes, days, years",
+      "voice": "documentary narrator, dramatic",
+      "editing": "cinematic 3D, slow reveals",
+      "take": "the timeline structure (after 1 second... after 1 hour...) compressed into 30 s"
+    },
+    {
+      "name": "Life Noggin",
+      "why": "animated science explainers that land with a young audience",
+      "hook": "a relatable, slightly silly question",
+      "script": "friendly explanation with one joke per beat",
+      "voice": "energetic, friendly character voice",
+      "editing": "bright 2D animation, a recurring host character",
+      "take": "a fun tone on body and science topics; consider a mascot later"
+    },
+    {
+      "name": "The Infographics Show",
+      "why": "huge 'what if' and 'what happens' catalogue; topic research gold",
+      "hook": "a bold scenario title read out immediately",
+      "script": "direct, step by step, lots of 'and then'",
+      "voice": "clear, neutral narrator",
+      "editing": "simple 2D characters, cuts on every sentence",
+      "take": "use as a topic list: which scenarios people search; do the 30-second version",
+      "url": "https://www.youtube.com/@TheInfographicsShow"
+    },
+    {
+      "name": "Kurzgesagt - In a Nutshell",
+      "why": "the gold standard for accurate, beautiful science",
+      "hook": "a huge question made personal",
+      "script": "heavily researched, sources listed for every video",
+      "voice": "warm, calm, thoughtful",
+      "editing": "flat vector art, smooth motion, strong colour palette",
+      "take": "their sourcing standard: keep a source link for every claim in the description",
+      "url": "https://www.youtube.com/@kurzgesagt"
+    }
+  ],
+  "avoid": [
+    "copying Zack D. Films topics word for word or their 3D look",
+    "scary health claims",
+    "reusing the same template with only the topic swapped every day without a new twist"
+  ]
+}
