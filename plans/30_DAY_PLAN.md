@@ -16,6 +16,15 @@ Each topic was checked for demand. Every fact is checked again, with sources, wh
 Topics can still change after I study your examples, or when one of our videos takes off (then we
 make more like it).
 
+**All the videos in one folder on your PC:** download the `YouTube Videos - ....zip` files from
+the chat, then run this line in PowerShell. It makes `C:\Users\<you>\YouTube Videos` (and a
+"YouTube Videos" icon on the Desktop) with one folder per channel and one folder per video, named
+with the day to post it. It also adds the older Shorts. Run it again whenever new zips come.
+
+```
+irm "https://raw.githubusercontent.com/Rigers6969/rigers/claude/sweet-dijkstra-lyzrb5/get_videos.ps1?v=$(Get-Random)" | iex
+```
+
 ---
 
 ## The calendar
