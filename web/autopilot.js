@@ -179,6 +179,25 @@
   };
   loadMediaKeys();
 
+  function originalityBox(o) {
+    if (!o || o.compared === undefined) return "";
+    if (o.ok) return `<div class="hint" style="margin-top:10px">Originality: OK (compared with the last ${o.compared} videos)</div>`;
+    const why = [o.opening_clash ? `the opening is almost the same as: "${esc(o.opening_clash)}"` : "",
+      o.title_clash ? `the title is almost the same as: "${esc(o.title_clash)}"` : "",
+      o.phrase_overlap >= 0.18 ? `${Math.round(o.phrase_overlap * 100)}% of its phrases are also in "${esc(o.closest)}"` : ""].filter(Boolean);
+    return `<div class="rv-hooks" style="border-color:#e0a030"><b>Looks like an earlier video</b> - ${why.join("; ")}.
+      YouTube can treat look-alike videos as "inauthentic content". Change the opening or title before approving.
+      ${o.repeated_phrases && o.repeated_phrases.length ? `<div class="hint">Phrases used in 3+ recent videos: ${o.repeated_phrases.map(esc).join(" / ")}</div>` : ""}</div>`;
+  }
+
+  function factsBox(r) {
+    if (r.fact_error) return `<div class="hint" style="margin-top:10px">Fact list failed (${esc(r.fact_error)}) - check the numbers yourself.</div>`;
+    if (!r.facts || !r.facts.length) return "";
+    const col = { high: "#e05050", medium: "#e0a030", low: "#7a8699" };
+    return `<details class="rv-hooks" open><summary>Facts to check (${r.facts.length}, most important first)</summary><ol>${r.facts.map((f) =>
+      `<li><b style="color:${col[f.risk] || "#7a8699"}">${esc(f.risk.toUpperCase())}</b> ${esc(f.claim)}<div class="hint">check: ${esc(f.check)}</div></li>`).join("")}</ol></details>`;
+  }
+
   async function loadReview() {
     try {
       const d = await api("/api/autopilot/review");
@@ -191,6 +210,8 @@
             `<img data-thumb="${n}" class="${k === 0 ? "on" : ""}" src="/api/autopilot/review/${esc(r.slug)}/thumb/${n}?t=${Date.now()}" alt="Thumbnail ${n}">`).join("")}</div>` : ""}
           ${r.hooks.length ? `<div class="rv-hooks">Opening hooks the AI tried (gold = used):<ol>${r.hooks.map((h) =>
             `<li class="${h.text === r.chosen_hook ? "on" : ""}">${esc(h.text)} <span class="hint">(${h.score})</span></li>`).join("")}</ol></div>` : ""}
+          ${originalityBox(r.originality)}
+          ${factsBox(r)}
           <div class="rv-checks">
             <label><input type="checkbox"> I watched it all, it's good</label>
             <label><input type="checkbox"> The facts and numbers are right</label>

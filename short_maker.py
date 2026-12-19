@@ -94,13 +94,13 @@ def write_story(writer, topic: str, channel: str, words: int = 95) -> dict:
     return improve_hook(writer, story, topic, channel)
 
 
-def improve_hook(writer, story: dict, topic: str, channel: str) -> dict:
+def improve_hook(writer, story: dict, topic: str, channel: str, avoid: str = "") -> dict:
     """Asks for 5 alternative first lines and keeps the best-scoring one (hooks.py rules)."""
     import playbook
     from hooks import _json_list, score_hook
 
     first = story["scenes"][0]["say"]
-    prompt = (f"{playbook.guide(channel, 'hook')}\n\nThis is the first line of a YouTube Short about {topic}: \"{first}\"\n"
+    prompt = (f"{playbook.guide(channel, 'hook')}\n\n{avoid}\n\nThis is the first line of a YouTube Short about {topic}: \"{first}\"\n"
               "The rest of the Short:\n" + "\n".join(s["say"] for s in story["scenes"][1:]) +
               "\n\nWrite 5 different first lines (max 14 words each) that stop the scroll, using only facts from the Short. "
               "Answer with JSON only: [\"line 1\", ...]")
@@ -120,8 +120,18 @@ def make_short(topic: str, channel: str, writer, voice: str = "en-US-GuyNeural",
     """Writes and builds one Short. Returns {"slug", "title"} or {"slug", "video_error"} - same shape as produce_video()."""
     import real_short
 
+    import quality_checks as qc
+
     progress("Writing the Short (playbook + lessons)...")
     story = write_story(writer, topic, channel)
+    previous = qc.recent_videos(channel, APP_DIR / "content")
+    script = "\n".join(s["say"] for s in story["scenes"])
+    orig = qc.originality(script, previous, title=story["upload"]["title"])
+    if orig["opening_clash"]:
+        progress("Opening too close to an earlier Short - writing a different one...")
+        story = improve_hook(writer, story, topic, channel, avoid=qc.avoid_note(previous))
+        script = "\n".join(s["say"] for s in story["scenes"])
+        orig = qc.originality(script, previous, title=story["upload"]["title"])
     STORIES_DIR.mkdir(exist_ok=True)
     path = STORIES_DIR / f"auto-{story['slug']}.json"
     path.write_text(json.dumps(story, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -131,7 +141,14 @@ def make_short(topic: str, channel: str, writer, voice: str = "en-US-GuyNeural",
     except SystemExit as exc:  # real_short stops with SystemExit when no clips are found
         return {"slug": story["slug"], "title": story["upload"]["title"], "video_error": str(exc)}
     out = APP_DIR / "content" / story["slug"]
-    (out / "script.txt").write_text("\n".join(s["say"] for s in story["scenes"]), encoding="utf-8")
+    (out / "script.txt").write_text(script, encoding="utf-8")
+    facts, fact_error = None, ""
+    try:
+        progress("Listing every fact to check...")
+        facts = qc.fact_list(writer, script, channel)
+    except Exception as exc:
+        fact_error = f"{type(exc).__name__}: {exc}"
+    qc.save(out, orig, facts, fact_error)
     if story.get("sources"):
         (out / "sources.txt").write_text("\n".join(story["sources"]), encoding="utf-8")
     return {"slug": story["slug"], "title": story["upload"]["title"]}

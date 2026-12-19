@@ -315,6 +315,19 @@ def produce_video(
 
         script, _hooks = improve_opening(writer, topic, channel, script, video_dir,
                                          guide=playbook.guide(channel, "hook"))
+    import quality_checks as qc
+
+    previous = qc.recent_videos(channel, CONTENT_ROOT, exclude=slug)
+    orig = qc.originality(script, previous)
+    if writer is not None and not prepared.get("script") and orig["opening_clash"]:
+        report("Opening too close to an earlier video - writing a different one...")
+        from hooks import improve_opening
+
+        script, _hooks = improve_opening(writer, topic, channel, script, video_dir,
+                                         guide=playbook.guide(channel, "hook") + "\n\n" + qc.avoid_note(previous))
+        orig = qc.originality(script, previous)
+    report("Originality: " + ("OK" if orig["ok"] else f"close to '{orig['closest']}' - check it in Review"))
+    qc.save(video_dir, orig)
     (video_dir / "script.txt").write_text(script, encoding="utf-8")
 
     report("Planning shots...")
@@ -330,6 +343,15 @@ def produce_video(
     report("Writing YouTube/Instagram/Facebook metadata...")
     metadata = prepared.get("metadata") or generate_metadata(writer, topic, channel, script)
     (video_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    orig = qc.originality(script, previous, title=str((metadata.get("youtube") or {}).get("title") or ""))
+    facts, fact_error = None, ""
+    if writer is not None:
+        report("Listing every fact to check...")
+        try:
+            facts = qc.fact_list(writer, script, channel)
+        except Exception as exc:  # the video still gets made; Review shows the list is missing
+            fact_error = f"{type(exc).__name__}: {exc}"
+    qc.save(video_dir, orig, facts, fact_error)
     (video_dir / "notes.txt").write_text(format_notes(topic, channel, metadata), encoding="utf-8")
 
     report("Generating voiceover...")

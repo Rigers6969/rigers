@@ -427,7 +427,10 @@ def review_list() -> list[dict]:
         vdir = CONTENT_ROOT / item["slug"]
         hooks = _read(vdir / "hooks.json", {"hooks": [], "chosen": None})
         thumbs = [n for n in (1, 2, 3) if (vdir / f"thumb_{n}.jpg").exists()]
+        checks = _read(vdir / "checks.json", {})
         out.append({**item, "hooks": hooks.get("hooks", [])[:5], "chosen_hook": hooks.get("chosen"), "thumbs": thumbs,
+                    "facts": (checks.get("facts") or [])[:40], "fact_error": checks.get("fact_error", ""),
+                    "originality": checks.get("originality") or {},
                     "exists": (vdir / "final.mp4").exists()})
     return out
 
