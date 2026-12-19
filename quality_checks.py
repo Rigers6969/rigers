@@ -105,7 +105,12 @@ def originality(script: str, previous: list[dict], title: str = "") -> dict:
         for sh in mine & _shingles(v["script"]):
             counts[sh] = counts.get(sh, 0) + 1
     # phrases this script shares with 3+ recent videos = the channel's boilerplate
-    rep["repeated_phrases"] = [" ".join(k) for k, c in sorted(counts.items(), key=lambda kv: -kv[1]) if c >= 3][:8]
+    w = _words(script)
+    first_at = {}
+    for i in range(len(w) - 2):
+        first_at.setdefault(tuple(w[i:i + 3]), i)
+    rep["repeated_phrases"] = [" ".join(k) for k, c in sorted(counts.items(), key=lambda kv: (-kv[1], first_at.get(kv[0], 0)))
+                               if c >= 3][:8]  # most-shared first, then in script order (stable, readable)
     rep["ok"] = rep["phrase_overlap"] < PHRASE_LIMIT and not rep["opening_clash"] and not rep["title_clash"]
     return rep
 

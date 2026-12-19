@@ -34,7 +34,7 @@ def test_originality_flags_templates_and_same_openings():
             for i in range(4)]
     templ = qc.originality(BOILER + "Today the subject is gum and it is sticky.", prev, title="Why Chewing Gum Is Bad")
     assert not templ["ok"] and templ["opening_clash"] and templ["title_clash"].startswith("Why Chewing Gum")
-    assert any("smash that like" in p for p in templ["repeated_phrases"])
+    assert templ["repeated_phrases"][0] == "welcome to the"
     fresh = qc.originality("Costco sells a hot dog for a dollar fifty. The real money is the card in your wallet.", prev,
                            title="How Costco Really Makes Money")
     assert fresh["ok"] and fresh["compared"] == 4
