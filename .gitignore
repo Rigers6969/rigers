@@ -50,3 +50,4 @@ clip-factory/models/
 
 # Channel playbooks: what each channel learned (stays on your PC)
 playbooks/learned/
+claude_usage.json

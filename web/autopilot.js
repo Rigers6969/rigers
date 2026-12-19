@@ -60,6 +60,12 @@
       $("ap-chans").innerHTML = s.channels.map(chanRow).join("") || '<p class="hint">No channels - add one.</p>';
       $("ap-engine").value = s.engine; $("ap-model").value = s.model || ""; $("ap-host").value = s.ollama_host || "";
       $("ap-key").placeholder = s.has_anthropic_key ? "Anthropic key saved (type to change)" : "Anthropic API key";
+      const c = st.claude_cost || {};
+      $("ap-cost").innerHTML = c.requests || c.last_month_dollars
+        ? `Claude this month: <b>$${(c.dollars || 0).toFixed(2)}</b> (${c.requests} requests)` +
+          (c.last_month_dollars ? ` &middot; last month $${c.last_month_dollars.toFixed(2)}` : "") +
+          ` &middot; <span class="hint">an estimate from list prices; the exact bill is on console.anthropic.com</span>`
+        : "";
       wireChans();
     }
     renderProgress();

@@ -25,6 +25,9 @@ class FakeWriter(BaseScriptWriter):
     def _call_model(self, prompt, max_tokens=0):
         self.prompts.append(prompt)
         low = prompt.lower()
+        if "split it into" in low and "chapters" in low:
+            return json.dumps([{"title": "The cheap hot dog", "starts_with": "Costco sells you a hot dog"},
+                               {"title": "The membership", "starts_with": "The real business is the card"}])
         if "fact-checker" in low:
             return json.dumps([{"claim": "hot dog costs $1.50", "check": "Costco food court", "risk": "high"}])
         if "opening hooks" in low or "write 5 different opening" in low:
@@ -106,5 +109,8 @@ def test_produce_video_long_with_sync_sfx_and_checks(tmp_path, monkeypatch):
     checks = json.loads((vdir / "checks.json").read_text())
     assert checks["originality"]["ok"] and checks["facts"][0]["risk"] == "high"
     assert seen["known_words"] == words
+    # chapters were asked for; a 24-second video is too short for them, so none are added
+    assert any("Chapters: not enough" in m for m in msgs), msgs
+    assert "Chapters:" not in json.loads((vdir / "metadata.json").read_text())["youtube"]["description"]
     import video_assembler as va
     assert va.get_duration_seconds(vdir / "final.mp4") == pytest.approx(24.0, abs=0.5)

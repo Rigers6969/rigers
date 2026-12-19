@@ -410,7 +410,16 @@ def status() -> dict:
            "length": _status.get("length"), "started": _status.get("started"), "queue": _status.get("queue", [])}
     return {"settings": safe, "running": _status["running"], "message": _status["message"], "job": job,
             "log": list(reversed(st["log"][-60:])), "client_secret": bool(find_client_secret()),
-            "last_run_day": st.get("last_run_day")}
+            "last_run_day": st.get("last_run_day"), "claude_cost": _claude_cost()}
+
+
+def _claude_cost() -> dict:
+    try:
+        import claude_usage
+
+        return claude_usage.this_month()
+    except Exception:
+        return {}
 
 
 def run_now(only: Optional[str] = None, length: Optional[str] = None, brief: str = "") -> bool:

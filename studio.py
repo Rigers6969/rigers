@@ -270,6 +270,9 @@ class ClaudeScriptWriter(BaseScriptWriter):
                 last = exc
         if response is None:
             raise last
+        import claude_usage  # this month's Claude cost, shown on the Autopilot page
+
+        claude_usage.record(getattr(response, "model", None) or self.model, getattr(response, "usage", None) or {})
         if response.stop_reason == "refusal":
             details = getattr(response, "stop_details", None)
             why = getattr(details, "category", None) or "no reason given"

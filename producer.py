@@ -418,6 +418,22 @@ def produce_video(
     else:
         video_error = "No media was kept, so there's nothing to build a video from."
 
+    if video_error is None and not is_short and writer is not None:
+        report("Adding chapters to the description...")
+        try:
+            from chapters import add_to_description, make_chapters
+
+            chapters = make_chapters(writer, script, channel, video_dir)
+            if chapters:
+                yt = metadata.setdefault("youtube", {})
+                yt["description"] = add_to_description(str(yt.get("description") or ""), chapters)
+                (video_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+                report(f"Chapters: {len(chapters)} ({', '.join(t for _, t in chapters)})")
+            else:
+                report("Chapters: not enough clear sections found - none added")
+        except Exception as exc:  # chapters are a bonus - the video is fine without them
+            report(f"Chapters skipped ({type(exc).__name__}: {exc})")
+
     if video_error is None:
         report("Making 3 thumbnails from the video's best pictures...")
         try:
