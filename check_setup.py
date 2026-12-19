@@ -50,22 +50,22 @@ def checks() -> list[dict]:
         import autopilot
         s = autopilot.load_settings()
         add("Script writer set to Claude", s.get("engine") == "claude",
-            "In the app: Autopilot -> Settings -> Script writer = Claude.")
+            "Autopilot page, 'Script writer' box: choose Claude (API key).")
         add("Claude API key saved", bool(str(s.get("anthropic_key", "")).strip()),
-            "In the app: Autopilot -> Settings -> paste the key from console.anthropic.com.")
+            "Autopilot page, 'Script writer' box: paste your key from console.anthropic.com.")
         keys = autopilot.media_keys()
         add("Pexels or Pixabay key (stock footage)", any(keys.values()),
-            "Get a free key at pexels.com/api and paste it in Autopilot -> Media keys.")
+            "Get a free key at pexels.com/api and paste it in the Autopilot page's 'Stock video & photos' box.")
         add("Google key file (client_secret.json) for uploads", autopilot.find_client_secret(),
             "Only for automatic upload: put client_secret.json from Google Cloud in this folder. "
             "Until then upload the finished file in YouTube Studio yourself.", need=False)
         on = [c["name"] for c in s.get("channels", []) if c.get("enabled")]
         add("At least one channel turned on", on,
-            "In the app: Autopilot -> tick How They Profit / What If Lab / The Forgotten Lab.", need=False)
+            "Autopilot page, 'Channels' box: switch on How They Profit, What If Lab and The Forgotten Lab.", need=False)
         for c in s.get("channels", []):
             if c.get("enabled"):
                 add(f"{c['name']} connected to YouTube", autopilot.connected(c["name"]),
-                    f"In the app: Autopilot -> {c['name']} -> Connect.", need=False)
+                    f"Autopilot page, 'Channels' box: 'Connect YouTube' next to {c['name']}.", need=False)
     except Exception as e:  # the app itself is broken - say so plainly
         add("Autopilot settings readable", False, f"Run update.bat ({type(e).__name__}: {e})")
 

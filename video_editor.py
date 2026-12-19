@@ -281,6 +281,22 @@ def _ffmpeg_subtitle_path_arg(ass_path: Path) -> str:
     return escaped
 
 
+def _loudness(src: Path, work_dir: Path, report) -> Path:
+    """The same video at YouTube's loudness (-14 LUFS, peaks under -1.5 dB); the picture is copied untouched.
+    Returns src unchanged if ffmpeg can't do it - a quieter video beats no video."""
+    out = work_dir / "loud.mp4"
+    report("Setting the volume to YouTube's level...")
+    try:
+        _run_ffmpeg(["ffmpeg", "-y", "-i", str(src), "-map", "0:v", "-map", "0:a?", "-c:v", "copy",
+                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                     "-movflags", "+faststart", str(out)],
+                    timeout=600, error_prefix="ffmpeg failed setting the volume")
+        return out
+    except Exception as exc:
+        report(f"Volume step skipped ({exc}).")
+        return src
+
+
 def apply_edits(
     video_dir: Path,
     add_captions: bool = False,
@@ -294,10 +310,15 @@ def apply_edits(
     graphics: bool = True,
     grade: str = "none",
     known_words: Optional[list] = None,
+    loudness: bool = True,
 ) -> Path:
     """Always starts fresh from video_dir/final.mp4 and writes
     video_dir/final_edited.mp4 - never edits final.mp4 itself, so it
-    stays a clean base to re-derive from on the next Apply."""
+    stays a clean base to re-derive from on the next Apply.
+
+    loudness: finish with YouTube's loudness (-14 LUFS). YouTube turns loud videos
+    down but never turns quiet ones up, so without this a video sounds weaker than
+    the ones next to it - the music mix halves the voice."""
     def report(msg: str) -> None:
         if progress:
             progress(msg)
@@ -406,6 +427,8 @@ def apply_edits(
             )
             current_input = mixed_path
 
+        if loudness and current_input != base_path:
+            current_input = _loudness(current_input, work_dir, report)
         shutil.copyfile(current_input, out_path)
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)

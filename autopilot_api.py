@@ -143,3 +143,12 @@ def api_playbooks_action(action):
     if not playbook.start(action, channel):
         return jsonify({"error": "A playbook job is already running."}), 409
     return jsonify(playbook.status())
+
+
+@bp.route("/api/setup-check")
+def api_setup_check():
+    """What this PC still needs before the first video (check_setup.py) - never any key itself."""
+    import check_setup
+
+    checks = check_setup.checks()
+    return jsonify({"checks": checks, "ready": all(c["ok"] or not c["need"] for c in checks)})

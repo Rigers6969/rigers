@@ -201,7 +201,8 @@ def build(story_path: Path, voice: str = "en-US-ChristopherNeural", rate: str = 
     style = next((s for s in ("hormozi", "beast", look["caption_style"]) if s in styles), look["caption_style"])
     words = word_timings([s.get("cap", s["say"]) for s in scenes], starts)
     apply_edits(out, add_captions=True, caption_style=style, caption_size="l", zooms=True, graphics=False,
-                grade=grade, known_words=words, progress=lambda m: say(f"     {m}"))
+                grade=grade, known_words=words, loudness=False,  # loudness is set in the title pass below
+                progress=lambda m: say(f"     {m}"))
     edited = out / "final_edited.mp4"
     png = out / "_title.png"
     title_png(story["title"], png)

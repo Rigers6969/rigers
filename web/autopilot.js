@@ -1,7 +1,10 @@
 // Autopilot page: on/off, nightly time, channels, YouTube connect, log.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const VOICES = [["en-GB-RyanNeural", "Ryan (British)"], ["en-GB-ThomasNeural", "Thomas (British)"]];
+  const VOICES = [["en-GB-RyanNeural", "Ryan (British)"], ["en-GB-ThomasNeural", "Thomas (British)"],
+                  ["en-US-GuyNeural", "Guy (American - What If Lab)"]];
+  // a voice set elsewhere (a playbook, an older version) stays in the list, so saving never swaps it for Ryan
+  const voicesFor = (cur) => (cur && !VOICES.some(([v]) => v === cur) ? VOICES.concat([[cur, cur]]) : VOICES);
   let st = null, poll = null, dirty = false;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
@@ -26,7 +29,7 @@
         <div class="ap-row">
           <select data-k="per_week">${[1, 2, 3, 4, 5, 6, 7].map((n) => opt(n, n + " video" + (n > 1 ? "s" : "") + " / week", c.per_week)).join("")}</select>
           <select data-k="length">${opt("long", "Long video (16:9)", c.length)}${opt("short", "Short (9:16)", c.length)}</select>
-          <select data-k="voice">${VOICES.map(([v, l]) => opt(v, l, c.voice)).join("")}</select>
+          <select data-k="voice">${voicesFor(c.voice).map(([v, l]) => opt(v, l, c.voice)).join("")}</select>
           <select data-k="publish">${opt("review", "I review it first (safest)", c.publish)}${opt("schedule", "Goes public by itself", c.publish)}${opt("private", "Uploads as private", c.publish)}</select>
           <select data-k="publish_hour">${Array.from({ length: 24 }, (_, h) => opt(h, "at " + String(h).padStart(2, "0") + ":00", c.publish_hour)).join("")}</select>
         </div>
@@ -98,7 +101,7 @@
       model: $("ap-model").value, ollama_host: $("ap-host").value }, extra || {});
     if ($("ap-key").value) body.anthropic_key = $("ap-key").value;
     st = await api("/api/autopilot/settings", body);
-    dirty = false; err(""); render();
+    dirty = false; err(""); render(); loadSetup();
   }
 
   function renderProgress() {
@@ -174,10 +177,24 @@
     try {
       const d = await api("/api/autopilot/media-keys", { pexels: $("mk-pexels").value, pixabay: $("mk-pixabay").value });
       $("mk-pexels").value = ""; $("mk-pixabay").value = ""; err("");
-      loadMediaKeys(d);
+      loadMediaKeys(d); loadSetup();
     } catch (e) { err(e.message); }
   };
   loadMediaKeys();
+
+  // "Before the first video": what this PC still needs, in plain words (hidden once everything is there)
+  async function loadSetup() {
+    try {
+      const d = await api("/api/setup-check");
+      const todo = d.checks.filter((c) => !c.ok);
+      const must = todo.filter((c) => c.need);
+      $("ap-check").classList.toggle("hidden", !must.length);
+      $("ap-check-title").textContent = must.length ? `Before the first video: ${must.length} thing${must.length > 1 ? "s" : ""} to fix` : "Ready";
+      $("ap-check-list").innerHTML = todo.map((c) => `<li><span class="ap-pill ${c.need ? "no" : ""}">${c.need ? "needed" : "later"}</span>
+        <b>${esc(c.name)}</b><div class="hint">${esc(c.fix)}</div></li>`).join("");
+    } catch (e) { /* the check is a helper - the page works without it */ }
+  }
+  loadSetup();
 
   function originalityBox(o) {
     if (!o || o.compared === undefined) return "";

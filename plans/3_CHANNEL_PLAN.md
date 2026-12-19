@@ -23,10 +23,17 @@ results every week**, so each video is written with what the last ones taught.
 - **What If Lab Shorts** go through the real-clip Shorts engine (fast cuts, big captions, 8 to 12
   lines) when a Pexels or Pixabay key is saved; otherwise the normal engine makes them.
 - **Topic queue:** 2+ weeks of hand-picked topics per channel in `playbooks/topics/`. They're used
-  first, then the app researches its own. Add a topic by adding a line to that file.
+  first. When they run out, Claude writes 10 new topics that fit the channel's playbook (it may use
+  today's news for ideas), so the plan never runs dry. Your own topics: add them to that file.
 - **Weekly learning:** after 4 uploads a channel compares its own videos' views and writes lessons
   into its next scripts. It runs by itself before making a video, at most once a week.
-- **`check_setup.bat`:** checks the PC is ready. It never shows your keys.
+- **Setup check:** the Autopilot page shows a "Before the first video" box listing anything
+  missing (Claude key, Pexels key...) with the fix; it disappears when everything is ready.
+  `check_setup.bat` shows the same list in a window. Neither ever shows your keys.
+- **YouTube loudness:** every long video ends at YouTube's volume level (-14 LUFS), like the
+  Shorts already did, so the voice doesn't sound weaker than other channels.
+- **Claude:** uses the current Sonnet model (same price per word), with room to think before it
+  writes, so scripts don't come back cut off.
 
 ---
 
@@ -155,9 +162,10 @@ playbook files. They feed the AI writer automatically. In short:
 
 ## 5. Set it up on your PC (one time, about 1 hour)
 
-1. **Update the app:** run `update.bat` (or pull this branch). Then double-click
-   `check_setup.bat`: it lists anything missing (ffmpeg, keys, voice) with the fix. Run it
-   again until it says **READY**.
+1. **Update the app:** run `update.bat`. If it says *"Wayne Factory is not on this PC yet"*,
+   press **y**: that installs the YouTube app (into `C:\Users\<you>\WayneFactory`) and a
+   "Wayne Factory" icon on the Desktop. Start it, open the Autopilot page and fix everything
+   in the **"Before the first video"** box until the box disappears.
 2. **Create the 3 channels** on YouTube (Brand Accounts under one Google account). Search
    each name first; backups are in `channels/NEW_CHANNELS.md` and `channel-kits/README.md`.
    Upload the logos and banners from `channels/` and `channel-kits/the-forgotten-lab/`.
@@ -165,9 +173,9 @@ playbook files. They feed the AI writer automatically. In short:
    or Ollama (free, local, weaker scripts).
 4. **Study the references:** double-click `study_channels.bat` (needs internet, ffmpeg; takes a while).
 5. **Autopilot page:** switch on *How They Profit* (1/week, long), *What If Lab* (7/week,
-   short, voice en-US-GuyNeural) and *The Forgotten Lab* (1/week, long). Keep publish on
-   **review**. If you already had Autopilot settings, add the two new channels there; the
-   defaults only apply to a fresh install.
+   short, voice Guy) and *The Forgotten Lab* (1/week, long). On a new install they are already
+   on; if you used the Autopilot before, they are added for you but switched off, so switch
+   them on. Keep publish on **review**.
 6. **Connect YouTube** for each channel (Connect button, once each).
 7. **Research page:** the two new channels have search words built in; adjust them anytime.
 8. Leave the app running; it works at night (default 02:30).

@@ -93,3 +93,54 @@ def test_autopilot_picks_short_engine_only_with_keys(monkeypatch):
     assert autopilot.uses_short_engine(chan)
     assert not autopilot.uses_short_engine({"name": "How They Profit", "length": "short"})  # long-format playbook
     assert not autopilot.uses_short_engine({"name": "What If Lab", "length": "long"})
+
+
+def test_a_whole_autopilot_night_for_what_if_lab(tmp_path, monkeypatch):
+    """Settings -> planned topic -> Short built with real clips -> waiting in the Review list with its checks."""
+    import functools
+
+    import autopilot
+    import photo_short
+    import playbook
+    import producer
+    import real_short
+    import studio_api
+
+    clips = tmp_path / "clips"
+    clips.mkdir()
+    for i in range(3):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30", "-t", "4",
+                        "-pix_fmt", "yuv420p", str(clips / f"c{i}.mp4")], check=True)
+    for name, fname in (("SETTINGS_FILE", "s.json"), ("STATE_FILE", "st.json")):
+        monkeypatch.setattr(autopilot, name, tmp_path / fname)
+    monkeypatch.setattr(autopilot, "TOKENS_DIR", tmp_path / "tokens")
+    monkeypatch.setattr(playbook, "LEARNED_DIR", tmp_path / "learned")
+    monkeypatch.setattr(producer, "CONTENT_ROOT", tmp_path / "content")
+    monkeypatch.setattr(real_short, "APP", tmp_path)
+    monkeypatch.setattr(short_maker, "APP_DIR", tmp_path)
+    monkeypatch.setattr(short_maker, "STORIES_DIR", tmp_path / "stories")
+    monkeypatch.setattr(short_maker, "make_short", functools.partial(short_maker.make_short, offline_clips=clips))
+    (tmp_path / "fonts").symlink_to(real_short.Path(__file__).resolve().parents[1] / "fonts")
+    monkeypatch.setattr(photo_short, "voice_lines", lambda texts, v, r: [np.sin(np.arange(24000) / 20).astype(np.float32) * 0.3
+                                                                        for _ in texts])
+    facts = json.dumps([{"claim": "After 17 hours reactions slow down", "check": "CDC drowsy driving page", "risk": "high"}])
+    writer = Writer(json.dumps(STORY), "[]", facts)
+    monkeypatch.setattr(studio_api, "make_writer", lambda engine, data: writer)
+    monkeypatch.setenv("PEXELS_API_KEY", "x")  # the Short engine is used once a stock-video key is saved
+
+    settings = autopilot.load_settings()
+    chan = next(c for c in settings["channels"] if c["name"] == "What If Lab")
+    assert chan["enabled"] and chan["publish"] == "review"
+    st = autopilot.load_state()
+    res = autopilot.make_one(chan, settings, st, lambda m: None)
+    assert "video_error" not in res
+
+    first_planned = playbook.queued_topics("What If Lab")[0]["title"]
+    assert first_planned in writer.prompts[0]  # the night's topic came from the plan
+    review = autopilot.review_list()
+    assert len(review) == 1
+    item = review[0]
+    assert item["channel"] == "What If Lab" and item["title"] == STORY["upload"]["title"] and item["exists"]
+    assert item["thumbs"] == [1] and "Sources:" in item["description"]
+    assert item["facts"] and item["originality"].get("ok") is True
+    assert autopilot._norm(first_planned) in autopilot.load_state()["channels"]["What If Lab"]["used"]
