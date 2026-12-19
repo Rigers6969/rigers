@@ -1,0 +1,107 @@
+# 30-Day Posting Plan (19 Dec 2026 - 17 Jan 2027)
+
+**What gets posted in 30 days:**
+- **What If Lab:** 30 Shorts, one every day at 7 pm.
+- **How They Profit:** 5 long videos, every Sunday at 6 pm.
+- **The Forgotten Lab:** 4 long videos, every Wednesday at 5 pm.
+
+Videos are **not made yet**, except Day 1. I start making them after you send me the viral videos
+you like, so they copy *how* those videos are made: the editing, pace, captions, sound and hook.
+We copy the **style**, never their story, clips or voice. Copying content gets a channel
+demonetized for "reused content".
+
+Each topic was checked for demand. Every fact is checked again, with sources, when its video is made.
+Topics can still change after I study your examples, or when one of our videos takes off (then we
+make more like it).
+
+---
+
+## The calendar
+
+| Day | Date | What If Lab Short (7 pm) | Long video |
+|---|---|---|---|
+| 1 | Sat Dec 19 | **What If Every Star Disappeared for 5 Seconds?** - READY | |
+| 2 | Sun Dec 20 | What If You Fell Into a Black Hole? | How They Profit (6 pm): **How Costco Really Makes Money** |
+| 3 | Mon Dec 21 | What If Earth Had No Tilt? *(shortest day of the year - no tilt means no seasons)* | |
+| 4 | Tue Dec 22 | What Happens If You Stay Awake for 24 Hours? | |
+| 5 | Wed Dec 23 | What If Earth Lost Gravity for 5 Seconds? | The Forgotten Lab (5 pm): **The Doctor Who Told Doctors to Wash Their Hands** |
+| 6 | Thu Dec 24 | What Happens If You Swallow Chewing Gum? | |
+| 7 | Fri Dec 25 | What If the Moon Disappeared? | |
+| 8 | Sat Dec 26 | What Happens If You Hold Your Breath Too Long? | |
+| 9 | Sun Dec 27 | What If You Went to Space Without a Suit? | How They Profit: **McDonald's Isn't a Burger Company** |
+| 10 | Mon Dec 28 | What Happens If You Crack Your Knuckles Every Day? | |
+| 11 | Tue Dec 29 | What If Earth Stopped Spinning for 5 Seconds? *(twist: at the North Pole you'd just turn)* | |
+| 12 | Wed Dec 30 | What Happens If Lightning Hits a Plane? | The Forgotten Lab: **The Woman Whose Cells Never Died** |
+| 13 | Thu Dec 31 | What If You Chased Midnight Around the World? *(New Year takes about 26 hours to cross the planet)* | |
+| 14 | Fri Jan 1 | What Happens If You Wake Up a Sleepwalker? | |
+| 15 | Sat Jan 2 | What If the Sun Turned Into a Black Hole? | |
+| 16 | Sun Jan 3 | What Happens If You Drink Seawater? | How They Profit: **How Ryanair Sells 10 Euro Flights and Still Makes Money** |
+| 17 | Mon Jan 4 | What If Earth Had Rings Like Saturn? | |
+| 18 | Tue Jan 5 | What Happens If You Fall Into the Mariana Trench? | |
+| 19 | Wed Jan 6 | What Happens If You Drop a Penny From a Skyscraper? | The Forgotten Lab: **The Man Who Couldn't Make New Memories** |
+| 20 | Thu Jan 7 | What Happens to Your Body in Space? | |
+| 21 | Fri Jan 8 | What If You Stood on Jupiter? | |
+| 22 | Sat Jan 9 | Why Is Yawning Contagious? | |
+| 23 | Sun Jan 10 | What If You Could Travel at the Speed of Light? | How They Profit: **Visa Never Lends You a Cent. So How Does It Make Billions?** |
+| 24 | Mon Jan 11 | What Happens If You Never Cut Your Hair? | |
+| 25 | Tue Jan 12 | What If You Fell Through a Tunnel to the Other Side of Earth? | |
+| 26 | Wed Jan 13 | What Happens If You Sneeze With Your Eyes Open? | The Forgotten Lab: **The Girls Who Glowed in the Dark** |
+| 27 | Thu Jan 14 | What Happens If You Swallow a Watermelon Seed? | |
+| 28 | Fri Jan 15 | What Happens When a Mosquito Bites You? | |
+| 29 | Sat Jan 16 | What If You Lived on Mars for a Year? | |
+| 30 | Sun Jan 17 | **Part 2 of our best Short of the month** (decided by the views) | How They Profit: **Starbucks Is Secretly a Bank** |
+
+The mix: space, body and "5 seconds" topics take turns, so the channel never repeats the same
+video two days in a row.
+
+---
+
+## Who makes what
+
+| Channel | Who makes it | What you do |
+|---|---|---|
+| **What If Lab** (Shorts) | **Me (Claude)**, here in the chat, **7 at a time** (one week). I send you the video files plus the title, description and tags for each. | Download them and schedule the whole week in YouTube Studio at once (5 minutes, see below). |
+| **How They Profit** + **The Forgotten Lab** (long videos) | **Your app** on your PC. The Autopilot makes them at night, with Claude writing the script and real stock footage. | In the Autopilot **Review** list: watch, check, then use the **Upload it yourself** box (about 10 minutes per video). |
+
+If you'd rather I make the long videos here too, tell me. I'd need you to allow the stock-video
+site (Pexels) and save your free Pexels key, the same way you allowed the voice site.
+
+---
+
+## How to post a whole week in 5 minutes (Shorts)
+
+1. Download the 7 videos and `UPLOAD.txt` that I send you.
+2. Open **studio.youtube.com** on your PC, on the **What If Lab** channel.
+3. Click **Create -> Upload videos** and drop in **all 7 videos at once**.
+4. For each video:
+   - copy the title and description from `UPLOAD.txt`;
+   - choose **Not made for kids** and **Altered content: Yes**;
+   - under **Visibility**, choose **Schedule** and set its day at **7:00 pm**.
+5. Done. YouTube posts one every day by itself.
+
+---
+
+## What I need from you now: the viral videos
+
+Send me **3 to 5 Shorts that you love**, in the style you want What If Lab to have.
+
+- **Best:** send the **video files**. On your phone, play the Short and use **screen recording**
+  (iPhone: Control Centre -> record button; Android: quick settings -> Screen recorder), then send
+  the recording here. With the file I can study every cut, caption, colour and sound, frame by
+  frame.
+- **Also fine:** paste the **links**. With links alone I can read the title, the numbers and
+  the words, but I can't study the editing frame by frame.
+
+When they arrive I will:
+1. break down how each one is made (hook, cut speed, captions, visuals, voice, music, ending);
+2. show you the style I'll copy, in a few lines;
+3. make **Days 2-8** in that style and send them for you to schedule.
+
+---
+
+## Check-ins
+
+- **Day 8 (Sat Dec 26):** send me a screenshot of YouTube Studio -> Analytics (views, swipe-away
+  rate, average view duration). I'll change the next week's videos based on what works.
+- **Day 15 and Day 22:** the same. Topics that win get a Part 2; topics that flop get replaced.
+- **Day 30:** we pick the best Short and make its Part 2.
