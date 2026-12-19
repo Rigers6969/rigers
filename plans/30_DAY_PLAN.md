@@ -5,7 +5,8 @@
 - **How They Profit:** 5 long videos, every Sunday at 6 pm.
 - **The Forgotten Lab:** 4 long videos, every Wednesday at 5 pm.
 
-**Days 1-8 are made** (What If Lab, the first week). The rest are not made yet. They copy *how* this month's viral videos are made: the
+**Days 1-8 are made** (What If Lab, the first week), and so are **the first two long videos**:
+How They Profit #1 (Costco, Sun Dec 20) and The Forgotten Lab #1 (Semmelweis, Wed Dec 23). The rest are not made yet. They copy *how* this month's viral videos are made: the
 editing, pace, captions, sound and hook. I found 35 of them (19 Dec), one folder per channel, in
 `viral_examples/` (open `VIRAL_VIDEOS.html` there).
 We copy the **style**, never their story, clips or voice. Copying content gets a channel
@@ -62,10 +63,26 @@ video two days in a row.
 | Channel | Who makes it | What you do |
 |---|---|---|
 | **What If Lab** (Shorts) | **Me (Claude)**, here in the chat, **7 at a time** (one week). I send you the video files plus the title, description and tags for each. | Download them and schedule the whole week in YouTube Studio at once (5 minutes, see below). |
-| **How They Profit** + **The Forgotten Lab** (long videos) | **Your app** on your PC. The Autopilot makes them at night, with Claude writing the script and real stock footage. | In the Autopilot **Review** list: watch, check, then use the **Upload it yourself** box (about 10 minutes per video). |
+| **How They Profit** + **The Forgotten Lab** (long videos) | **Episode 1 of each: me (Claude), here in the chat**, as animated explainers (no stock footage needed). After that: **your app** on your PC (the Autopilot makes them at night), or me again if you ask. | Upload each one yourself with its `UPLOAD.txt` (about 10 minutes per video, see below). |
 
-If you'd rather I make the long videos here too, tell me. I'd need you to allow the stock-video
-site (Pexels) and save your free Pexels key, the same way you allowed the voice site.
+### The first two long videos (made here, sent in the chat)
+
+| When | Channel | Video | Length |
+|---|---|---|---|
+| **Sun Dec 20, 6 pm** | How They Profit | The Real Reason Costco Makes Billions (Hint: It's the Card) | 8:13 |
+| **Wed Dec 23, 5 pm** | The Forgotten Lab | The Doctor They Locked Away for Saying 'Wash Your Hands' | 9:20 |
+
+Each one comes with 4 files: `final.mp4`, `thumbnail.jpg`, `subtitles.srt` and `UPLOAD.txt`
+(title, description with chapters, tags, pinned comment). To post one:
+1. YouTube Studio -> **Create -> Upload videos** -> pick `final.mp4`.
+2. Copy the title, description and tags from `UPLOAD.txt`. Upload `thumbnail.jpg`.
+3. **Altered or synthetic content: Yes** (AI voice). **Made for kids: No.**
+4. **Subtitles** -> Add language English -> Upload file -> With timing -> `subtitles.srt`.
+5. **End screen**: add "Subscribe" plus "Best for viewer" on the empty box at the end.
+6. **Visibility -> Schedule** for the day and time above. After it goes live, post the pinned comment and pin it.
+
+Both are over 8 minutes, so YouTube can put ad breaks in the middle once the channel is monetized.
+Their source is in `longs_src/` (one folder per episode, the engine in `longs_src/engine/`).
 
 ---
 
