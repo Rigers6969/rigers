@@ -14,6 +14,22 @@ results every week**, so each video is written with what the last ones taught.
 
 ---
 
+## What the app does now (added for launch)
+
+- **Cuts follow the voice.** Each long-video shot starts on the line it shows (Whisper finds the
+  words), long shots are split, and zooms alternate, so it no longer feels like a slideshow.
+- **Sound effects** on long videos: a soft whoosh on cuts (not every one), a *ching* on money
+  numbers, a pop on percentages, a stamp on dates. Made by the app, so no copyright issue.
+- **What If Lab Shorts** go through the real-clip Shorts engine (fast cuts, big captions, 8 to 12
+  lines) when a Pexels or Pixabay key is saved; otherwise the normal engine makes them.
+- **Topic queue:** 2+ weeks of hand-picked topics per channel in `playbooks/topics/`. They're used
+  first, then the app researches its own. Add a topic by adding a line to that file.
+- **Weekly learning:** after 4 uploads a channel compares its own videos' views and writes lessons
+  into its next scripts. It runs by itself before making a video, at most once a week.
+- **`check_setup.bat`:** checks the PC is ready. It never shows your keys.
+
+---
+
 ## 1. The 3 channels (and why these 3)
 
 | | **HOW THEY PROFIT** | **WHAT IF LAB** | **THE FORGOTTEN LAB** |
@@ -139,7 +155,9 @@ playbook files. They feed the AI writer automatically. In short:
 
 ## 5. Set it up on your PC (one time, about 1 hour)
 
-1. **Update the app:** run `update.bat` (or pull this branch).
+1. **Update the app:** run `update.bat` (or pull this branch). Then double-click
+   `check_setup.bat`: it lists anything missing (ffmpeg, keys, voice) with the fix. Run it
+   again until it says **READY**.
 2. **Create the 3 channels** on YouTube (Brand Accounts under one Google account). Search
    each name first; backups are in `channels/NEW_CHANNELS.md` and `channel-kits/README.md`.
    Upload the logos and banners from `channels/` and `channel-kits/the-forgotten-lab/`.
@@ -155,6 +173,12 @@ playbook files. They feed the AI writer automatically. In short:
 8. Leave the app running; it works at night (default 02:30).
 
 ## 6. Your 10 minutes per video
+
+The Review card now does part of the checking for you:
+- **Originality box:** how much of the script repeats your last 10 videos of that channel.
+  The app already rewrote a too-similar opening; if it still says *repeats*, reject the video.
+- **Facts to check box:** the numbers, names and dates in the script, riskiest first, also saved as
+  `FACTS_TO_CHECK.txt` in the video folder. Check those lines; that is most of step 2 below.
 
 1. Open the Review list, watch the first 30 seconds and skim the rest.
 2. Check every number and name against the source (annual report, encyclopedia, health site).
