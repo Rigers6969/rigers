@@ -5,8 +5,9 @@
 - **How They Profit:** 5 long videos, every Sunday at 6 pm.
 - **The Forgotten Lab:** 4 long videos, every Wednesday at 5 pm.
 
-Videos are **not made yet**, except Day 1. I start making them after you send me the viral videos
-you like, so they copy *how* those videos are made: the editing, pace, captions, sound and hook.
+Videos are **not made yet**, except Day 1. They copy *how* this month's viral videos are made: the
+editing, pace, captions, sound and hook. I found 35 of them (19 Dec), one folder per channel, in
+`viral_examples/` (open `VIRAL_VIDEOS.html` there).
 We copy the **style**, never their story, clips or voice. Copying content gets a channel
 demonetized for "reused content".
 
@@ -81,21 +82,24 @@ site (Pexels) and save your free Pexels key, the same way you allowed the voice 
 
 ---
 
-## What I need from you now: the viral videos
+## The viral examples (found 19 Dec)
 
-Send me **3 to 5 Shorts that you love**, in the style you want What If Lab to have.
+They are in the `viral_examples` folder, one folder per channel:
 
-- **Best:** send the **video files**. On your phone, play the Short and use **screen recording**
-  (iPhone: Control Centre -> record button; Android: quick settings -> Screen recorder), then send
-  the recording here. With the file I can study every cut, caption, colour and sound, frame by
-  frame.
-- **Also fine:** paste the **links**. With links alone I can read the title, the numbers and
-  the words, but I can't study the editing frame by frame.
+| Folder | What's inside |
+|---|---|
+| `1_What_If_Lab` | 14 viral Shorts (up to 23.9M views) |
+| `2_How_They_Profit` | 11 viral business videos (up to 4,626x their channel's normal views) |
+| `3_The_Forgotten_Lab` | 10 viral science-history videos (one is about Semmelweis, our first episode) |
 
-When they arrive I will:
-1. break down how each one is made (hook, cut speed, captions, visuals, voice, music, ending);
-2. show you the style I'll copy, in a few lines;
-3. make **Days 2-8** in that style and send them for you to schedule.
+- Double-click **`VIRAL_VIDEOS.html`** to see them all with pictures; click a picture to watch it.
+- Each folder's **`WHAT_TO_COPY.txt`** says what the viral ones do, what we copy, and new titles
+  for our planned videos.
+- **`DOWNLOAD_THE_VIDEOS.bat`** puts the real videos on your PC (about 1.5 GB), only for studying.
+
+Still like a Short that isn't in there? Send me a screen recording or the link and I'll add it.
+
+Next: I make **Days 2-8** in this style and send them for you to schedule.
 
 ---
 

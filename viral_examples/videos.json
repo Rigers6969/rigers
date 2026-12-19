@@ -1,0 +1,593 @@
+{
+ "found_on": "2026-12-19",
+ "source": "vidIQ outliers",
+ "channels": [
+  {
+   "channel": "What If Lab",
+   "folder": "1_What_If_Lab",
+   "kind": "Shorts",
+   "found": "YouTube Shorts from the last 3 months with 1M+ views, searched for science 'what if' scenarios.",
+   "patterns": [
+    "'For 5 seconds' is still exploding on tiny channels. Air for 5 s: a 4K-subscriber channel got 4.8M views. Friction for 5 s: 6.6K subscribers, 3.4M views. Keep using it.",
+    "The Sun is the hottest topic right now. Two Sun Shorts from tiny channels (1K and 2K subscribers) got 2.3M and 2.5M views this month. One uses the same 8-minute twist as our Day 1 video.",
+    "A big number on screen that keeps changing: a timer, a % meter, a speed scoreboard, a temperature gauge. Almost every winner has one, and it keeps people watching to the end.",
+    "Small captions, 1-3 words at a time, white with a black edge, the key word in yellow, in the lower middle. Not the huge 'Hormozi' captions.",
+    "Short. The biggest ones are 14-26 seconds (Sun 14 s, Moon 20 s, Hair 26 s). Most are under 60 seconds.",
+    "'You' and 'your' in the title: 'Your Hair', 'Your Pocket', 'Your Speed'. The viewer is the hero.",
+    "Title = the question + 1 emoji (😱 💀 🥶). Nothing else.",
+    "3D look. Realistic people (Molli Kroni), clean pastel scenes (bumbachi), low-poly cities (Curious Q). Space topics also work with plain space pictures like ours."
+   ],
+   "copy": [
+    "Keep the 'for 5 seconds' format and the big counter (we already do this in the stars video - make the counter bigger and keep it on screen all the time).",
+    "Make the captions smaller: medium size, 1-3 words, key word in yellow.",
+    "Make some Shorts 20-25 seconds instead of 40.",
+    "Put 'you/your' in titles: 'What If a Black Hole Appeared in Your Room for 5 Seconds?'",
+    "Do a 'YOU THINK vs REALITY' split screen once a week - it is easy and it is working right now.",
+    "Do NOT copy their pictures, voice or story - only the style."
+   ],
+   "ideas": [
+    {
+     "when": "Day 2",
+     "title": "What If a Black Hole Appeared in Your Room for 5 Seconds? 🕳️"
+    },
+    {
+     "when": "Day 5",
+     "title": "What If You Lost Gravity for 5 Seconds? 😱"
+    },
+    {
+     "when": "Day 7",
+     "title": "What If the Moon Disappeared for 5 Seconds? 🌕"
+    },
+    {
+     "when": "Day 11",
+     "title": "What If Earth Stopped Spinning for 5 Seconds? (North Pole twist) 💀"
+    },
+    {
+     "when": "Day 15",
+     "title": "What If the Sun Turned Into a Black Hole? (YOU THINK vs REALITY) ☀️"
+    }
+   ],
+   "videos": [
+    {
+     "id": "jgsIDwOiERQ",
+     "title": "What If Your Hair Had Nerves 😱",
+     "channel": "Zack D. Films",
+     "subscribers": "30M",
+     "views": "23.9M",
+     "times_normal": "1.1x",
+     "length": "0:26",
+     "posted": "2026-10-05",
+     "why": "The king of this format. One simple body question, 26 seconds, clean 3D close-ups, tiny 1-word captions.",
+     "url": "https://www.youtube.com/shorts/jgsIDwOiERQ",
+     "thumbnail": "1_What_If_Lab/thumbnails/01_what-if-your-hair-had-nerves.jpg"
+    },
+    {
+     "id": "hzKoTQZznos",
+     "title": "What Actually Happens If You Have Super Speed in Real Life",
+     "channel": "Molli Kroni",
+     "subscribers": "48.9K",
+     "views": "9.5M",
+     "times_normal": "3.7x",
+     "length": "1:00",
+     "posted": "2026-10-15",
+     "why": "Realistic 3D person in a real street. Small channel, giant views: the 'you' scenario sells.",
+     "url": "https://www.youtube.com/shorts/hzKoTQZznos",
+     "thumbnail": "1_What_If_Lab/thumbnails/02_what-actually-happens-if-you-have-super-speed-in-r.jpg"
+    },
+    {
+     "id": "ecWrgRlK4gs",
+     "title": "What if Earth lost its air for 5 seconds",
+     "channel": "WHAT IF? | 3D SIMULATIONS",
+     "subscribers": "4K",
+     "views": "4.8M",
+     "times_normal": "1419x",
+     "length": "1:01",
+     "posted": "2026-10-22",
+     "why": "Our exact format. A big live timer on screen ('TIME WITHOUT AIR 1.58 s') and a 'SIMULATION' label at the top.",
+     "url": "https://www.youtube.com/shorts/ecWrgRlK4gs",
+     "thumbnail": "1_What_If_Lab/thumbnails/03_what-if-earth-lost-its-air-for-5-seconds.jpg"
+    },
+    {
+     "id": "hGRQUzqzaMY",
+     "title": "What If A Black Hole Appeared In Your Pocket For 5 Seconds",
+     "channel": "Molli Kroni",
+     "subscribers": "48.9K",
+     "views": "3.9M",
+     "times_normal": "1.5x",
+     "length": "0:55",
+     "posted": "2026-10-15",
+     "why": "'For 5 seconds' + 'your pocket' = personal and impossible. Our Day 2 is a black hole too.",
+     "url": "https://www.youtube.com/shorts/hGRQUzqzaMY",
+     "thumbnail": "1_What_If_Lab/thumbnails/04_what-if-a-black-hole-appeared-in-your-pocket-for-5.jpg"
+    },
+    {
+     "id": "GhIkJqBgyzI",
+     "title": "What If Friction Disappeared 5 Seconds",
+     "channel": "Curious Q",
+     "subscribers": "6.6K",
+     "views": "3.4M",
+     "times_normal": "695x",
+     "length": "0:49",
+     "posted": "2026-10-20",
+     "why": "Simple low-poly 3D. A '76% FRICTION' meter counts down on screen. Key word of each caption in yellow.",
+     "url": "https://www.youtube.com/shorts/GhIkJqBgyzI",
+     "thumbnail": "1_What_If_Lab/thumbnails/05_what-if-friction-disappeared-5-seconds.jpg"
+    },
+    {
+     "id": "CTDUI1NuBIQ",
+     "title": "What If the Moon Got Too Close? 🌕💀",
+     "channel": "Space Journey",
+     "subscribers": "15.2K",
+     "views": "3.4M",
+     "times_normal": "32x",
+     "length": "0:20",
+     "posted": "2026-11-02",
+     "why": "Only 20 seconds. One huge picture and a white title bar at the top ('Pov: Goodbye Moon...'). Our Day 7 is the Moon.",
+     "url": "https://www.youtube.com/shorts/CTDUI1NuBIQ",
+     "thumbnail": "1_What_If_Lab/thumbnails/06_what-if-the-moon-got-too-close.jpg"
+    },
+    {
+     "id": "BGCrrl0IKaw",
+     "title": "Why Solar-Powered Humans Are Bad",
+     "channel": "Low Poly Shorts",
+     "subscribers": "1.3M",
+     "views": "3.3M",
+     "times_normal": "1.1x",
+     "length": "0:40",
+     "posted": "2026-11-05",
+     "why": "Funny, ugly-on-purpose 3D. Title twist: 'Why X Is Bad' instead of 'What if X'.",
+     "url": "https://www.youtube.com/shorts/BGCrrl0IKaw",
+     "thumbnail": "1_What_If_Lab/thumbnails/07_why-solarpowered-humans-are-bad.jpg"
+    },
+    {
+     "id": "5O1KjDw0vg8",
+     "title": "How heavy would a planet-sized snake be? 🐍⚖️",
+     "channel": "bumbachi",
+     "subscribers": "17.2K",
+     "views": "3.2M",
+     "times_normal": "221x",
+     "length": "0:43",
+     "posted": "2026-12-12",
+     "why": "6 days old and still climbing. Clean pastel 3D, one object at a time, white captions with a black edge.",
+     "url": "https://www.youtube.com/shorts/5O1KjDw0vg8",
+     "thumbnail": "1_What_If_Lab/thumbnails/08_how-heavy-would-a-planetsized-snake-be.jpg"
+    },
+    {
+     "id": "ll7QsEo4vyI",
+     "title": "What If Humans Could Breathe Underwater?",
+     "channel": "wesheda",
+     "subscribers": "9.1K",
+     "views": "2.7M",
+     "times_normal": "116x",
+     "length": "1:15",
+     "posted": "2026-10-03",
+     "why": "Flat 2D cartoon works too. Captions 2-3 words, the key word in yellow.",
+     "url": "https://www.youtube.com/shorts/ll7QsEo4vyI",
+     "thumbnail": "1_What_If_Lab/thumbnails/09_what-if-humans-could-breathe-underwater.jpg"
+    },
+    {
+     "id": "Va802UWjdxY",
+     "title": "How long would we survive without the Sun? 🥶",
+     "channel": "What If Insider",
+     "subscribers": "2.2K",
+     "views": "2.5M",
+     "times_normal": "3354x",
+     "length": "1:12",
+     "posted": "2026-12-02",
+     "why": "3,354x their normal! The Sun is the hottest topic right now. Two-line bold title at the top: 'THE SUN / IS GONE' (white + orange).",
+     "url": "https://www.youtube.com/shorts/Va802UWjdxY",
+     "thumbnail": "1_What_If_Lab/thumbnails/10_how-long-would-we-survive-without-the-sun.jpg"
+    },
+    {
+     "id": "BeVD70Hms94",
+     "title": "If the Sun Vanished, You'd Still See It for 8 Minutes ☀️",
+     "channel": "Curious Orbit",
+     "subscribers": "1.1K",
+     "views": "2.3M",
+     "times_normal": "825x",
+     "length": "0:14",
+     "posted": "2026-11-23",
+     "why": "The same 8-minute twist as our Day 1 stars video - proof our idea works. Only 14 seconds. 'YOU THINK vs REALITY' split screen with two timers.",
+     "url": "https://www.youtube.com/shorts/BeVD70Hms94",
+     "thumbnail": "1_What_If_Lab/thumbnails/11_if-the-sun-vanished-youd-still-see-it-for-8-minute.jpg"
+    },
+    {
+     "id": "J3FGqISDiRM",
+     "title": "What if your SPEED doubled every 2 seconds?",
+     "channel": "Alternate Outcomes Animations",
+     "subscribers": "11.1K",
+     "views": "1.5M",
+     "times_normal": "105x",
+     "length": "0:46",
+     "posted": "2026-10-11",
+     "why": "A number that keeps growing ('YOUR SPEED AFTER 13 s: Mach 1.4') keeps people watching to the end.",
+     "url": "https://www.youtube.com/shorts/J3FGqISDiRM",
+     "thumbnail": "1_What_If_Lab/thumbnails/12_what-if-your-speed-doubled-every-2-seconds.jpg"
+    },
+    {
+     "id": "yFdXrZv39fs",
+     "title": "What If The Speed Of Light Was 1 m/s",
+     "channel": "Molli Kroni",
+     "subscribers": "48.9K",
+     "views": "1.4M",
+     "times_normal": "19x",
+     "length": "0:51",
+     "posted": "2026-11-17",
+     "why": "A big scoreboard counter ('YOUR SPEED 0.9999 m/s'). Our Day 23 is the speed of light.",
+     "url": "https://www.youtube.com/shorts/yFdXrZv39fs",
+     "thumbnail": "1_What_If_Lab/thumbnails/13_what-if-the-speed-of-light-was-1-ms.jpg"
+    },
+    {
+     "id": "35No369rmq0",
+     "title": "What If We Cool Down the Sun?",
+     "channel": "Kurzgesagt – In a Nutshell",
+     "subscribers": "25.9M",
+     "views": "1.2M",
+     "times_normal": "0.8x",
+     "length": "1:19",
+     "posted": "2026-10-24",
+     "why": "The gold standard: flat colourful art, a temperature gauge on screen, small calm captions.",
+     "url": "https://www.youtube.com/shorts/35No369rmq0",
+     "thumbnail": "1_What_If_Lab/thumbnails/14_what-if-we-cool-down-the-sun.jpg"
+    }
+   ]
+  },
+  {
+   "channel": "How They Profit",
+   "folder": "2_How_They_Profit",
+   "kind": "long videos",
+   "found": "Long videos from the last 6 months with 300K+ views about how a company or business makes money.",
+   "patterns": [
+    "Tiny channels win with the right title. 1.2K-6K subscribers -> 400K to 1.4M views. The topic and title matter more than channel size.",
+    "The title is a puzzle or a secret: 'The Real Reason X Makes Billions (It's Not Y)', 'How X Makes Money From EMPTY rooms', 'The Dirty Secret Behind X', 'Why is X so cheap?', 'How Is X Still A Thing?', 'The Dark Business of X'.",
+    "Thumbnail = 2-4 huge words + one object + one money number. 'THE $2 TRAP', 'THE DEBT TRAP', 'LESS THAN WORTHLESS', '$2.4B' with an arrow.",
+    "Two thumbnail looks win: a dark, dramatic product shot, or a clean white diagram with labelled arrows and % numbers.",
+    "Length 9-26 minutes. The closest models (SpaceX 12:45, Temu 9:31, hotels 9:44) match our 8-12 minute plan.",
+    "Hidden money in everyday places: hotels, resorts, gyms, nightclubs, Netflix, Temu. Things everyone knows, money nobody sees."
+   ],
+   "copy": [
+    "Use the puzzle titles below for our 5 planned videos.",
+    "Thumbnails: 2-4 huge words + the brand's product + one big money number with an arrow.",
+    "Inside the video: labelled diagrams with % numbers for every money source (cheap for the app to make).",
+    "Keep 8-12 minutes.",
+    "Do NOT copy their footage, script or voice - only the style."
+   ],
+   "ideas": [
+    {
+     "when": "Sun 20 Dec",
+     "title": "The Real Reason Costco Makes Billions (Hint: It's the Card) - thumbnail: '$65 CARD' + the membership card with a big arrow (check the newest yearly numbers first)"
+    },
+    {
+     "when": "Sun 27 Dec",
+     "title": "McDonald's Isn't a Burger Company - thumbnail: 'NOT BURGERS' + golden arches on a pile of land deeds"
+    },
+    {
+     "when": "Sun 3 Jan",
+     "title": "How Ryanair Makes Money on €15 Flights - thumbnail: 'THE €15 TRAP'"
+    },
+    {
+     "when": "Sun 10 Jan",
+     "title": "Visa Never Lends You a Cent. So How Does It Make Billions? - thumbnail: '$0 LOANS?'"
+    },
+    {
+     "when": "Sun 17 Jan",
+     "title": "Starbucks Is Secretly a Bank? - thumbnail: 'A BANK?' + a coffee cup full of cash"
+    }
+   ],
+   "videos": [
+    {
+     "id": "AyAQ3Bkxamo",
+     "title": "The Real Reason SpaceX Makes Billions (It's Not Rockets)",
+     "channel": "How They Make Billions",
+     "subscribers": "3.5K",
+     "views": "1.4M",
+     "times_normal": "215x",
+     "length": "12:45",
+     "posted": "2026-11-01",
+     "why": "The closest model to our channel - even the name. 12:45 long. Thumbnail: one product cut open, glowing, '$2.4B' with an arrow.",
+     "url": "https://www.youtube.com/watch?v=AyAQ3Bkxamo",
+     "thumbnail": "2_How_They_Profit/thumbnails/01_the-real-reason-spacex-makes-billions-its-not-rock.jpg"
+    },
+    {
+     "id": "g0OFnltJoxM",
+     "title": "How Luxury Hotels Make Money From Empty Rooms",
+     "channel": "Grey Finances",
+     "subscribers": "5.8K",
+     "views": "1M",
+     "times_normal": "4626x",
+     "length": "16:22",
+     "posted": "2026-09-22",
+     "why": "4,626x their normal! The title is a puzzle: how can EMPTY rooms make money? Thumbnail: 'EMPTY... BUT PROFITABLE?'",
+     "url": "https://www.youtube.com/watch?v=g0OFnltJoxM",
+     "thumbnail": "2_How_They_Profit/thumbnails/02_how-luxury-hotels-make-money-from-empty-rooms.jpg"
+    },
+    {
+     "id": "DZFmQrpuMAc",
+     "title": "The Dirty Secret Behind Temu's Cheap Products",
+     "channel": "The Business Frame",
+     "subscribers": "1.4K",
+     "views": "799K",
+     "times_normal": "694x",
+     "length": "9:31",
+     "posted": "2026-11-04",
+     "why": "1.4K subscribers, 799K views. 'Dirty secret' + a famous brand. Thumbnail: 'THE $2 TRAP' in black and red.",
+     "url": "https://www.youtube.com/watch?v=DZFmQrpuMAc",
+     "thumbnail": "2_How_They_Profit/thumbnails/03_the-dirty-secret-behind-temus-cheap-products.jpg"
+    },
+    {
+     "id": "13q83q7rFbw",
+     "title": "8 BORING BUSINESSES That Make Money While You Sleep",
+     "channel": "Growth Story Studio",
+     "subscribers": "65.9K",
+     "views": "2.8M",
+     "times_normal": "1808x",
+     "length": "20:54",
+     "posted": "2026-07-12",
+     "why": "A list video in cartoon style. 'Make money while you sleep' is a dream everybody clicks.",
+     "url": "https://www.youtube.com/watch?v=13q83q7rFbw",
+     "thumbnail": "2_How_They_Profit/thumbnails/04_8-boring-businesses-that-make-money-while-you-slee.jpg"
+    },
+    {
+     "id": "C_QOhocPHXY",
+     "title": "The Economy Behind Netflix | How Netflix Makes Money",
+     "channel": "DZ Finance",
+     "subscribers": "3.1K",
+     "views": "399K",
+     "times_normal": "481x",
+     "length": "20:13",
+     "posted": "2026-08-21",
+     "why": "Plain 'How X makes money' still works with a strong brand. White background, red brand colour, arrow.",
+     "url": "https://www.youtube.com/watch?v=C_QOhocPHXY",
+     "thumbnail": "2_How_They_Profit/thumbnails/05_the-economy-behind-netflix-how-netflix-makes-money.jpg"
+    },
+    {
+     "id": "el7Pero46oo",
+     "title": "How All-Inclusive Resorts Make Money",
+     "channel": "Marcus Explains",
+     "subscribers": "37.1K",
+     "views": "876K",
+     "times_normal": "17x",
+     "length": "25:47",
+     "posted": "2026-10-05",
+     "why": "Thumbnail full of labelled numbers ('90% PROFIT MARGIN', '30% DRINK COST') + the word 'RIPOFF'.",
+     "url": "https://www.youtube.com/watch?v=el7Pero46oo",
+     "thumbnail": "2_How_They_Profit/thumbnails/06_how-allinclusive-resorts-make-money.jpg"
+    },
+    {
+     "id": "G7-H0V1dFcE",
+     "title": "How Five-Star Hotels Make Money | The Business Behind Luxury Hotels",
+     "channel": "The Business Vault",
+     "subscribers": "10.4K",
+     "views": "654K",
+     "times_normal": "44x",
+     "length": "9:44",
+     "posted": "2026-08-19",
+     "why": "A diagram thumbnail: the building in the middle, every money source labelled with an arrow. 9:44 long.",
+     "url": "https://www.youtube.com/watch?v=G7-H0V1dFcE",
+     "thumbnail": "2_How_They_Profit/thumbnails/07_how-fivestar-hotels-make-money-the-business-behind.jpg"
+    },
+    {
+     "id": "_l-5HBTQwYc",
+     "title": "Why is Mr DIY so cheap?",
+     "channel": "Ziet Invests",
+     "subscribers": "283K",
+     "views": "1.1M",
+     "times_normal": "10x",
+     "length": "17:45",
+     "posted": "2026-08-24",
+     "why": "'Why is X so cheap?' Thumbnail: two products side by side with two price tags. No words needed.",
+     "url": "https://www.youtube.com/watch?v=_l-5HBTQwYc",
+     "thumbnail": "2_How_They_Profit/thumbnails/08_why-is-mr-diy-so-cheap.jpg"
+    },
+    {
+     "id": "obpLLwCSByE",
+     "title": "How Is Yahoo Still A Thing?",
+     "channel": "How Business Worked",
+     "subscribers": "302K",
+     "views": "754K",
+     "times_normal": "2.8x",
+     "length": "23:31",
+     "posted": "2026-10-06",
+     "why": "Cheeky title. Thumbnail: 'LESS THAN WORTHLESS' over the logo.",
+     "url": "https://www.youtube.com/watch?v=obpLLwCSByE",
+     "thumbnail": "2_How_They_Profit/thumbnails/09_how-is-yahoo-still-a-thing.jpg"
+    },
+    {
+     "id": "Hr_T0JPT4vM",
+     "title": "The Dark Business of the Snap-on Truck",
+     "channel": "The Business Seagull",
+     "subscribers": "1.2K",
+     "views": "528K",
+     "times_normal": "39x",
+     "length": "32:12",
+     "posted": "2026-10-18",
+     "why": "1.2K subscribers. 'The dark business of' + a thing people see every day. Thumbnail: 'THE DEBT TRAP' + a sad worker.",
+     "url": "https://www.youtube.com/watch?v=Hr_T0JPT4vM",
+     "thumbnail": "2_How_They_Profit/thumbnails/10_the-dark-business-of-the-snapon-truck.jpg"
+    },
+    {
+     "id": "TNpH3gQHYh0",
+     "title": "The Economics Of Owning A Nightclub",
+     "channel": "Zanroo Finance",
+     "subscribers": "6K",
+     "views": "476K",
+     "times_normal": "25x",
+     "length": "26:06",
+     "posted": "2026-07-10",
+     "why": "'So you want to buy a nightclub' - the viewer imagines owning it. Labelled diagram thumbnail.",
+     "url": "https://www.youtube.com/watch?v=TNpH3gQHYh0",
+     "thumbnail": "2_How_They_Profit/thumbnails/11_the-economics-of-owning-a-nightclub.jpg"
+    }
+   ]
+  },
+  {
+   "channel": "The Forgotten Lab",
+   "folder": "3_The_Forgotten_Lab",
+   "kind": "long videos",
+   "found": "Long videos from the last 12 months with 300K+ views about science history, inventors and discoveries.",
+   "patterns": [
+    "Small channels win here too. 4K-8K subscribers -> 0.5M to 1.8M views.",
+    "Our topics are proven. The 'Soap' video with Semmelweis on the thumbnail got 31x its normal views. Radioactive topics (uranium glass 133x, enriched uranium 394x) are hot - good news for our Radium Girls episode.",
+    "Title = a twist or a mystery: '...And Nobody Believed It', 'The Machine That Killed Its Inventor', 'What Was Inside?', 'We Were Wrong About...', '...That You've Never Heard Of'.",
+    "Thumbnail = 2-3 huge words + one glowing object on a dark background, often with a question mark or a red arrow ('WHAT DIVERS FOUND', 'RADIOACTIVE GLASS?', 'THIS SHOULDN'T EXIST'). Or an old sepia photo with elegant letters.",
+    "Length: the fastest-growing ones are 7-13 minutes (Challenger 11:39, Uranium 10:48, Rock shelter 7:18). Longer ones (17-34 min) also work."
+   ],
+   "copy": [
+    "Use the twist titles below for our 4 planned episodes.",
+    "Make the first episodes 10-14 minutes, not 18.",
+    "Thumbnails: dark background, one glowing object, 2-3 huge words with a question mark.",
+    "Do NOT copy their footage, script or voice - only the style."
+   ],
+   "ideas": [
+    {
+     "when": "Wed 23 Dec",
+     "title": "The Doctor Who Begged Doctors to Wash Their Hands - And Died in an Asylum - thumbnail: 'NOBODY LISTENED' + glowing bar of soap"
+    },
+    {
+     "when": "Wed 30 Dec",
+     "title": "The Woman Whose Cells Never Died - thumbnail: 'STILL ALIVE?' + glowing cells in a dish"
+    },
+    {
+     "when": "Wed 6 Jan",
+     "title": "The Man Who Couldn't Make New Memories for 55 Years - thumbnail: 'FORGOT EVERYTHING'"
+    },
+    {
+     "when": "Wed 13 Jan",
+     "title": "The Glowing Paint That Poisoned the Girls Who Used It - thumbnail: 'GLOWING POISON' + a glowing watch dial"
+    }
+   ],
+   "videos": [
+    {
+     "id": "BDfZGNvi-WU",
+     "title": "Navy Divers Found Challenger's Crew Cabin. What Was Inside?",
+     "channel": "Rocketyard",
+     "subscribers": "5.1K",
+     "views": "1.8M",
+     "times_normal": "557x",
+     "length": "11:39",
+     "posted": "2026-11-25",
+     "why": "5.1K subscribers, 1.8M views, 11:39 long. 'What was inside?' is a question you must click. Thumbnail: 'WHAT DIVERS FOUND'.",
+     "url": "https://www.youtube.com/watch?v=BDfZGNvi-WU",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/01_navy-divers-found-challengers-crew-cabin-what-was.jpg"
+    },
+    {
+     "id": "68lNiatVLfc",
+     "title": "How Is Enriched Uranium Made? The Dangerous Process Behind Nuclear Power",
+     "channel": "Stories Behind Everything",
+     "subscribers": "55.6K",
+     "views": "4.2M",
+     "times_normal": "394x",
+     "length": "10:48",
+     "posted": "2026-04-04",
+     "why": "Radioactive = huge. A glowing green picture and no words on the thumbnail. 10:48 long.",
+     "url": "https://www.youtube.com/watch?v=68lNiatVLfc",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/02_how-is-enriched-uranium-made-the-dangerous-process.jpg"
+    },
+    {
+     "id": "KR6NZbUnY04",
+     "title": "How Uranium Went From Glassware to Nuclear Energy",
+     "channel": "Odd Questions",
+     "subscribers": "7.8K",
+     "views": "506K",
+     "times_normal": "133x",
+     "length": "24:37",
+     "posted": "2026-09-27",
+     "why": "Same family as our Radium Girls episode. Thumbnail: glowing glass + 'RADIOACTIVE GLASS?'",
+     "url": "https://www.youtube.com/watch?v=KR6NZbUnY04",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/03_how-uranium-went-from-glassware-to-nuclear-energy.jpg"
+    },
+    {
+     "id": "SdTnq9koPus",
+     "title": "How Soap Saved Civilization — And Nobody Believed It | Weird History",
+     "channel": "The Hidden History Project",
+     "subscribers": "29.4K",
+     "views": "338K",
+     "times_normal": "31x",
+     "length": "16:59",
+     "posted": "2026-04-09",
+     "why": "The man on the thumbnail is Semmelweis - the subject of OUR first episode (23 Dec). Proof the topic works. 'And nobody believed it' = the hook.",
+     "url": "https://www.youtube.com/watch?v=SdTnq9koPus",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/04_how-soap-saved-civilization-and-nobody-believed-it.jpg"
+    },
+    {
+     "id": "jcgqQuoFbKU",
+     "title": "The History of the Diesel Engine — The Machine That Killed Its Inventor",
+     "channel": "Construction Legends",
+     "subscribers": "76K",
+     "views": "535K",
+     "times_normal": "8.5x",
+     "length": "33:40",
+     "posted": "2026-08-20",
+     "why": "'The machine that killed its inventor' - a dark twist about a normal thing. Old sepia photo look with elegant letters.",
+     "url": "https://www.youtube.com/watch?v=jcgqQuoFbKU",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/05_the-history-of-the-diesel-engine-the-machine-that.jpg"
+    },
+    {
+     "id": "lhBBGlAdcYw",
+     "title": "The Pennsylvania Rock Shelter Archaeologists Still Argue About",
+     "channel": "Genefall",
+     "subscribers": "4.4K",
+     "views": "499K",
+     "times_normal": "260x",
+     "length": "7:18",
+     "posted": "2026-07-27",
+     "why": "Only 7:18 long. 'Still argue about' = an open mystery. Thumbnail: 'THIS SHOULDN'T EXIST' + red arrow.",
+     "url": "https://www.youtube.com/watch?v=lhBBGlAdcYw",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/06_the-pennsylvania-rock-shelter-archaeologists-still.jpg"
+    },
+    {
+     "id": "R1W9wkStaDI",
+     "title": "Stupid Ideas That Accidentally Solved Everything",
+     "channel": "Chill Dude Explains",
+     "subscribers": "768K",
+     "views": "620K",
+     "times_normal": "10x",
+     "length": "13:13",
+     "posted": "2026-02-17",
+     "why": "Funny stick-figure cartoons can carry science history. 'Accidentally' is a great word.",
+     "url": "https://www.youtube.com/watch?v=R1W9wkStaDI",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/07_stupid-ideas-that-accidentally-solved-everything.jpg"
+    },
+    {
+     "id": "NdkiQAqcWYo",
+     "title": "History's Greatest Heroes That You've Never Heard Of [NO AI]",
+     "channel": "Chat History",
+     "subscribers": "1.1M",
+     "views": "530K",
+     "times_normal": "1x",
+     "length": "21:44",
+     "posted": "2026-12-04",
+     "why": "'You've never heard of' = exactly our channel idea. Note the '[NO AI]' tag - viewers like hand-made work.",
+     "url": "https://www.youtube.com/watch?v=NdkiQAqcWYo",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/08_historys-greatest-heroes-that-youve-never-heard-of.jpg"
+    },
+    {
+     "id": "ck8QZWgNJA0",
+     "title": "Your Life as Nikola Tesla",
+     "channel": "In Their Shoes",
+     "subscribers": "8.1K",
+     "views": "457K",
+     "times_normal": "3x",
+     "length": "20:18",
+     "posted": "2026-10-06",
+     "why": "'Your life as...' puts the viewer inside the scientist's life. Thumbnail: a scared cartoon Tesla + 'Half a Million Volts'.",
+     "url": "https://www.youtube.com/watch?v=ck8QZWgNJA0",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/09_your-life-as-nikola-tesla.jpg"
+    },
+    {
+     "id": "JvftDNhNz68",
+     "title": "We Were Wrong About Mariana Trench",
+     "channel": "Science Revealed",
+     "subscribers": "20.7K",
+     "views": "398K",
+     "times_normal": "2.3x",
+     "length": "22:03",
+     "posted": "2026-01-05",
+     "why": "'We were wrong about' = a twist title. Dark, cinematic thumbnail with a thin elegant title.",
+     "url": "https://www.youtube.com/watch?v=JvftDNhNz68",
+     "thumbnail": "3_The_Forgotten_Lab/thumbnails/10_we-were-wrong-about-mariana-trench.jpg"
+    }
+   ]
+  }
+ ]
+}

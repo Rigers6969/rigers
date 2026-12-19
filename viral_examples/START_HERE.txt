@@ -1,0 +1,18 @@
+﻿VIRAL EXAMPLES - one folder for each channel
+Found on 19 Dec 2026 with vidIQ. Views are from that day.
+
+1. Double-click VIRAL_VIDEOS.html to see them all with pictures.
+   Click a picture to watch the video on YouTube.
+
+2. Each channel folder has:
+   WHAT_TO_COPY.txt  what the viral videos do, what we copy, and title ideas for our next videos
+   thumbnails        their thumbnails and covers
+   links.txt         the YouTube links
+
+   1_What_If_Lab        14 viral Shorts
+   2_How_They_Profit    11 viral long videos
+   3_The_Forgotten_Lab  10 viral long videos
+
+3. Want the real videos on this PC? Double-click DOWNLOAD_THE_VIDEOS.bat.
+   About 1.5 GB. They go into a "videos" folder inside each channel folder.
+   They are ONLY for studying the style. Never upload them or parts of them.
