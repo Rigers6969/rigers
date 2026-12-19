@@ -132,6 +132,34 @@ def unique_slug(base: str) -> str:
     return slug
 
 
+SYNC_NOTE = """
+
+TIMING: the picture must change exactly when the narrator reaches its moment. So give one entry every {every} of narration (count about 2.5 spoken words per second), and for EACH entry also copy the first 4-8 words of the script sentence where that picture should appear, word for word as written in the script.
+Respond with ONLY a JSON array of objects, in script order, like:
+[{{"at": "Costco sells you a hot dog", "shot": "hot dog close up"}}, {{"at": "The real business is the card", "shot": "membership card in wallet"}}]
+The first entry's "at" is the script's first words. No other text, no markdown fences.
+"""
+
+
+def generate_shot_plan(writer, script: str, every: str = "10-15 seconds") -> tuple[list[str], list[str]]:
+    """(shots, anchors): the visual for each shot and the script words where it starts.
+    Falls back to the plain shot list (no anchors) if the model doesn't return anchors."""
+    prompt = SHOTLIST_PROMPT.format(script=script[:12000]).split("Respond with ONLY")[0] + SYNC_NOTE.format(every=every)
+    raw = writer._call_model(prompt, max_tokens=4096)
+    items = extract_json_items(raw) or []
+    shots, anchors = [], []
+    for item in items:
+        if isinstance(item, dict) and str(item.get("shot") or item.get("description") or "").strip():
+            shots.append(str(item.get("shot") or item.get("description")).strip())
+            anchors.append(str(item.get("at") or "").strip())
+        elif isinstance(item, str) and item.strip():
+            shots.append(item.strip())
+            anchors.append("")
+    if not shots:
+        return generate_shot_list(writer, script), []
+    return shots, anchors if sum(1 for a in anchors if a) >= max(2, len(anchors) // 2) else []
+
+
 def generate_shot_list(writer, script: str) -> list[str]:
     raw = writer._call_model(SHOTLIST_PROMPT.format(script=script[:6000]), max_tokens=1024)
     items = extract_json_items(raw)
@@ -290,8 +318,14 @@ def produce_video(
     (video_dir / "script.txt").write_text(script, encoding="utf-8")
 
     report("Planning shots...")
-    shots = prepared.get("shots") or generate_shot_list(writer, script)
+    anchors: list[str] = []
+    if prepared.get("shots"):
+        shots = prepared["shots"]
+    else:
+        shots, anchors = generate_shot_plan(writer, script, every="3-5 seconds" if is_short else "10-15 seconds")
     (video_dir / "shots.json").write_text(json.dumps(shots, indent=2), encoding="utf-8")
+    if anchors:  # lets the editor start each picture on its own line (sync.py)
+        (video_dir / "shot_anchors.json").write_text(json.dumps(anchors, indent=2, ensure_ascii=False), encoding="utf-8")
 
     report("Writing YouTube/Instagram/Facebook metadata...")
     metadata = prepared.get("metadata") or generate_metadata(writer, topic, channel, script)
@@ -328,7 +362,7 @@ def produce_video(
 
             assemble_video(
                 video_dir, progress=lambda m: report(f"Video: {m}"), style=style,
-                aspect="9:16" if is_short else "16:9",
+                aspect="9:16" if is_short else "16:9", sync=True,
             )
         except Exception as exc:
             # Script/voiceover/metadata are still real, useful output even if
@@ -342,8 +376,10 @@ def produce_video(
                 from video_editor import apply_edits, load_look
 
                 look = load_look()  # set on the Produce page: caption style, size, zooms
+                words_file = video_dir / "words.json"  # already transcribed for the synced cuts: reuse it
                 apply_edits(
                     video_dir,
+                    known_words=json.loads(words_file.read_text(encoding="utf-8")) if words_file.exists() else None,
                     add_captions=is_short or look["long_captions"],
                     caption_style=look["caption_style"],
                     caption_size=look["caption_size"],

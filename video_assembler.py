@@ -10,9 +10,8 @@ the slices are concatenated and muxed with the voiceover. If there are
 too few images for the runtime (each would be held longer than
 MAX_SHOT_SECONDS), the found images are cycled instead, alternating
 zoom-in/zoom-out on repeats, rather than holding one static photo for
-the whole video. No per-shot narration-timing alignment, no transitions
-beyond hard cuts, no captions - those are real next steps once this
-baseline is proven out.
+the whole video. With sync=True and a shot list that has anchors, sync.py
+places every shot on the second its line is spoken instead.
 """
 from __future__ import annotations
 
@@ -177,9 +176,29 @@ def _dynamic_durations(n: int, avg_seconds: float, short_range: tuple[float, flo
     return [d * scale for d in raw]
 
 
+def _sound_effects(video_dir: Path, total: float, tmp_dir: Path, report) -> Optional[Path]:
+    """Whooshes on shot changes + hits on big numbers (sfx.py), or None if there's nothing to add."""
+    import json
+
+    try:
+        import sfx
+
+        cuts = json.loads((video_dir / "cut_plan.json").read_text(encoding="utf-8")).get("shot_starts", [])
+        words_file = video_dir / "words.json"
+        words = json.loads(words_file.read_text(encoding="utf-8")) if words_file.exists() else []
+        out = tmp_dir / "sfx.wav"
+        n = sfx.build_track(cuts, words, total, out)
+        if n:
+            report(f"Sound effects: {n} (whooshes on shot changes, hits on big numbers)")
+            return out
+    except Exception as exc:  # effects are a bonus - the video is still made without them
+        report(f"Sound effects skipped ({type(exc).__name__}: {exc})")
+    return None
+
+
 def assemble_video(
     video_dir: Path, progress: Optional[ProgressCB] = None, style: Optional[dict] = None,
-    aspect: str = "16:9",
+    aspect: str = "16:9", sync: bool = False,
 ) -> Path:
     """Builds video_dir/final.mp4 from video_dir/voiceover.mp3 and the best
     image per shot in video_dir/media/manifest.csv. Raises AssemblyError
@@ -192,7 +211,11 @@ def assemble_video(
     MAX_SHOT_SECONDS as the per-image cap.
 
     `aspect` is "16:9" (the default, for full-length videos) or "9:16"
-    (vertical, for Shorts/Reels) - see ASPECT_SIZES."""
+    (vertical, for Shorts/Reels) - see ASPECT_SIZES.
+
+    `sync=True`: if the shot list has anchors (shot_anchors.json), each shot
+    starts when the narrator reaches its line (sync.py) instead of the even
+    split; anything missing falls back to the even split below."""
     def report(msg: str) -> None:
         if progress:
             progress(msg)
@@ -222,7 +245,15 @@ def assemble_video(
         # only kicks in when it's actually tighter than our own default.
         max_shot_seconds = min(MAX_SHOT_SECONDS, style["avg_shot_seconds"] * 1.5)
 
-    if natural_per_image <= max_shot_seconds:
+    synced = None
+    if sync:
+        from sync import synced_segments
+
+        pace = (style or {}).get("avg_shot_seconds") or min(MAX_SHOT_SECONDS, 6.0)
+        synced = synced_segments(video_dir, total_duration, pace, report)
+    if synced:
+        segments = synced
+    elif natural_per_image <= max_shot_seconds:
         if style and style.get("avg_shot_seconds"):
             short_range = tuple(style.get("shot_length_range") or (max_shot_seconds * 0.5, max_shot_seconds * 1.3))
             durations = _dynamic_durations(n_found, natural_per_image, short_range)
@@ -282,11 +313,21 @@ def assemble_video(
 
         report("Adding voiceover...")
         final_path = video_dir / "final.mp4"
-        _run_ffmpeg(
-            ["ffmpeg", "-y", "-i", str(silent_path), "-i", str(audio_path),
-             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final_path)],
-            timeout=120, error_prefix="ffmpeg failed adding audio",
-        )
+        sfx_path = _sound_effects(video_dir, total_duration, tmp_dir, report) if synced else None
+        if sfx_path:
+            _run_ffmpeg(
+                ["ffmpeg", "-y", "-i", str(silent_path), "-i", str(audio_path), "-i", str(sfx_path),
+                 "-filter_complex", "[1:a][2:a]amix=inputs=2:duration=first:normalize=0[a]",
+                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                 str(final_path)],
+                timeout=180, error_prefix="ffmpeg failed adding audio",
+            )
+        else:
+            _run_ffmpeg(
+                ["ffmpeg", "-y", "-i", str(silent_path), "-i", str(audio_path),
+                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final_path)],
+                timeout=120, error_prefix="ffmpeg failed adding audio",
+            )
 
     report("Done.")
     return final_path

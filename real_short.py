@@ -30,8 +30,14 @@ CUT = 1.7          # a new shot about every 1.7 s
 GAP = 0.05
 
 
+_log = None  # set by build(log=...) so the Autopilot can show progress
+
+
 def say(msg: str) -> None:
-    print(msg, flush=True)
+    if _log:
+        _log(msg.strip())
+    else:
+        print(msg, flush=True)
 
 
 def word_timings(lines: list[str], starts: list[tuple[float, float]]) -> list[dict]:
@@ -92,7 +98,9 @@ def title_png(title: str, path: Path) -> None:
 
 
 def build(story_path: Path, voice: str = "en-US-ChristopherNeural", rate: str = "+8%", grade: str = "money_gold",
-          offline_clips: Path | None = None) -> Path:
+          offline_clips: Path | None = None, log=None) -> Path:
+    global _log
+    _log = log
     sys.path.insert(0, str(APP))
     from motion import soundtrack
     from photo_short import trim, voice_lines

@@ -216,6 +216,20 @@ def publish_time(hour: int, now: Optional[datetime] = None) -> str:
     return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def uses_short_engine(chan: dict) -> bool:
+    """Shorts for a channel whose playbook is a Shorts format are made by short_maker.py (real_short.py), once the
+    stock-video keys are set - without them that engine has no clips, so the regular editor is used instead."""
+    import playbook
+
+    if chan.get("length") != "short" or (playbook.load(chan["name"]) or {}).get("format") != "short":
+        return False
+    try:
+        from shotsource import video_clips
+        return bool(video_clips.have_keys())
+    except Exception:
+        return False
+
+
 def _learn_if_due(name: str, settings: dict, progress: Callable[[str], None]) -> None:
     """Once a week, read this channel's YouTube results and update its lessons before writing the next script."""
     import playbook
@@ -253,9 +267,14 @@ def make_one(chan: dict, settings: dict, st: dict, progress: Callable[[str], Non
     _learn_if_due(name, settings, progress)
     progress(f"{name}: making '{topic['title'][:60]}'...")
     writer = make_writer(settings["engine"], settings)
-    result = produce_video(prompt_topic, name, writer, voice=chan["voice"],
-                           target_words=resolve_target_words(chan["length"]), length=chan["length"],
-                           progress=lambda m: progress(f"{name}: {m}"))
+    if uses_short_engine(chan):  # What If Lab: real clips every ~1.7 s, punches, whooshes, title from frame 1
+        from short_maker import make_short
+
+        result = make_short(prompt_topic, name, writer, voice=chan["voice"], progress=lambda m: progress(f"{name}: {m}"))
+    else:
+        result = produce_video(prompt_topic, name, writer, voice=chan["voice"],
+                               target_words=resolve_target_words(chan["length"]), length=chan["length"],
+                               progress=lambda m: progress(f"{name}: {m}"))
     cst = st["channels"].setdefault(name, {"used": []})
     cst["used"] = (cst.get("used", []) + [_norm(topic["title"])])[-300:]
     cst["last_made"] = datetime.now().isoformat(timespec="seconds")
