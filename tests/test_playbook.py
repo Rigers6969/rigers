@@ -97,3 +97,18 @@ def test_script_writer_uses_the_guide():
     w.generate_script("Costco", target_words=100, guide="CHANNEL PLAYBOOK for X")
     assert all(p.startswith("CHANNEL PLAYBOOK for X") for p in w.prompts)
     assert not any("psychology educator" in p for p in w.prompts)
+
+
+def test_topic_queue_comes_before_research(monkeypatch, tmp_path):
+    import autopilot
+    import researcher
+
+    q = playbook.queued_topics("What If Lab")
+    assert len(q) >= 14 and all(t["title"] and t["angle"] for t in q)
+    called = []
+    monkeypatch.setattr(researcher, "research_channel", lambda *a, **k: called.append(1) or {"topics": [{"title": "News", "angle": "a"}], "failed": []})
+    monkeypatch.setattr(researcher, "load_channels", lambda: [{"name": "What If Lab"}])
+    st = {"channels": {}}
+    assert autopilot.pick_topic({"name": "What If Lab"}, st, lambda m: None)["title"] == q[0]["title"]
+    st = {"channels": {"What If Lab": {"used": [autopilot._norm(t["title"]) for t in q]}}}
+    assert autopilot.pick_topic({"name": "What If Lab"}, st, lambda m: None)["title"] == "News" and called

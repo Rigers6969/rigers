@@ -68,6 +68,16 @@ def save_learned(channel: str, data: dict) -> None:
     (LEARNED_DIR / f"{slug(channel)}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+TOPICS_DIR = PLAYBOOK_DIR / "topics"
+
+
+def queued_topics(channel: str) -> list[dict]:
+    """Your planned topics for the channel (playbooks/topics/<channel>.json), in order: [{"title", "angle"}]."""
+    items = _read(TOPICS_DIR / f"{slug(channel)}.json", [])
+    return [{"title": str(t["title"]).strip(), "angle": str(t.get("angle", "")).strip()}
+            for t in items if isinstance(t, dict) and str(t.get("title", "")).strip()]
+
+
 def all_channels() -> list[str]:
     return [(_read(p, {}).get("channel") or p.stem) for p in sorted(PLAYBOOK_DIR.glob("*.json"))]
 

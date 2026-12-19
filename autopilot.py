@@ -193,7 +193,15 @@ def _norm(t: str) -> str:
 
 
 def pick_topic(chan: dict, st: dict, progress: Callable[[str], None]) -> dict:
+    """Your queued topics first (playbooks/topics/), in order; when they're all used, today's best Research topic."""
+    import playbook
     import researcher
+
+    used_q = set((st["channels"].get(chan["name"]) or {}).get("used", []))
+    for t in playbook.queued_topics(chan["name"]):
+        if _norm(t["title"]) not in used_q:
+            progress(f"{chan['name']}: next planned topic: {t['title']}")
+            return t
 
     rchan = next((c for c in researcher.load_channels() if c["name"].lower() == chan["name"].lower()), None)
     if rchan is None:
