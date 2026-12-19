@@ -235,6 +235,8 @@
             <button type="button" class="btn-ghost" data-copy="tags">Copy tags</button></li>
         <li class="hint">Made for kids: <b>No</b>. Altered or synthetic content: <b>Yes</b> is the safe choice (the voice is AI).
             Schedule it for the channel's posting hour.</li>
+        ${r.end_screen ? `<li class="hint">End screen: in Studio's <b>Editor &rarr; End screen</b>, pick the template with 1 video + Subscribe
+            (the last 12 seconds are kept free for it). Same for every long video: about 30 seconds.</li>` : ""}
         <li>Paste the video's link here: <input type="text" data-url placeholder="https://youtu.be/..." style="max-width:260px">
             <button type="button" class="btn-primary" data-uploaded disabled>I uploaded it</button></li>
       </ol></details>`;

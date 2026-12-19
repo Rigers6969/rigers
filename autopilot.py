@@ -495,6 +495,7 @@ def review_list() -> list[dict]:
         out.append({**item, "hooks": hooks.get("hooks", [])[:5], "chosen_hook": hooks.get("chosen"), "thumbs": thumbs,
                     "facts": (checks.get("facts") or [])[:40], "fact_error": checks.get("fact_error", ""),
                     "originality": checks.get("originality") or {}, "connected": connected(item["channel"]),
+                    "end_screen": (vdir / "end_screen.json").exists(),
                     "exists": (vdir / "final.mp4").exists()})
     return out
 

@@ -33,7 +33,13 @@ results every week**, so each video is written with what the last ones taught.
 - **YouTube loudness:** every long video ends at YouTube's volume level (-14 LUFS), like the
   Shorts already did, so the voice doesn't sound weaker than other channels.
 - **Claude:** uses the current Sonnet model (same price per word), with room to think before it
-  writes, so scripts don't come back cut off.
+  writes, so scripts don't come back cut off. The page shows **"Claude this month: $X"**.
+- **Chapters:** long videos get "0:00 ..." chapters in the description (timeline markers, and
+  Google's "key moments").
+- **End screen:** long videos end with 12 quiet seconds (blurred last picture, channel name,
+  music fading) so YouTube's "watch next" + Subscribe boxes don't cover the last sentence.
+- **Upload it yourself box** on every Review card: download buttons, copy title/description/tags,
+  then paste the link back so the weekly learning sees the views.
 
 ---
 

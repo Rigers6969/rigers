@@ -408,6 +408,7 @@ def produce_video(
                     zooms=look["zooms"],
                     grade=look.get("grade", "none"),
                     music_path=music_path,
+                    outro_title="" if is_short else channel,  # room for YouTube's end screen
                     progress=lambda m: report(f"Auto-edit: {m}"),
                 )
             except Exception as exc:

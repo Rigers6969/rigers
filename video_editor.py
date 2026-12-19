@@ -311,6 +311,7 @@ def apply_edits(
     grade: str = "none",
     known_words: Optional[list] = None,
     loudness: bool = True,
+    outro_title: str = "",
 ) -> Path:
     """Always starts fresh from video_dir/final.mp4 and writes
     video_dir/final_edited.mp4 - never edits final.mp4 itself, so it
@@ -318,7 +319,9 @@ def apply_edits(
 
     loudness: finish with YouTube's loudness (-14 LUFS). YouTube turns loud videos
     down but never turns quiet ones up, so without this a video sounds weaker than
-    the ones next to it - the music mix halves the voice."""
+    the ones next to it - the music mix halves the voice.
+
+    outro_title: the channel name - adds the 12-second end-screen outro (outro.py). Long videos only."""
     def report(msg: str) -> None:
         if progress:
             progress(msg)
@@ -329,6 +332,8 @@ def apply_edits(
         raise AssemblyError("No final.mp4 yet - assemble the video first.")
 
     out_path = video_dir / "final_edited.mp4"
+    marker = video_dir / "end_screen.json"  # tells the Review card the last seconds are free for YouTube's end screen
+    marker.unlink(missing_ok=True)
 
     caption_style, caption_size, zooms, position = resolve_look(caption_style, caption_size, zooms)
     cf = clip_factory_styles()
@@ -336,7 +341,7 @@ def apply_edits(
         add_captions = False
     zooms = bool(zooms and cf)
     grade_vf = grade_filter(grade)
-    if not add_captions and not music_path and not zooms and not graphics and not grade_vf:
+    if not add_captions and not music_path and not zooms and not graphics and not grade_vf and not outro_title:
         shutil.copyfile(base_path, out_path)
         report("Done.")
         return out_path
@@ -426,6 +431,15 @@ def apply_edits(
                 timeout=300, error_prefix="ffmpeg failed mixing in music",
             )
             current_input = mixed_path
+
+        if outro_title:
+            try:
+                from outro import OUTRO_SECONDS, append_outro
+
+                current_input = append_outro(current_input, outro_title, music_path, work_dir, report)
+                marker.write_text(json.dumps({"seconds": OUTRO_SECONDS}), encoding="utf-8")
+            except Exception as exc:  # the video is complete without it
+                report(f"End screen skipped ({exc}).")
 
         if loudness and current_input != base_path:
             current_input = _loudness(current_input, work_dir, report)
