@@ -5,7 +5,7 @@
 - **How They Profit:** 5 long videos, every Sunday at 6 pm.
 - **The Forgotten Lab:** 4 long videos, every Wednesday at 5 pm.
 
-Videos are **not made yet**, except Day 1. They copy *how* this month's viral videos are made: the
+**Days 1-8 are made** (What If Lab, the first week). The rest are not made yet. They copy *how* this month's viral videos are made: the
 editing, pace, captions, sound and hook. I found 35 of them (19 Dec), one folder per channel, in
 `viral_examples/` (open `VIRAL_VIDEOS.html` there).
 We copy the **style**, never their story, clips or voice. Copying content gets a channel
@@ -22,13 +22,13 @@ make more like it).
 | Day | Date | What If Lab Short (7 pm) | Long video |
 |---|---|---|---|
 | 1 | Sat Dec 19 | **What If Every Star Disappeared for 5 Seconds?** - READY | |
-| 2 | Sun Dec 20 | What If You Fell Into a Black Hole? | How They Profit (6 pm): **How Costco Really Makes Money** |
-| 3 | Mon Dec 21 | What If Earth Had No Tilt? *(shortest day of the year - no tilt means no seasons)* | |
-| 4 | Tue Dec 22 | What Happens If You Stay Awake for 24 Hours? | |
-| 5 | Wed Dec 23 | What If Earth Lost Gravity for 5 Seconds? | The Forgotten Lab (5 pm): **The Doctor Who Told Doctors to Wash Their Hands** |
-| 6 | Thu Dec 24 | What Happens If You Swallow Chewing Gum? | |
-| 7 | Fri Dec 25 | What If the Moon Disappeared? | |
-| 8 | Sat Dec 26 | What Happens If You Hold Your Breath Too Long? | |
+| 2 | Sun Dec 20 | **What If You Fell Into a Black Hole?** - READY | How They Profit (6 pm): **How Costco Really Makes Money** |
+| 3 | Mon Dec 21 | **What If Earth Had No Tilt?** - READY *(shortest day of the year - no tilt means no seasons)* | |
+| 4 | Tue Dec 22 | **What Happens If You Stay Awake for 24 Hours?** - READY | |
+| 5 | Wed Dec 23 | **What If Friction Disappeared for 5 Seconds?** - READY *(changed from "Earth lost gravity": nobody can say for sure what that would do, and we only post facts we can back up)* | The Forgotten Lab (5 pm): **The Doctor Who Told Doctors to Wash Their Hands** |
+| 6 | Thu Dec 24 | **What Happens If You Swallow Chewing Gum?** - READY | |
+| 7 | Fri Dec 25 | **What If the Moon Disappeared?** - READY | |
+| 8 | Sat Dec 26 | **What Happens If You Hold Your Breath Too Long?** - READY | |
 | 9 | Sun Dec 27 | What If You Went to Space Without a Suit? | How They Profit: **McDonald's Isn't a Burger Company** |
 | 10 | Mon Dec 28 | What Happens If You Crack Your Knuckles Every Day? | |
 | 11 | Tue Dec 29 | What If Earth Stopped Spinning for 5 Seconds? *(twist: at the North Pole you'd just turn)* | |
@@ -99,7 +99,12 @@ They are in the `viral_examples` folder, one folder per channel:
 
 Still like a Short that isn't in there? Send me a screen recording or the link and I'll add it.
 
-Next: I make **Days 2-8** in this style and send them for you to schedule.
+**Days 2-8 are done** in this style. Each one has a hook title, a big live counter on screen,
+1-3 word captions with yellow key words, punch-in zooms, shakes and flashes on key moments,
+sound effects, and an ending that loops back to the start.
+All 7 were sent in the chat. Titles, descriptions, tags and pinned comments are in
+**`plans/WHAT_IF_LAB_WEEK_1_UPLOAD.txt`**. Schedule each one in YouTube Studio for 7 pm on its day.
+The source of every video is in `shorts_src/` (one folder per day).
 
 ---
 

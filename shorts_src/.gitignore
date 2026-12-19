@@ -1,0 +1,4 @@
+# made again on every render
+engine/cache/
+engine/tex/
+__pycache__/
