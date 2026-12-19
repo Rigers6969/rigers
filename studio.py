@@ -225,20 +225,59 @@ class OllamaScriptWriter(BaseScriptWriter):
         return resp.json().get("response", "")
 
 
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-5"  # the current Sonnet: same price as claude-sonnet-5, better writing
+
+# Claude 5 models think before they answer, and that thinking counts towards max_tokens - so they get room
+# for it on top of the words asked for, and medium effort (enough for scripts, and it keeps the bill small).
+_THINKING_MODELS = ("claude-sonnet-5", "claude-opus-5", "claude-haiku-5", "claude-fable-5", "claude-mythos-5")
+# models that take server-side fallbacks: if Claude declines a topic, a fallback model answers in the same call
+_FALLBACK_MODELS = ("claude-sonnet-5-5", "claude-opus-5-5", "claude-opus-5", "claude-fable-5-1", "claude-fable-5-2")
+THINKING_ROOM = 6000
+
+
 class ClaudeScriptWriter(BaseScriptWriter):
-    def __init__(self, api_key: str, model: str = "claude-sonnet-5"):
+    def __init__(self, api_key: str, model: str = DEFAULT_CLAUDE_MODEL):
         import anthropic
 
         self.client = anthropic.Anthropic(api_key=api_key)
-        self.model = model
+        # the model box is shared with Ollama: a name like "llama3" left in it means "the default" here
+        self.model = model if str(model or "").startswith("claude-") else DEFAULT_CLAUDE_MODEL
+
+    def _requests(self, prompt: str, max_tokens: int) -> list[tuple[str, dict]]:
+        """The request, best first; the later ones only drop what an older SDK or model doesn't take."""
+        thinks = self.model.startswith(_THINKING_MODELS)
+        base = {"model": self.model, "max_tokens": min(16000, max_tokens + THINKING_ROOM) if thinks else max_tokens,
+                "messages": [{"role": "user", "content": prompt}]}
+        tries = []
+        if thinks:
+            tuned = {**base, "output_config": {"effort": "medium"}}
+            if self.model in _FALLBACK_MODELS:
+                tries.append(("beta", {**tuned, "betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}))
+            tries.append(("std", tuned))
+        tries.append(("std", base))
+        return tries
 
     def _call_model(self, prompt: str, max_tokens: int) -> str:
-        response = self.client.messages.create(
-            model=self.model,
-            max_tokens=max_tokens,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        return next(block.text for block in response.content if block.type == "text")
+        import anthropic
+
+        response, last = None, None
+        for kind, req in self._requests(prompt, max_tokens):
+            try:
+                api = self.client.beta.messages if kind == "beta" else self.client.messages
+                response = api.create(**req)
+                break
+            except (TypeError, AttributeError, anthropic.BadRequestError) as exc:  # older SDK, or a field not taken
+                last = exc
+        if response is None:
+            raise last
+        if response.stop_reason == "refusal":
+            details = getattr(response, "stop_details", None)
+            why = getattr(details, "category", None) or "no reason given"
+            raise RuntimeError(f"Claude declined to write this ({why}) - try a different topic.")
+        text = "".join(b.text for b in response.content if getattr(b, "type", "") == "text").strip()
+        if not text:
+            raise RuntimeError(f"Claude sent back no text (stopped: {response.stop_reason}) - try again.")
+        return text
 
 
 # --------------------------------------------------------------------------
@@ -420,7 +459,7 @@ def render_voiceover_tab():
                 ollama_host = st.text_input("Ollama host", value=os.environ.get("OLLAMA_HOST", "http://localhost:11434"))
                 anthropic_key = ""
             else:
-                model = st.selectbox("Claude model", ["claude-sonnet-5", "claude-opus-5", "claude-haiku-4-5"])
+                model = st.selectbox("Claude model", ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5", "claude-sonnet-5"])
                 anthropic_key = st.text_input(
                     "Anthropic API key", type="password", value=os.environ.get("ANTHROPIC_API_KEY", "")
                 )

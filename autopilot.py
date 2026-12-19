@@ -66,15 +66,15 @@ DEFAULT_SETTINGS = {
     "ollama_host": "http://localhost:11434",
     "anthropic_key": "",
     "channels": [
-        {"name": "Paper Trail", "enabled": True, "per_week": 2, "length": "long",
+        {"name": "Paper Trail", "enabled": False, "per_week": 2, "length": "long",
          "voice": "en-GB-RyanNeural", "publish": "review", "publish_hour": 17},
         {"name": "History", "enabled": False, "per_week": 1, "length": "long",
          "voice": "en-GB-ThomasNeural", "publish": "review", "publish_hour": 17},
-        {"name": "The Forgotten Lab", "enabled": False, "per_week": 1, "length": "long",
+        {"name": "The Forgotten Lab", "enabled": True, "per_week": 1, "length": "long",
          "voice": "en-GB-RyanNeural", "publish": "review", "publish_hour": 17},
-        {"name": "How They Profit", "enabled": False, "per_week": 1, "length": "long",
+        {"name": "How They Profit", "enabled": True, "per_week": 1, "length": "long",
          "voice": "en-GB-RyanNeural", "publish": "review", "publish_hour": 18},
-        {"name": "What If Lab", "enabled": False, "per_week": 7, "length": "short",
+        {"name": "What If Lab", "enabled": True, "per_week": 7, "length": "short",
          "voice": "en-US-GuyNeural", "publish": "review", "publish_hour": 19},
     ],
 }
@@ -95,10 +95,23 @@ def _read(path: Path, default):
     return json.loads(json.dumps(default))
 
 
+# the 3 channels of plans/3_CHANNEL_PLAN.md - on in a fresh install, and added (switched off) once to
+# settings saved before they existed, so nobody has to type them in; a channel you delete stays deleted
+PLAN_CHANNELS = ("The Forgotten Lab", "How They Profit", "What If Lab")
+
+
 def load_settings() -> dict:
+    saved = SETTINGS_FILE.exists()
     s = _read(SETTINGS_FILE, DEFAULT_SETTINGS)
     for k, v in DEFAULT_SETTINGS.items():
         s.setdefault(k, v)
+    if saved:
+        have = {str(c.get("name", "")).lower() for c in s["channels"]}
+        offered = set(s.get("offered_channels") or [])
+        for d in DEFAULT_SETTINGS["channels"]:
+            if d["name"] in PLAN_CHANNELS and d["name"] not in offered and d["name"].lower() not in have:
+                s["channels"].append({**d, "enabled": False})
+    s["offered_channels"] = sorted(set(s.get("offered_channels") or []) | set(PLAN_CHANNELS))
     return s
 
 
@@ -192,24 +205,58 @@ def _norm(t: str) -> str:
     return re.sub(r"[^a-z0-9 ]", "", t.lower())[:80]
 
 
-def pick_topic(chan: dict, st: dict, progress: Callable[[str], None]) -> dict:
-    """Your queued topics first (playbooks/topics/), in order; when they're all used, today's best Research topic."""
+def _research_settings(name: str) -> Optional[dict]:
+    """The channel's Research page settings; the built-in ones if it was never added there."""
+    import researcher
+
+    for c in researcher.load_channels():
+        if c["name"].lower() == name.lower():
+            return c
+    for c in researcher.DEFAULT_CHANNELS:
+        if c["name"].lower() == name.lower():
+            return researcher._clean_channel(c)
+    return None
+
+
+def pick_topic(chan: dict, st: dict, progress: Callable[[str], None], writer=None) -> dict:
+    """Your planned topics first (playbooks/topics/), in order. When they're used up, the AI writes 10 new ones
+    from the channel's playbook (today's news as ideas); without a playbook, today's best Research topic."""
     import playbook
     import researcher
 
-    used_q = set((st["channels"].get(chan["name"]) or {}).get("used", []))
-    for t in playbook.queued_topics(chan["name"]):
-        if _norm(t["title"]) not in used_q:
-            progress(f"{chan['name']}: next planned topic: {t['title']}")
-            return t
+    name = chan["name"]
+    used = list((st["channels"].get(name) or {}).get("used", []))
 
-    rchan = next((c for c in researcher.load_channels() if c["name"].lower() == chan["name"].lower()), None)
-    if rchan is None:
-        raise AutopilotError(f"No Research settings named '{chan['name']}' - add it on the Research page.")
-    found = researcher.research_channel(rchan, progress, researcher._youtube_key())
-    used = set((st["channels"].get(chan["name"]) or {}).get("used", []))
+    def next_planned():
+        return next((t for t in playbook.queued_topics(name) if _norm(t["title"]) not in set(used)), None)
+
+    t = next_planned()
+    if t:
+        progress(f"{name}: next planned topic: {t['title']}")
+        return t
+
+    rchan = _research_settings(name)
+    if rchan is None and not (writer and playbook.load(name)):
+        raise AutopilotError(f"No Research settings named '{name}' - add it on the Research page.")
+    found = {"topics": [], "failed": []}
+    if rchan is not None:
+        try:
+            found = researcher.research_channel(rchan, progress, researcher._youtube_key())
+        except Exception as exc:
+            found["failed"] = [f"{type(exc).__name__}: {exc}"]
+    if writer is not None and playbook.load(name):
+        progress(f"{name}: planned topics used up - writing 10 new ones that fit the channel...")
+        try:
+            new = playbook.refill_topics(name, writer, used, news=[x["title"] for x in found["topics"]])
+            progress(f"{name}: {len(new)} new topic(s) added to the plan")
+        except Exception as exc:  # the news topics below still work
+            progress(f"{name}: couldn't write new topics ({type(exc).__name__}: {exc})")
+        t = next_planned()
+        if t:
+            progress(f"{name}: next planned topic: {t['title']}")
+            return t
     for t in found["topics"]:
-        if _norm(t["title"]) not in used:
+        if _norm(t["title"]) not in set(used):
             return t
     raise AutopilotError("Research found no new topic today" +
                          (f" (could not read: {', '.join(found['failed'])})" if found["failed"] else "") + ".")
@@ -269,7 +316,7 @@ def make_one(chan: dict, settings: dict, st: dict, progress: Callable[[str], Non
         prompt_topic = brief
     else:
         progress(f"{name}: researching...")
-        topic = pick_topic(chan, st, progress)
+        topic = pick_topic(chan, st, progress, writer=make_writer(settings["engine"], settings))
         prompt_topic = f"{topic['title']}. Angle: {topic['angle']}"
     _status["topic"] = topic["title"]
     _learn_if_due(name, settings, progress)

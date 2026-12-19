@@ -98,7 +98,7 @@ function Make-Shortcut($name, $target, $workdir) {
 
 try {
     Say ""
-    Say "Wayne Factory + Clip Factory updater v5" DarkGray
+    Say "Wayne Factory + Clip Factory updater v6" DarkGray
     Say "Looking for Clip Factory on this PC (can take a minute)..." Cyan
     $copies = @(Find-Copies)
     $full = $null
@@ -106,7 +106,17 @@ try {
         $root = Split-Path $c -Parent
         if ((Split-Path $c -Leaf) -eq "clip-factory" -and (Test-Path -LiteralPath (Join-Path $root "web_server.py"))) { $full = $root; break }
     }
-    if ($full) { $clip = Join-Path $full "clip-factory"; $dest = $full; Say "Found the full apps folder: $full" }
+    if (-not $full) {
+        # Wayne Factory (the YouTube channels app: Autopilot, Review, the 3 channel playbooks) isn't on this PC yet
+        Say ""
+        Say "Wayne Factory (the YouTube channels app) is not on this PC yet." Yellow
+        $want = Read-Host "Install it now, next to Clip Factory? Your Clip Factory things come along. (y/n)"
+        if ($want -match "^[yY]") {
+            $full = Join-Path $Home2 "WayneFactory"
+            Say "Installing Wayne Factory into $full" Cyan
+        }
+    }
+    if ($full) { $clip = Join-Path $full "clip-factory"; $dest = $full; Say "The full apps folder: $full" }
     else { $clip = $ClipHome; $dest = $ClipHome; Say "Clip Factory's home: $ClipHome" }
 
     $tmp = Join-Path $env:TEMP "_update_tmp"

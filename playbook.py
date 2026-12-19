@@ -71,11 +71,64 @@ def save_learned(channel: str, data: dict) -> None:
 TOPICS_DIR = PLAYBOOK_DIR / "topics"
 
 
-def queued_topics(channel: str) -> list[dict]:
-    """Your planned topics for the channel (playbooks/topics/<channel>.json), in order: [{"title", "angle"}]."""
-    items = _read(TOPICS_DIR / f"{slug(channel)}.json", [])
+def _topic_items(items) -> list[dict]:
     return [{"title": str(t["title"]).strip(), "angle": str(t.get("angle", "")).strip()}
-            for t in items if isinstance(t, dict) and str(t.get("title", "")).strip()]
+            for t in (items if isinstance(items, list) else []) if isinstance(t, dict) and str(t.get("title", "")).strip()]
+
+
+def _extra_topics_file(channel: str) -> Path:
+    # next to the lessons, outside the files update.bat replaces, so refills are never overwritten
+    return LEARNED_DIR / f"{slug(channel)}.topics.json"
+
+
+def queued_topics(channel: str) -> list[dict]:
+    """The planned topics, in order: yours (playbooks/topics/<channel>.json) first, then the ones the AI added
+    when those ran out (playbooks/learned/<channel>.topics.json). [{"title", "angle"}]"""
+    return _topic_items(_read(TOPICS_DIR / f"{slug(channel)}.json", [])) + \
+        _topic_items(_read(_extra_topics_file(channel), []))
+
+
+def _topic_key(title: str) -> str:
+    return re.sub(r"[^a-z0-9 ]", "", title.lower())[:80]
+
+
+TOPIC_PROMPT = """You plan the next videos of the faceless YouTube channel "{channel}".
+
+{guide}
+
+Already made or planned - do NOT repeat these or make a near-copy of one:
+{used}
+{news}
+Write {n} NEW topics that fit this channel's format exactly, in the same style as the planned ones above.
+Each must be about something real and checkable (no invented events, people or numbers) and have one
+surprising angle that pays off at the end. Mix them up: not two about the same subject.
+
+Return ONLY a JSON list: [{{"title": "...", "angle": "one sentence: the surprising angle and the payoff"}}]"""
+
+
+def refill_topics(channel: str, writer, used: list[str], n: int = 10, news: list[str] | None = None) -> list[dict]:
+    """Asks the AI for n new on-format topics and adds them to the channel's queue. Returns the new ones."""
+    from json_utils import extract_json_items
+
+    planned = [t["title"] for t in queued_topics(channel)]
+    seen = {_topic_key(t) for t in planned} | {_topic_key(u) for u in used}
+    shown = (planned + [u for u in used if u])[-80:]
+    news_txt = ("\nToday's news headlines - use one ONLY if it truly fits the format:\n" +
+                "\n".join(f"- {h}" for h in news[:15]) + "\n") if news else ""
+    raw = writer._call_model(TOPIC_PROMPT.format(channel=channel, guide=guide(channel) or f"Channel: {channel}",
+                                                 used="\n".join(f"- {t}" for t in shown) or "- (none yet)",
+                                                 news=news_txt, n=n), 1500)
+    fresh = []
+    for t in _topic_items(extract_json_items(raw) or []):
+        k = _topic_key(t["title"])
+        if k and k not in seen:
+            seen.add(k)
+            fresh.append(t)
+    if fresh:
+        LEARNED_DIR.mkdir(parents=True, exist_ok=True)
+        path = _extra_topics_file(channel)
+        path.write_text(json.dumps(_topic_items(_read(path, [])) + fresh, indent=2, ensure_ascii=False), encoding="utf-8")
+    return fresh
 
 
 def all_channels() -> list[str]:

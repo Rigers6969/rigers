@@ -39,7 +39,7 @@ def make_writer(engine: str, data: dict):
         api_key = str(data.get("anthropic_key", "")).strip()
         if not api_key:
             raise ValueError("anthropic_key is required for the Claude engine.")
-        return ClaudeScriptWriter(api_key=api_key, model=data.get("model") or "claude-sonnet-5")
+        return ClaudeScriptWriter(api_key=api_key, model=str(data.get("model") or "").strip())
     return OllamaScriptWriter(
         model=data.get("model") or "llama3",
         host=str(data.get("ollama_host") or "http://localhost:11434"),

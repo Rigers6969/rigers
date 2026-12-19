@@ -112,3 +112,55 @@ def test_topic_queue_comes_before_research(monkeypatch, tmp_path):
     assert autopilot.pick_topic({"name": "What If Lab"}, st, lambda m: None)["title"] == q[0]["title"]
     st = {"channels": {"What If Lab": {"used": [autopilot._norm(t["title"]) for t in q]}}}
     assert autopilot.pick_topic({"name": "What If Lab"}, st, lambda m: None)["title"] == "News" and called
+
+
+def test_ai_refills_topics_when_the_plan_runs_out(monkeypatch, tmp_path):
+    import autopilot
+    import researcher
+
+    _isolate(monkeypatch, tmp_path)
+    q = playbook.queued_topics("The Forgotten Lab")
+    prompts = []
+
+    class W:
+        def _call_model(self, prompt, max_tokens):
+            prompts.append(prompt)
+            return json.dumps([{"title": q[0]["title"], "angle": "dupe of a planned one"},
+                               {"title": "The Doctor Who Discovered Insulin's Cousin", "angle": "x"},
+                               {"title": "The Woman Who Mapped the Ocean Floor", "angle": "y"}])
+
+    monkeypatch.setattr(researcher, "research_channel",
+                        lambda *a, **k: {"topics": [{"title": "Scientists discover new frog", "angle": "a"}], "failed": []})
+    used = [autopilot._norm(t["title"]) for t in q]
+    st = {"channels": {"The Forgotten Lab": {"used": used}}}
+    t = autopilot.pick_topic({"name": "The Forgotten Lab"}, st, lambda m: None, writer=W())
+    assert t["title"] == "The Doctor Who Discovered Insulin's Cousin"  # the AI's on-format topic, not the news
+    assert "Scientists discover new frog" in prompts[0] and "Forgotten Lab" in prompts[0]
+    queue = playbook.queued_topics("The Forgotten Lab")
+    assert len(queue) == len(q) + 2  # the duplicate was dropped, the 2 new ones kept for later nights
+    assert (tmp_path / "learned" / "the_forgotten_lab.topics.json").exists()
+    # next night: the second new topic, without asking the AI again
+    st["channels"]["The Forgotten Lab"]["used"].append(autopilot._norm(t["title"]))
+    assert autopilot.pick_topic({"name": "The Forgotten Lab"}, st, lambda m: None, writer=W())["title"] == \
+        "The Woman Who Mapped the Ocean Floor"
+    assert len(prompts) == 1
+
+
+def test_refill_failure_falls_back_to_news(monkeypatch, tmp_path):
+    import autopilot
+    import researcher
+
+    _isolate(monkeypatch, tmp_path)
+    q = playbook.queued_topics("How They Profit")
+
+    class Broken:
+        def _call_model(self, prompt, max_tokens):
+            raise RuntimeError("no credit")
+
+    monkeypatch.setattr(researcher, "load_channels", lambda: [])  # never added on the Research page
+    monkeypatch.setattr(researcher, "research_channel", lambda ch, *a, **k: {"topics": [{"title": f"{ch['name']} news", "angle": "a"}], "failed": []})
+    st = {"channels": {"How They Profit": {"used": [autopilot._norm(t["title"]) for t in q]}}}
+    msgs = []
+    t = autopilot.pick_topic({"name": "How They Profit"}, st, msgs.append, writer=Broken())
+    assert t["title"] == "How They Profit news"  # built-in research settings used
+    assert any("couldn't write new topics" in m for m in msgs)

@@ -209,3 +209,22 @@ def test_ready_videos_import_and_post(ap, monkeypatch):
         autopilot.post_now("new-one")
     with pytest.raises(autopilot.AutopilotError, match="already"):
         autopilot.post_now("old-one")
+
+
+def test_plan_channels_on_fresh_install_and_added_to_old_settings(ap):
+    s = autopilot.load_settings()
+    on = {c["name"] for c in s["channels"] if c["enabled"]}
+    assert on == {"The Forgotten Lab", "How They Profit", "What If Lab"}
+    # settings saved by an older version: only Paper Trail
+    autopilot.SETTINGS_FILE.write_text(json.dumps({"enabled": True, "channels": [
+        {"name": "Paper Trail", "enabled": True, "per_week": 2, "length": "long", "voice": "en-GB-RyanNeural",
+         "publish": "review", "publish_hour": 17}]}))
+    s = autopilot.load_settings()
+    names = [c["name"] for c in s["channels"]]
+    assert names[0] == "Paper Trail" and set(names[1:]) == {"The Forgotten Lab", "How They Profit", "What If Lab"}
+    assert not any(c["enabled"] for c in s["channels"][1:])  # added switched off - you choose
+    wil = next(c for c in s["channels"] if c["name"] == "What If Lab")
+    assert wil["length"] == "short" and wil["voice"] == "en-US-GuyNeural" and wil["per_week"] == 7
+    # you delete one and save: it does not come back
+    autopilot.save_settings({"channels": [c for c in s["channels"] if c["name"] != "How They Profit"]})
+    assert "How They Profit" not in [c["name"] for c in autopilot.load_settings()["channels"]]
