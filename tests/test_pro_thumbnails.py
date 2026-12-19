@@ -41,3 +41,24 @@ def test_texts_without_writer_and_stamp_word():
 
 def test_no_pictures_no_thumbnails(tmp_path):
     assert pt.make_thumbnails(tmp_path, "Title") == []
+
+
+def test_writer_stamp_and_channel_style(tmp_path):
+    media = tmp_path / "media"
+    media.mkdir()
+    _photo(media / "busy.jpg", True)
+    prompts = []
+
+    class W:
+        def _call_model(self, p, max_tokens=0):
+            prompts.append(p)
+            return '{"texts": ["NOT A STORE", "THE $60 CARD", "PAID TO SHOP"], "stamp": "PROFIT"}'
+    pt.make_thumbnails(tmp_path, "How Costco Really Makes Money", "Costco membership", "How They Profit", W())
+    assert "Channel thumbnail style: the product + one big number" in prompts[0]
+    meta = json.loads((tmp_path / "thumbs.json").read_text())
+    assert [m["text"] for m in meta] == ["NOT A STORE", "THE $60 CARD", "PAID TO SHOP"]
+    texts, stamp = pt.make_texts_and_stamp("t", "", "How They Profit", W())
+    assert stamp == "PROFIT"
+    # without a writer's stamp, the channel's own word instead of EXPOSED
+    assert pt.stamp_word("How Costco Really Makes Money", "", "How They Profit") == "REVEALED"
+    assert pt.stamp_word("The doctor nobody believed", "", "The Forgotten Lab") == "FORGOTTEN"

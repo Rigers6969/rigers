@@ -40,10 +40,16 @@ STAMPS = [("fraud", "FRAUD"), ("ponzi", "PONZI"), ("scam", "SCAM"), ("bankrupt",
 TEXT_PROMPT = """You make YouTube thumbnails for the documentary channel "{channel}".
 Video title: {title}
 Topic: {topic}
-
+{style}
 Write 3 thumbnail texts. Each is 2-4 words, ALL CAPS, makes people curious, and does NOT repeat the title.
-Good examples: "$70 BILLION GONE", "HE KNEW EVERYTHING", "NOBODY NOTICED", "THE LAST MEMO".
-Use only facts from the title/topic. Answer with JSON only: ["TEXT ONE", "TEXT TWO", "TEXT THREE"]"""
+Good examples: "$70 BILLION GONE", "HE KNEW EVERYTHING", "NOBODY NOTICED", "THE LAST MEMO", "NOT A STORE".
+Also give ONE stamp word for the third look (a red rubber stamp), true to this story: e.g. PROFIT, BANNED,
+FORGOTTEN, GENIUS, FRAUD, IGNORED.
+Use only facts from the title/topic. Answer with JSON only:
+{{"texts": ["TEXT ONE", "TEXT TWO", "TEXT THREE"], "stamp": "WORD"}}"""
+
+# the stamp when the writer gives none and no keyword matches - fitting each channel (a Costco video is not "EXPOSED")
+CHANNEL_STAMPS = {"how they profit": "REVEALED", "the forgotten lab": "FORGOTTEN", "what if lab": "WHAT IF"}
 
 
 def _font(size: int, name: str = "Anton-Regular.ttf") -> ImageFont.FreeTypeFont:
@@ -134,23 +140,47 @@ def texts_from_title(title: str) -> list[str]:
     return list(dict.fromkeys(out))[:3]
 
 
-def make_texts(title: str, topic: str, channel: str, writer=None) -> list[str]:
+def _style_rule(channel: str) -> str:
+    """The channel playbook's thumbnail rule, as one prompt line ('' without a playbook)."""
+    try:
+        import playbook
+
+        rule = ((playbook.load(channel) or {}).get("packaging") or {}).get("thumbnail")
+        return f"Channel thumbnail style: {rule}\n" if rule else ""
+    except Exception:
+        return ""
+
+
+def make_texts_and_stamp(title: str, topic: str, channel: str, writer=None) -> tuple[list[str], Optional[str]]:
+    """3 thumbnail texts (writer, else from the title) and the writer's stamp word (None if it gave none)."""
     if writer is not None:
         try:
-            raw = writer._call_model(TEXT_PROMPT.format(channel=channel, title=title, topic=topic), max_tokens=200)
-            m = re.search(r"\[.*\]", raw or "", re.S)
-            items = [str(x).strip().upper() for x in json.loads(m.group(0))] if m else []
+            raw = writer._call_model(TEXT_PROMPT.format(channel=channel, title=title, topic=topic,
+                                                        style=_style_rule(channel)), max_tokens=300)
+            m = re.search(r"\{.*\}|\[.*\]", raw or "", re.S)
+            data = json.loads(m.group(0)) if m else []
+            stamp = None
+            if isinstance(data, dict):
+                stamp = str(data.get("stamp") or "").strip().upper() or None
+                data = data.get("texts") or []
+            items = [str(x).strip().upper() for x in data]
             items = [t for t in items if 1 <= len(t.split()) <= 5]
+            if stamp and (len(stamp.split()) > 2 or len(stamp) > 14):
+                stamp = None
             if len(items) >= 2:
-                return (items + texts_from_title(title))[:3]
+                return (items + texts_from_title(title))[:3], stamp
         except Exception:
             pass
-    return texts_from_title(title)
+    return texts_from_title(title), None
 
 
-def stamp_word(title: str, topic: str) -> str:
+def make_texts(title: str, topic: str, channel: str, writer=None) -> list[str]:
+    return make_texts_and_stamp(title, topic, channel, writer)[0]
+
+
+def stamp_word(title: str, topic: str, channel: str = "") -> str:
     t = (title + " " + topic).lower()
-    return next((word for key, word in STAMPS if key in t), "EXPOSED")
+    return next((word for key, word in STAMPS if key in t), CHANNEL_STAMPS.get(channel.lower(), "EXPOSED"))
 
 
 # ---------- drawing helpers ----------
@@ -290,11 +320,11 @@ def make_thumbnails(video_dir: Path, title: str, topic: str = "", channel: str =
         return []
     while len(photos) < 3:
         photos.append(photos[0])
-    texts = make_texts(title, topic, channel, writer)
+    texts, stamp = make_texts_and_stamp(title, topic, channel, writer)
     while len(texts) < 3:
         texts.append(texts[0])
     looks = [("impact", style_impact(photos[0], texts[0])), ("split", style_split(photos[1], texts[1])),
-             ("stamp", style_stamp(photos[2], texts[2], stamp_word(title, topic)))]
+             ("stamp", style_stamp(photos[2], texts[2], stamp or stamp_word(title, topic, channel)))]
     out = []
     for i, (name, im) in enumerate(looks, 1):
         p = video_dir / f"thumb_{i}.jpg"
