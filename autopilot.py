@@ -485,7 +485,7 @@ def review_list() -> list[dict]:
         checks = _read(vdir / "checks.json", {})
         out.append({**item, "hooks": hooks.get("hooks", [])[:5], "chosen_hook": hooks.get("chosen"), "thumbs": thumbs,
                     "facts": (checks.get("facts") or [])[:40], "fact_error": checks.get("fact_error", ""),
-                    "originality": checks.get("originality") or {},
+                    "originality": checks.get("originality") or {}, "connected": connected(item["channel"]),
                     "exists": (vdir / "final.mp4").exists()})
     return out
 
@@ -653,6 +653,42 @@ def thumb_file(slug: str, n: int) -> Optional[Path]:
         return None
     p = CONTENT_ROOT / slug / f"thumb_{n}.jpg"
     return p if p.exists() else None
+
+
+def mark_uploaded(slug: str, url: str, title: Optional[str] = None) -> dict:
+    """You uploaded it yourself in YouTube Studio: it leaves the Review list, and its link goes in the log -
+    the weekly learning reads its views from there, exactly as for videos the Autopilot uploads."""
+    import playbook
+    from producer import CONTENT_ROOT
+
+    vid = playbook._video_id(url)
+    if not vid:
+        raise AutopilotError("Paste the video's YouTube link (for example https://youtu.be/... or the Studio link).")
+    st = load_state()
+    item = next((r for r in st["review"] if r["slug"] == slug), None)
+    if item is None:
+        raise AutopilotError("That video is not in the Review list any more.")
+    title = (title or item["title"]).strip()[:100]
+    meta_path = CONTENT_ROOT / slug / "metadata.json"
+    if title != item["title"] and meta_path.exists():  # the title you really used is the one the learning should see
+        meta = _read(meta_path, {})
+        meta.setdefault("youtube", {})["title"] = title
+        meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    st["review"] = [r for r in st["review"] if r["slug"] != slug]
+    _log(st, item["channel"], f"Uploaded by you: {title}", True, slug=slug, url=f"https://youtu.be/{vid}",
+         topic=item.get("topic"))
+    return {"video_id": vid}
+
+
+def upload_text(slug: str) -> dict:
+    """Title, description and tags ready to paste into YouTube Studio."""
+    from producer import CONTENT_ROOT
+
+    item = next((r for r in load_state()["review"] if r["slug"] == slug), None) or {}
+    meta = (_read(CONTENT_ROOT / slug / "metadata.json", {}).get("youtube") or {}) if video_file(slug) else {}
+    tags = [str(t).strip().lstrip("#") for t in (item.get("tags") or meta.get("tags") or []) if str(t).strip()]
+    return {"title": str(item.get("title") or meta.get("title") or ""), "description": str(item.get("description") or meta.get("description") or ""),
+            "tags": ", ".join(tags)[:480]}  # Studio's tag box takes about 500 characters
 
 
 def reject(slug: str) -> None:

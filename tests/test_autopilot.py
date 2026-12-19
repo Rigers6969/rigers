@@ -228,3 +228,62 @@ def test_plan_channels_on_fresh_install_and_added_to_old_settings(ap):
     # you delete one and save: it does not come back
     autopilot.save_settings({"channels": [c for c in s["channels"] if c["name"] != "How They Profit"]})
     assert "How They Profit" not in [c["name"] for c in autopilot.load_settings()["channels"]]
+
+
+def test_upload_it_yourself_then_paste_the_link(ap, monkeypatch):
+    import playbook
+    import producer
+
+    monkeypatch.setattr(producer, "CONTENT_ROOT", ap / "content")
+    vdir = ap / "content" / "what-if-lab-sleep"
+    vdir.mkdir(parents=True)
+    (vdir / "final.mp4").write_bytes(b"x")
+    (vdir / "thumb_1.jpg").write_bytes(b"j")
+    (vdir / "metadata.json").write_text(json.dumps({"youtube": {"title": "Old", "description": "D", "tags": ["a"]}}))
+    st = autopilot.load_state()
+    st["review"].append({"channel": "What If Lab", "slug": "what-if-lab-sleep", "title": "Old", "topic": "sleep",
+                         "description": "Sleep facts.\n\nSources:\n- CDC", "tags": ["sleep", "#shorts", "science"]})
+    autopilot._save_state(st)
+
+    t = autopilot.upload_text("what-if-lab-sleep")
+    assert t == {"title": "Old", "description": "Sleep facts.\n\nSources:\n- CDC", "tags": "sleep, shorts, science"}
+    assert autopilot.review_list()[0]["connected"] is False
+    with pytest.raises(autopilot.AutopilotError):
+        autopilot.mark_uploaded("what-if-lab-sleep", "not a link")
+    out = autopilot.mark_uploaded("what-if-lab-sleep", "https://studio.youtube.com/video/abcDEF12345/edit", title="New title?")
+    assert out["video_id"] == "abcDEF12345"
+    assert autopilot.review_list() == []
+    assert json.loads((vdir / "metadata.json").read_text())["youtube"]["title"] == "New title?"
+    mine = playbook.own_videos("What If Lab")  # the weekly learning sees it
+    assert [v["id"] for v in mine] == ["abcDEF12345"] and mine[0]["title"] == "New title?"
+
+
+def test_video_links_of_every_shape():
+    import playbook
+
+    for url in ("https://youtu.be/abcDEF12345", "https://www.youtube.com/watch?v=abcDEF12345&t=3",
+                "https://youtube.com/shorts/abcDEF12345?feature=share", "https://studio.youtube.com/video/abcDEF12345/edit",
+                "abcDEF12345", " https://youtu.be/abcDEF12345 "):
+        assert playbook._video_id(url) == "abcDEF12345", url
+    assert playbook._video_id("https://youtu.be/short") is None
+
+
+def test_download_buttons_name_the_file(ap, monkeypatch):
+    from flask import Flask
+
+    import autopilot_api
+    import producer
+
+    monkeypatch.setattr(producer, "CONTENT_ROOT", ap / "content")
+    vdir = ap / "content" / "htp-costco"
+    vdir.mkdir(parents=True)
+    (vdir / "final_edited.mp4").write_bytes(b"video")
+    st = autopilot.load_state()
+    st["review"].append({"channel": "How They Profit", "slug": "htp-costco", "title": "How Costco Really Makes Money?"})
+    autopilot._save_state(st)
+    app = Flask(__name__)
+    app.register_blueprint(autopilot_api.bp)
+    r = app.test_client().get("/api/autopilot/review/htp-costco/video?download=1")
+    assert r.status_code == 200 and "How Costco Really Makes Money.mp4" in r.headers["Content-Disposition"]
+    r = app.test_client().post("/api/autopilot/review/htp-costco", json={"action": "uploaded", "url": "nope"})
+    assert r.status_code == 400 and "link" in r.get_json()["error"]

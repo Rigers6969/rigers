@@ -215,6 +215,34 @@
       `<li><b style="color:${col[f.risk] || "#7a8699"}">${esc(f.risk.toUpperCase())}</b> ${esc(f.claim)}<div class="hint">check: ${esc(f.check)}</div></li>`).join("")}</ol></details>`;
   }
 
+  // Upload it yourself in YouTube Studio (the way that always works), then paste the link back here:
+  // the video leaves the list and the weekly learning can read its views.
+  function selfUploadBox(r) {
+    const base = `/api/autopilot/review/${esc(r.slug)}`;
+    return `<details class="rv-hooks rv-self" open><summary><b>Upload it yourself</b> (YouTube Studio, 2 minutes)</summary>
+      <ol style="margin:8px 0 0 18px;padding:0;display:grid;gap:6px">
+        <li><a class="btn-ghost" href="${base}/video?download=1">Download the video</a>
+            ${r.thumbs && r.thumbs.length ? `<a class="btn-ghost" data-thumb-dl href="${base}/thumb/${r.thumbs[0]}?download=1">Download the thumbnail you picked</a>` : ""}</li>
+        <li>On studio.youtube.com: Create &rarr; Upload videos. Paste
+            <button type="button" class="btn-ghost" data-copy="title">Copy title</button>
+            <button type="button" class="btn-ghost" data-copy="description">Copy description</button>
+            <button type="button" class="btn-ghost" data-copy="tags">Copy tags</button></li>
+        <li class="hint">Made for kids: <b>No</b>. Altered or synthetic content: <b>Yes</b> is the safe choice (the voice is AI).
+            Schedule it for the channel's posting hour.</li>
+        <li>Paste the video's link here: <input type="text" data-url placeholder="https://youtu.be/..." style="max-width:260px">
+            <button type="button" class="btn-primary" data-uploaded disabled>I uploaded it</button></li>
+      </ol></details>`;
+  }
+
+  async function copyText(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {  // clipboard needs https or localhost - fall back to a selectable box
+      const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      document.execCommand("copy"); t.remove();
+    }
+    const was = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => { btn.textContent = was; }, 1500);
+  }
+
   async function loadReview() {
     try {
       const d = await api("/api/autopilot/review");
@@ -234,7 +262,9 @@
             <label><input type="checkbox"> The facts and numbers are right</label>
             <label><input type="checkbox"> The title and thumbnail are mine / checked</label>
           </div>
-          <div class="ap-row"><button class="btn-primary" data-ok disabled>Approve &amp; schedule</button><button class="btn-ghost" data-no>Skip it</button></div>
+          ${selfUploadBox(r)}
+          <div class="ap-row">${r.connected ? `<button class="btn-ghost" data-ok disabled title="Until Google approves your app (API audit), YouTube keeps app uploads private">Approve &amp; upload by the app</button>` : ""}
+            <button class="btn-ghost" data-no>Skip it</button></div>
         </div></div>`).join("") : '<p class="hint">Nothing waiting.</p>';
       document.querySelectorAll(".rv").forEach((row) => {
         const slug = row.dataset.slug, ok = row.querySelector("[data-ok]");
@@ -242,12 +272,39 @@
         row.querySelectorAll("[data-thumb]").forEach((img) => img.onclick = () => {
           row.querySelectorAll("[data-thumb]").forEach((x) => x.classList.remove("on")); img.classList.add("on");
         });
-        boxes.forEach((b) => b.onchange = () => { ok.disabled = !boxes.every((x) => x.checked); });
-        ok.onclick = async () => {
+        const url = row.querySelector("[data-url]"), done = row.querySelector("[data-uploaded]");
+        const checked = () => boxes.every((x) => x.checked);
+        const refresh = () => {
+          if (ok) ok.disabled = !checked();
+          done.disabled = !checked() || !url.value.trim();
+          done.title = checked() ? "" : "Tick the 3 checks above first";
+        };
+        boxes.forEach((b) => b.onchange = refresh);
+        url.oninput = refresh;
+        refresh();
+        row.querySelectorAll("[data-thumb]").forEach((img) => img.addEventListener("click", () => {
+          const dl = row.querySelector("[data-thumb-dl]");
+          if (dl) dl.href = `/api/autopilot/review/${slug}/thumb/${img.dataset.thumb}?download=1`;
+        }));
+        row.querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => {
+          try {
+            const t = await api(`/api/autopilot/review/${slug}/upload-text`);
+            if (b.dataset.copy === "title") t.title = row.querySelector("input[type=text]").value || t.title;
+            copyText(t[b.dataset.copy] || "", b);
+          } catch (e) { err(e.message); }
+        });
+        done.onclick = async () => {
+          done.disabled = true;
+          try {
+            await api(`/api/autopilot/review/${slug}`, { action: "uploaded", url: url.value, title: row.querySelector("input[type=text]").value });
+            load(); loadReview(); loadVideos();
+          } catch (e) { err(e.message); refresh(); }
+        };
+        if (ok) ok.onclick = async () => {
           ok.disabled = true; ok.textContent = "Uploading...";
           try { await api(`/api/autopilot/review/${slug}`, { title: row.querySelector("input[type=text]").value,
             thumb: +((row.querySelector("[data-thumb].on") || {}).dataset || {}).thumb || 1 }); load(); loadReview(); loadVideos(); }
-          catch (e) { err(e.message); ok.textContent = "Approve & schedule"; ok.disabled = false; }
+          catch (e) { err(e.message); ok.textContent = "Approve & upload by the app"; ok.disabled = false; }
         };
         row.querySelector("[data-no]").onclick = async () => {
           if (!confirm("Skip this video? It won't be uploaded.")) return;

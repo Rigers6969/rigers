@@ -190,10 +190,14 @@ The Review card now does part of the checking for you:
 
 1. Open the Review list, watch the first 30 seconds and skim the rest.
 2. Check every number and name against the source (annual report, encyclopedia, health site).
-3. Add **one sentence of your own opinion** if the script has none.
-4. Pick the best of the 3 thumbnails and approve.
-5. In YouTube Studio: tick "Altered or synthetic content" if the visuals are realistic AI;
-   "not made for kids"; credit any CC BY photos in the description.
+3. Fix the title if you can do better; pick the best thumbnail; tick the 3 checks.
+4. In the card's **Upload it yourself** box: *Download the video*, *Download the thumbnail*,
+   then on studio.youtube.com upload it and use *Copy title / Copy description / Copy tags*.
+   Add **one sentence of your own** to the description (what surprised you, your opinion).
+   Made for kids: **No**. Altered or synthetic content: **Yes** (safe choice, the voice is AI).
+   Schedule it for the channel's posting time.
+5. Copy the video's link from Studio, paste it in the card and click **I uploaded it**. This is
+   how the app learns from your views each week, so don't skip it.
 
 ---
 

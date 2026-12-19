@@ -65,11 +65,20 @@ def api_autopilot_review():
     return jsonify({"review": autopilot.review_list()})
 
 
+def _download_name(slug: str, ext: str) -> str:
+    import re
+
+    title = autopilot.upload_text(slug).get("title") or slug
+    return (re.sub(r"[^A-Za-z0-9 ._-]+", "", title).strip()[:80] or slug) + ext
+
+
 @bp.route("/api/autopilot/review/<slug>/video")
 def api_autopilot_review_video(slug):
     path = autopilot.video_file(slug)
     if path is None:
         return jsonify({"error": "Not found."}), 404
+    if request.args.get("download"):
+        return send_file(path, as_attachment=True, download_name=_download_name(slug, ".mp4"))
     return send_file(path, conditional=True)
 
 
@@ -78,7 +87,14 @@ def api_autopilot_review_thumb(slug, n):
     path = autopilot.thumb_file(slug, n)
     if path is None:
         return jsonify({"error": "Not found."}), 404
+    if request.args.get("download"):
+        return send_file(path, as_attachment=True, download_name=_download_name(slug, " - thumbnail.jpg"), max_age=0)
     return send_file(path, max_age=0)
+
+
+@bp.route("/api/autopilot/review/<slug>/upload-text")
+def api_autopilot_review_upload_text(slug):
+    return jsonify(autopilot.upload_text(slug))
 
 
 @bp.route("/api/autopilot/review/<slug>", methods=["POST"])
@@ -88,6 +104,8 @@ def api_autopilot_review_action(slug):
         if data.get("action") == "reject":
             autopilot.reject(slug)
             return jsonify({"ok": True})
+        if data.get("action") == "uploaded":
+            return jsonify(autopilot.mark_uploaded(slug, str(data.get("url") or ""), data.get("title")))
         return jsonify(autopilot.approve(slug, data.get("title"), int(data.get("thumb") or 1)))
     except autopilot.AutopilotError as exc:
         return jsonify({"error": str(exc)}), 400

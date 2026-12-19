@@ -310,7 +310,11 @@ Answer with JSON only: ["lesson 1", "lesson 2", ...]"""
 
 
 def _video_id(url: str) -> Optional[str]:
-    m = re.search(r"(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})", url or "")
+    """The 11-character id from any YouTube link (watch, youtu.be, Shorts, Studio) or the bare id."""
+    url = (url or "").strip()
+    if re.fullmatch(r"[A-Za-z0-9_-]{11}", url):
+        return url
+    m = re.search(r"(?:youtu\.be/|v=|shorts/|/video/|/live/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])", url)
     return m.group(1) if m else None
 
 
