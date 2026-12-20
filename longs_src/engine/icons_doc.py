@@ -321,3 +321,194 @@ D.ICONS.update({
     "germ": i_germ, "hospital": i_hospital, "gate": i_gate, "magnifier": i_magnifier, "badair": i_badair,
     "atmos": i_atmos, "brain": i_brain, "table": i_table, "portrait": i_portrait,
 })
+
+
+# ---------------------------------------------------------------- added for The Forgotten Lab #2 (HeLa): cells, lab, family
+CYTO = "#D98C9A"      # stained cell body (pink)
+CYTO_EDGE = "#8E4A5C"
+NUCLEUS = "#6B3A7A"   # stained nucleus (purple)
+MEDIUM = "#E58A86"    # pink culture medium
+
+
+def draw_cell(c, x, y, r, a=1.0, col=CYTO, edge=CYTO_EDGE, nuc=NUCLEUS):
+    """One round stained cell (pink body, purple nucleus) - stylised, not to scale."""
+    if a <= 0.003 or r <= 0.5:
+        return
+    circle(c, x, y, r, col, 0.88 * a)
+    circle(c, x, y, r, edge, 0.9 * a, max(1.2, r * 0.08))
+    circle(c, x + r * 0.08, y - r * 0.05, r * 0.42, nuc, 0.9 * a)
+    circle(c, x - r * 0.25, y - r * 0.3, r * 0.14, WHITE, 0.35 * a)
+
+
+def i_cell(c, col=None, **kw):
+    draw_cell(c, 0, 0, 44, col=col or CYTO)
+
+
+def i_dish(c, col=None, **kw):
+    """A glass Petri dish seen from above, with a few cells growing in it."""
+    D._shadow_ellipse(c, 52, 110, 0.14)
+    circle(c, 0, 0, 52, "#EAF2F2", 0.55)
+    circle(c, 0, 0, 52, "#7E9A9E", 1, 3.2)
+    circle(c, 0, 0, 46, "#7E9A9E", 0.6, 1.4)
+    for x, y, r in ((-16, -10, 9), (2, -18, 8), (14, 2, 10), (-4, 12, 9), (-22, 12, 7), (22, -18, 7), (8, 24, 7)):
+        draw_cell(c, x, y, r, col=col or CYTO)
+    c.drawArc(skia.Rect.MakeXYWH(-44, -44, 88, 88), 200, 60, False, paint(WHITE, 0.7, 3))
+
+
+def i_flask(c, col=None, label="HeLa", **kw):
+    """A lab culture flask on its side, pink medium inside, with a handwritten-style label."""
+    D._shadow_ellipse(c, 40, 110, 0.14)
+    c.save(); c.rotate(-8)
+    body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-50, -28, 76, 58), 8, 8))
+    c.drawPath(body, paint("#EAF2F2", 0.6))
+    c.save(); c.clipPath(body, doAntiAlias=True)
+    rrect(c, -50, 6, 76, 30, 0, col or MEDIUM, 0.9)
+    c.restore()
+    c.drawPath(body, paint("#6E8487", 1, 3))
+    rrect(c, 26, -12, 16, 22, 3, "#EAF2F2", 0.6); rrect(c, 26, -12, 16, 22, 3, "#6E8487", 1, 2.5)
+    rrect(c, 40, -16, 14, 30, 3, "#3B6F8C"); rrect(c, 40, -16, 14, 30, 3, INK, 1, 2)
+    if label:
+        rrect(c, -40, -20, 44, 20, 3, "#F6F0E0")
+        rrect(c, -40, -20, 44, 20, 3, "#8A7A60", 1, 1.4)
+        text(c, label, -18, -10, "serif_i", 13, INK)
+    c.restore()
+
+
+def i_dna(c, col=None, **kw):
+    """A double helix."""
+    a_col, b_col = col or "#C9A24A", "#7FA7C9"
+    pts_a, pts_b = [], []
+    for i in range(41):
+        y = -62 + i * 3.1
+        ph = i / 40 * math.tau * 1.5
+        pts_a.append((math.sin(ph) * 28, y)); pts_b.append((-math.sin(ph) * 28, y))
+    for i in range(2, 40, 4):
+        (xa, y), (xb, _) = pts_a[i], pts_b[i]
+        line(c, xa, y, xb, y, "#B9A47E", 3.2)
+    for pts, cc in ((pts_b, b_col), (pts_a, a_col)):
+        p = skia.Path(); p.moveTo(*pts[0])
+        for q in pts[1:]:
+            p.lineTo(*q)
+        c.drawPath(p, paint(INK, 1, 10)); c.drawPath(p, paint(cc, 1, 6.5))
+
+
+def i_tobacco(c, col=None, **kw):
+    """A large tobacco leaf."""
+    col = col or "#8A9A4A"
+    p = skia.Path(); p.moveTo(0, 60); p.cubicTo(-58, 20, -46, -46, 0, -66); p.cubicTo(46, -46, 58, 20, 0, 60); p.close()
+    c.drawPath(p, paint(col)); c.drawPath(p, paint("#3E4A1E", 1, 3))
+    line(c, 0, 66, 0, -56, "#D8DDB0", 3.2)
+    for y in (-36, -16, 4, 24):
+        for s in (-1, 1):
+            q = skia.Path(); q.moveTo(0, y + 10); q.quadTo(s * 18, y, s * 34, y - 10)
+            c.drawPath(q, paint("#D8DDB0", 0.8, 2))
+
+
+def i_virus(c, col=None, **kw):
+    """A generic round virus particle with spikes (stylised)."""
+    col = col or "#C97B5A"
+    for k in range(14):
+        ang = k / 14 * math.tau
+        x0, y0 = math.cos(ang) * 34, math.sin(ang) * 34
+        x1, y1 = math.cos(ang) * 50, math.sin(ang) * 50
+        line(c, x0, y0, x1, y1, INK, 6); line(c, x0, y0, x1, y1, col, 3.4)
+        circle(c, x1, y1, 6, INK); circle(c, x1, y1, 4.4, col)
+    circle(c, 0, 0, 36, INK); circle(c, 0, 0, 33, col)
+    for x, y in ((-12, -8), (10, -14), (6, 10), (-10, 14), (16, 2)):
+        circle(c, x, y, 4.5, "#8C4A34", 0.8)
+
+
+def i_scales(c, col=None, **kw):
+    """Scales of justice."""
+    col = col or GOLD
+    D._shadow_ellipse(c, 56, 70, 0.14)
+    rrect(c, -4, -50, 8, 100, 3, col); rrect(c, -4, -50, 8, 100, 3, INK, 1, 2)
+    rrect(c, -26, 48, 52, 10, 4, col); rrect(c, -26, 48, 52, 10, 4, INK, 1, 2)
+    line(c, -52, -40, 52, -40, INK, 7); line(c, -52, -40, 52, -40, col, 4)
+    circle(c, 0, -54, 7, col); circle(c, 0, -54, 7, INK, 1, 2)
+    for s in (-1, 1):
+        x = s * 46
+        line(c, x, -40, x - 16, 0, INK, 1.8); line(c, x, -40, x + 16, 0, INK, 1.8)
+        c.drawArc(skia.Rect.MakeXYWH(x - 22, -12, 44, 24), 0, 180, True, paint(col))
+        c.drawArc(skia.Rect.MakeXYWH(x - 22, -12, 44, 24), 0, 180, True, paint(INK, 1, 2))
+
+
+def i_headstone(c, col=None, **kw):
+    """A simple headstone in grass, with flowers."""
+    col = col or "#A9A49A"
+    D._shadow_ellipse(c, 50, 120, 0.16)
+    p = skia.Path(); p.moveTo(-34, 50); p.lineTo(-34, -24); p.arcTo(skia.Rect.MakeXYWH(-34, -58, 68, 68), 180, 180, False)
+    p.lineTo(34, 50); p.close()
+    c.drawPath(p, paint(col)); c.drawPath(p, paint(INK, 1, 3))
+    for y in (-14, -2, 10):
+        line(c, -18, y, 18, y, "#6E6A62", 2.4, 0.7)
+    rrect(c, -56, 46, 112, 10, 5, "#6F8A3E")
+    for x, cc in ((-44, RED), (-36, GOLD), (40, WHITE), (47, RED)):
+        line(c, x, 48, x, 34, "#4E6A2A", 2)
+        circle(c, x, 32, 4.5, cc)
+
+
+def i_medal(c, col=None, **kw):
+    """An award medal with a ribbon."""
+    col = col or GOLD
+    for s, cc in ((-1, "#2F6F78"), (1, "#7FA7C9")):
+        p = skia.Path(); p.moveTo(s * 6, -62); p.lineTo(s * 26, -62); p.lineTo(s * 10, -10); p.lineTo(-s * 6, -10); p.close()
+        c.drawPath(p, paint(cc)); c.drawPath(p, paint(INK, 1, 2))
+    circle(c, 0, 18, 36, "#C8901C"); circle(c, 0, 16, 36, col); circle(c, 0, 16, 36, INK, 1, 2.5)
+    circle(c, 0, 16, 26, "#FFD36A", 0.7, 2.5)
+    pth = skia.Path()
+    for k in range(10):
+        ang = -math.pi / 2 + k * math.pi / 5
+        rr = 15 if k % 2 == 0 else 6.5
+        (pth.moveTo if k == 0 else pth.lineTo)(math.cos(ang) * rr, 16 + math.sin(ang) * rr)
+    pth.close()
+    c.drawPath(pth, paint("#9B6A0E"))
+
+
+def draw_bust_woman(c, x, y, s, a=1.0, frame=GOLD, inner="#2A2119", fig="#0E0B08", glow="#6B5236"):
+    """An oval portrait frame with a generic woman's silhouette (1940s-style short curled hair, small collar).
+    A plain illustration, not anyone's likeness. s = frame height in px."""
+    if a <= 0.003:
+        return
+    c.save(); c.translate(x, y); sc = s / 100; c.scale(sc, sc)
+    if a < 0.999:
+        c.saveLayerAlpha(skia.Rect.MakeXYWH(-50, -60, 100, 120), int(255 * a))
+    ov = skia.Rect.MakeXYWH(-40, -50, 80, 100)
+    g = skia.GradientShader.MakeRadial(skia.Point(0, -8), 52, [D.C(glow), D.C(inner)])
+    c.drawOval(ov, skia.Paint(Shader=g, AntiAlias=True))
+    c.save(); pth = skia.Path(); pth.addOval(ov); c.clipPath(pth, doAntiAlias=True)
+    body = skia.Path(); body.moveTo(-38, 50); body.quadTo(-32, 24, -12, 20); body.lineTo(12, 20); body.quadTo(32, 24, 38, 50); body.close()
+    c.drawPath(body, paint(fig))
+    rrect(c, -6, 6, 12, 18, 3, fig)
+    c.drawOval(skia.Rect.MakeXYWH(-13, -28, 26, 37), paint(fig))
+    c.drawOval(skia.Rect.MakeXYWH(-19, -36, 38, 34), paint(fig))            # a 1940s bob: rounded top,
+    rrect(c, -18.5, -22, 37, 30, 11, fig)                                     # softly curled ends
+    for cx_, cy_ in ((-15, 6.5), (-8.5, 8.5), (8.5, 8.5), (15, 6.5)):
+        circle(c, cx_, cy_, 4.6, fig)
+    for sx in (-1, 1):
+        c.drawOval(skia.Rect.MakeXYWH(-9 if sx < 0 else 0, 18, 9, 7), paint("#D9CFBC", 0.85))
+    c.restore()
+    c.drawOval(ov, paint(frame, 1, 5))
+    c.drawOval(skia.Rect.MakeXYWH(-36, -46, 72, 92), paint("#8A6A2A", 1, 1.4))
+    if a < 0.999:
+        c.restore()
+    c.restore()
+
+
+def i_portrait_w(c, col=None, **kw):
+    draw_bust_woman(c, 0, 0, 100)
+
+
+def i_woman(c, col=None, **kw):
+    """A woman in a 1940s dress (small figure, like the people in the other icons)."""
+    col = col or "#6E5A4A"
+    D._shadow_ellipse(c, 56, 60)
+    p = skia.Path(); p.moveTo(-16, -20); p.quadTo(0, -26, 16, -20); p.lineTo(30, 54); p.lineTo(-30, 54); p.close()
+    _figure(c, col, p)
+    c.drawOval(skia.Rect.MakeXYWH(-15, -50, 30, 22), paint(col))
+
+
+D.ICONS.update({
+    "cell": i_cell, "dish": i_dish, "flask": i_flask, "dna": i_dna, "tobacco": i_tobacco, "virus": i_virus,
+    "scales": i_scales, "headstone": i_headstone, "medal": i_medal, "portrait_w": i_portrait_w, "woman": i_woman,
+})

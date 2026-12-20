@@ -641,3 +641,181 @@ DOC = {
     "linechart": linechart, "compare": compare, "stampicon": stampicon, "letter": letter, "journey": journey,
     "gate": gate,
 }
+
+
+# ================================================================ added for The Forgotten Lab #2 (HeLa)
+from icons_doc import draw_bust_woman, draw_cell  # noqa: E402
+
+
+# ---------------------------------------------------------------- portrait_w: the portrait scene with a woman's silhouette
+def portrait_w(c, S):
+    """Same as portrait (same settings), but the bust is a generic woman's silhouette."""
+    global draw_bust
+    keep = draw_bust
+    draw_bust = lambda cc, x, y, s, a=1.0, **kw: draw_bust_woman(cc, x, y, s, a=a)  # noqa: E731
+    try:
+        portrait(c, S)
+    finally:
+        draw_bust = keep
+
+
+# ---------------------------------------------------------------- culture: a microscope field where cells divide (or die)
+def culture(c, S):
+    """A round microscope field. n0 cells at the start; from `at`, they double every `step` seconds up to `max`.
+    die_at: all cells fade and shrink (a sample that failed). takeover_at: cells start in another colour and
+    turn into HeLa colour one by one (over `takeover_span` s). count: text under the field, e.g. "{n} CELLS"."""
+    p = S.p
+    t = S.t
+    k0 = 1.0 if p.get("still") else S.k(0.0, 0.7, ease_out, "whoosh")
+    cx, cy, R = p.get("x", 960), p.get("y", 545), p.get("r", 360)
+    # the eyepiece: dark rim, warm lit field
+    circle(c, cx, cy + 14, R + 40, "#000000", 0.25 * k0)
+    circle(c, cx, cy, R + 34, "#2A2119", k0)
+    circle(c, cx, cy, R + 34, "#8A6A2A", k0, 3)
+    g = skia.GradientShader.MakeRadial(skia.Point(cx, cy - R * 0.2), R * 1.15,
+                                       [skia.Color4f(0.98, 0.94, 0.86, k0), skia.Color4f(0.82, 0.74, 0.58, k0)])
+    c.drawCircle(cx, cy, R, skia.Paint(Shader=g, AntiAlias=True))
+    c.save(); pth = skia.Path(); pth.addCircle(cx, cy, R); c.clipPath(pth, doAntiAlias=True)
+    for j in range(1, 4):                                     # faint grid of the counting chamber
+        for s_ in (-1, 1):
+            line(c, cx + s_ * j * R / 4, cy - R, cx + s_ * j * R / 4, cy + R, "#B9A47E", 1.5, 0.35 * k0)
+            line(c, cx - R, cy + s_ * j * R / 4, cx + R, cy + s_ * j * R / 4, "#B9A47E", 1.5, 0.35 * k0)
+    mx = p.get("max", 64)
+    n0 = p.get("n0", 1)
+    rnd = random.Random(p.get("seed", 7))
+    pos = []
+    for i in range(mx):
+        rr = R * 0.84 * math.sqrt((i + 0.5) / mx)
+        th = i * 2.39996 + rnd.uniform(-0.15, 0.15)
+        pos.append((cx + math.cos(th) * rr, cy + math.sin(th) * rr))
+    if p.get("pos"):                                           # fixed cell places (offsets from the centre)
+        pos = [(cx + dx, cy + dy) for dx, dy in p["pos"]][:mx]
+    cr = p.get("cell_r", R * 0.84 * math.sqrt(1 / mx) * 0.95)
+    t0 = S.at(p.get("at", 1e9))
+    step = p.get("step", 1.2)
+    born = [0.0] * mx                                          # time each cell appears (n0 at 0)
+    parent = list(range(mx))
+    n, gen = n0, 0
+    while n < mx and t0 < 1e8:
+        tg = t0 + gen * step
+        S.k(tg, 0.6, ease_out, "pop")
+        for i in range(n, min(mx, 2 * n)):
+            born[i] = tg
+            parent[i] = i - n
+        n *= 2; gen += 1
+    for i in range(n0, mx):
+        if t0 >= 1e8:
+            born[i] = 1e9
+    td = S.at(p.get("die_at", 1e9))
+    kd = clamp((t - td) / 1.6) if t >= td else 0.0
+    if p.get("die_at") is not None:
+        S.k(td, 0.4, ease, "thud")
+    tt = S.at(p.get("takeover_at", 1e9))
+    span = p.get("takeover_span", 3.0)
+    if p.get("takeover_at") is not None:
+        S.ticks(tt, tt + span)
+    other = p.get("other_col", "#8FB0C8")
+    trnd = random.Random(11)
+    alive = 0
+    for i in range(mx):
+        if i >= n0 and t < born[i]:
+            continue
+        kb = 1.0 if i < n0 else ease_out((t - born[i]) / 0.6)
+        if kd > 0 and t >= td and i >= n0 and born[i] > td:
+            continue
+        alive += 1
+        px_, py_ = pos[parent[i]] if i >= n0 else pos[i]
+        x = mix(px_, pos[i][0], kb) + math.sin(t * 0.9 + i * 1.3) * cr * 0.06
+        y = mix(py_, pos[i][1], kb) + math.cos(t * 0.8 + i * 0.7) * cr * 0.06
+        r = cr * mix(0.55, 1.0, kb) * (1 + 0.04 * math.sin(t * 2 + i)) * mix(1.0, 0.6, kd)
+        if p.get("takeover_at") is not None:
+            ft = clamp((t - (tt + trnd.random() * span)) / 0.4)
+            col = blend_hex(other, CYTO_C, ft)
+            nuc = blend_hex("#3E5F7A", NUC_C, ft)
+            edge = blend_hex("#4F6E86", EDGE_C, ft)
+        else:
+            col, nuc, edge = CYTO_C, NUC_C, EDGE_C
+        if kd > 0:
+            col, nuc, edge = blend_hex(col, "#9A9286", kd), blend_hex(nuc, "#6E675E", kd), blend_hex(edge, "#6E675E", kd)
+        draw_cell(c, x, y, r, k0 * mix(1.0, 0.45, kd), col=col, edge=edge, nuc=nuc)
+    c.restore()
+    vg = skia.GradientShader.MakeRadial(skia.Point(cx, cy), R, [skia.Color4f(0, 0, 0, 0), skia.Color4f(0, 0, 0, 0),
+                                                                skia.Color4f(0.1, 0.06, 0.02, 0.45 * k0)], [0, 0.78, 1])
+    c.drawCircle(cx, cy, R, skia.Paint(Shader=vg, AntiAlias=True))
+    if p.get("count"):
+        kc = S.k(S.at(p.get("count_at", p.get("at", 0.3))), 0.4, ease_out, None)
+        text(c, p["count"].format(n=alive, g=gen), cx, cy + R + 78, "black", 40, fg(S), kc, track=4)
+    if p.get("side"):                                          # labels left / right of the field
+        for sd in p["side"]:
+            ks = S.k(S.at(sd["at"]), 0.45, back, "pop")
+            if ks > 0:
+                sx = sd.get("x", cx - R - 300 if sd.get("left", True) else cx + R + 300)
+                c.save(); pop_scale(c, sx, sd.get("y", cy), ks)
+                pill(c, sx, sd.get("y", cy), sd["text"], "black", sd.get("size", 32), sd.get("col", INK), WHITE,
+                     clamp(ks * 2), pad=26, track=2)
+                c.restore()
+    caps(c, S, p.get("caps"))
+    notes(c, S, p.get("notes"))
+
+
+CYTO_C, NUC_C, EDGE_C = "#D98C9A", "#6B3A7A", "#8E4A5C"
+
+
+def blend_hex(a, b, k):
+    from draw import blend
+    return blend(a, b, k)
+
+
+# ---------------------------------------------------------------- spread: one source, many labs around it
+def spread(c, S):
+    """A centre icon with satellites appearing around it on an ellipse, joined by dashed lines.
+    items: dict(icon, label, at) - or labs=N plain microscopes from `at`, one every `step` s."""
+    p = S.p
+    t = S.t
+    if p.get("title"):
+        title_top(c, S, p["title"], p.get("title_at", 0.0), 140, 60, p.get("hl"))
+    cx, cy = p.get("x", 960), p.get("y", 575)
+    rx, ry = p.get("rx", 640), p.get("ry", 320)
+    items = p.get("items")
+    if not items:
+        t0, st = S.at(p.get("at", 0.5)), p.get("step", 0.25)
+        items = [dict(icon=p.get("lab_icon", "microscope"), at=t0 + i * st) for i in range(p.get("labs", 12))]
+    n = len(items)
+    kc = S.k(S.at(p.get("center_at", 0.0)), 0.55, back, "pop")
+    for i, it in enumerate(items):
+        ang = -math.pi / 2 + i / n * math.tau + p.get("rot", 0.0)
+        x, y = cx + math.cos(ang) * rx, cy + math.sin(ang) * ry
+        ti = S.at(it["at"])
+        kl = S.k(ti, 0.5, ease_out, None)
+        if kl > 0:
+            pp = paint(GOLD, 0.8 * kl, 4); pp.setPathEffect(skia.DashPathEffect.Make([14, 12], -t * 30))
+            c.drawLine(cx, cy, mix(cx, x, kl), mix(cy, y, kl), pp)
+            f = (t * 0.5 + i * 0.37) % 1.0
+            if kl >= 1:
+                draw_cell(c, mix(cx, x, f), mix(cy, y, f), 13, math.sin(f * math.pi))
+        ks = S.k(ti + 0.35, 0.45, back, "pop" if i < 16 else None)
+        if ks > 0:
+            c.save(); pop_scale(c, x, y, ks)
+            circle(c, x, y + 6, 74, "#000000", 0.18)
+            circle(c, x, y, 74, PAPER_OLD)
+            circle(c, x, y, 74, it.get("col", "#8A6A2A"), 1, 5)
+            icon(c, it["icon"], x, y, it.get("size", 108), **it.get("kw", {}))
+            c.restore()
+            if it.get("label"):
+                ly = y + (110 if y >= cy - 10 else -110)
+                text(c, it["label"], x, ly, "black", it.get("lsize", 30), fg(S), clamp((t - ti - 0.5) / 0.3), track=2)
+    if kc > 0:
+        c.save(); pop_scale(c, cx, cy, kc)
+        g = skia.GradientShader.MakeRadial(skia.Point(cx, cy), 230, [skia.Color4f(0.95, 0.72, 0.35, 0.35), skia.Color4f(0, 0, 0, 0)])
+        c.drawCircle(cx, cy, 230, skia.Paint(Shader=g))
+        circle(c, cx, cy, 120, PAPER_OLD)
+        circle(c, cx, cy, 120, GOLD, 1, 7)
+        icon(c, p.get("center", "flask"), cx, cy, p.get("center_size", 170), **p.get("center_kw", {}))
+        c.restore()
+        if p.get("center_label"):
+            pill(c, cx, cy + 160, p["center_label"], "black", 28, RED, WHITE, clamp(kc * 2), pad=22, track=2)
+    caps(c, S, p.get("caps"))
+    notes(c, S, p.get("notes"))
+
+
+DOC.update({"portrait_w": portrait_w, "culture": culture, "spread": spread})
