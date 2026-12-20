@@ -201,7 +201,7 @@ vec3 earth(vec2 p, vec2 c, float r, float spin, vec3 L, float lightsAmt, float t
     nr.yz = rot2(tilt) * nr.yz;
     nr.xz = rot2(spin) * nr.xz;
     float lat = asin(clamp(nr.y, -1., 1.)); float lon = atan(nr.x, nr.z);
-    vec2 tuv = vec2(lon / TAU + .5, .5 - lat / PI);
+    vec2 tuv = vec2(lon / TAU + .5, .5 + lat / PI);
     vec3 day = pow(texture(earthTex, tuv).rgb, vec3(2.2));
     float cl = texture(cloudTex, tuv + vec2(G * .003, 0.)).r;
     float ndl = dot(n, L);
@@ -336,7 +336,7 @@ vec3 moon(vec2 p, vec2 c, float r, float spin, vec3 L){
   vec3 n = vec3(d, sqrt(1. - rr));
   vec3 nr = n; nr.xz = rot2(spin) * nr.xz;
   float lat = asin(clamp(nr.y, -1., 1.)); float lon = atan(nr.x, nr.z);
-  vec3 alb = pow(texture(moonTex, vec2(lon / TAU + .5, .5 - lat / PI)).rgb, vec3(2.2));
+  vec3 alb = pow(texture(moonTex, vec2(lon / TAU + .5, .5 + lat / PI)).rgb, vec3(2.2));
   float ndl = max(dot(n, L), 0.);
   vec3 col = alb * (ndl * 2.1 + .015) * vec3(1., .98, .95);
   return col * smoothstep(1., 1. - 2. * px / r, sqrt(rr));
@@ -461,7 +461,7 @@ vec3 earthT(vec2 p, vec2 c, float r, float spin, vec3 L, float lightsAmt, float 
     nr.yz = rot2(-pitch) * nr.yz;
     nr.xz = rot2(spin) * nr.xz;
     float lat = asin(clamp(nr.y, -1., 1.)); float lon = atan(nr.x, nr.z);
-    vec2 tuv = vec2(lon / TAU + .5, .5 - lat / PI);
+    vec2 tuv = vec2(lon / TAU + .5, .5 + lat / PI);
     vec3 day = pow(texture(earthTex, tuv).rgb, vec3(2.2));
     float cl = texture(cloudTex, tuv + vec2(G * .003, 0.)).r;
     float ndl = dot(n, L);

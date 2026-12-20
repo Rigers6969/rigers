@@ -196,7 +196,7 @@ vec3 earth(vec2 p, vec2 c, float r, float spin, vec3 L, float lightsAmt, float t
     nr.yz = rot2(tilt) * nr.yz;
     nr.xz = rot2(spin) * nr.xz;
     float lat = asin(clamp(nr.y, -1., 1.)); float lon = atan(nr.x, nr.z);
-    vec2 tuv = vec2(lon / TAU + .5, .5 - lat / PI);
+    vec2 tuv = vec2(lon / TAU + .5, .5 + lat / PI);
     vec3 day = pow(texture(earthTex, tuv).rgb, vec3(2.2));
     float cl = texture(cloudTex, tuv + vec2(G * .003, 0.)).r;
     float ndl = dot(n, L);
