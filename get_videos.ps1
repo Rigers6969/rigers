@@ -18,9 +18,9 @@ $Root = Join-Path $Home2 "YouTube Videos"
 
 # the posting plan from Dec 21 2026 to Mar 20 2027 (Albania time)
 $Plan = @(
-    @("1 What If Lab", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week"),
+    @("1 What If Lab", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week: Wednesday and Sunday 18:00"),
     @("2 How They Profit", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week: Wednesday and Sunday 18:00"),
-    @("3 The Forgotten Lab", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week: Monday and Thursday 17:00")
+    @("3 The Forgotten Lab", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week: Wednesday and Sunday 18:00")
 )
 $WIL = Join-Path "1 What If Lab" "Shorts"
 $HTP = Join-Path "2 How They Profit" "Long videos"
@@ -144,7 +144,7 @@ function Write-Plan {
     foreach ($p in $Plan) { $lines += $p[0]; $lines += "   Shorts: " + $p[1]; $lines += "   Long videos: " + $p[2]; $lines += "" }
     $lines += "Each video folder has the video, the cover picture and UPLOAD.txt (title, description, tags)."
     $lines += "After you post a video, put POSTED at the start of its folder name."
-    $lines += "What If Lab Shorts are posted for you through vidIQ (3 a day). Everything else: upload in YouTube Studio."
+    $lines += "You upload every video yourself in YouTube Studio. Altered or synthetic content: Yes."
     Set-Content -LiteralPath (Join-Path $Root "POSTING PLAN.txt") -Value $lines -Encoding UTF8
 }
 

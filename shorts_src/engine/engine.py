@@ -565,7 +565,7 @@ def render(folder, spec, ctx, path):
     r = Renderer(folder)
     look = Look(spec, ctx)
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
-                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16" if SCALE == 1 else "19",
                             "-pix_fmt", "yuv420p", str(path)], stdin=subprocess.PIPE)
     n = int(round(ctx.total * FPS))
     for f in range(n):
