@@ -1,5 +1,6 @@
-# Puts all your YouTube videos into ONE folder on your PC, with a folder per channel
-# and a folder per video:   C:\Users\<you>\YouTube Videos   (+ a "YouTube Videos" icon on the Desktop)
+# Puts all your YouTube videos into ONE folder on your PC: a folder per channel, each with
+# "Shorts" and "Long videos", and a folder per video:   C:\Users\<you>\YouTube Videos
+# The folder is pinned on the first page of File Explorer, and there is a "YouTube Videos" icon on the Desktop.
 #
 # 1. Download the "YouTube Videos - ....zip" files Claude sent you (they land in Downloads).
 # 2. Run in PowerShell:
@@ -15,11 +16,26 @@ $Raw = "https://raw.githubusercontent.com/Rigers6969/rigers/$Branch"
 $Home2 = $env:USERPROFILE
 $Root = Join-Path $Home2 "YouTube Videos"
 
-$WIL = "1 What If Lab - a Short every day 7 pm"
-$HTP = "2 How They Profit - every Sunday 6 pm"
-$FL = "3 The Forgotten Lab - every Wednesday 5 pm"
-$PT = "4 Paper Trail - channel switched off"
+# the posting plan from Dec 21 2026 to Mar 20 2027 (Albania time)
+$Plan = @(
+    @("1 What If Lab", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week"),
+    @("2 How They Profit", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week: Wednesday and Sunday 18:00"),
+    @("3 The Forgotten Lab", "3 Shorts every day: 9:00, 15:00, 21:00", "2 long videos a week: Monday and Thursday 17:00")
+)
+$WIL = Join-Path "1 What If Lab" "Shorts"
+$HTP = Join-Path "2 How They Profit" "Long videos"
+$HTPS = Join-Path "2 How They Profit" "Shorts"
+$FL = Join-Path "3 The Forgotten Lab" "Long videos"
+$FLS = Join-Path "3 The Forgotten Lab" "Shorts"
+$PT = "4 Paper Trail - switched off"
 $OTHER = "5 Other Shorts - no channel"
+# the folder names used before (zip files sent earlier still use them) -> where they go now
+$OldNames = @{
+    "1 What If Lab - a Short every day 7 pm" = $WIL
+    "2 How They Profit - every Sunday 6 pm" = $HTP
+    "3 The Forgotten Lab - every Wednesday 5 pm" = $FL
+    "4 Paper Trail - channel switched off" = $PT
+}
 
 # the videos made so far: channel folder, how its folder starts, and the zip it comes in
 $Videos = @(
@@ -37,9 +53,9 @@ $Videos = @(
 
 # the older Shorts (in the ready_videos folder of Wayne Factory): file name -> channel folder, video folder
 $OldShorts = @(
-    @("Forgotten_Lab_Milgram", "$FL\Extra Shorts (older)", "Milgram"),
-    @("Forgotten_Lab_Radium_Girls", "$FL\Extra Shorts (older)", "Radium Girls"),
-    @("Forgotten_Lab_Tardigrades", "$FL\Extra Shorts (older)", "Tardigrades"),
+    @("Forgotten_Lab_Milgram", $FLS, "Milgram"),
+    @("Forgotten_Lab_Radium_Girls", $FLS, "Radium Girls"),
+    @("Forgotten_Lab_Tardigrades", $FLS, "Tardigrades"),
     @("Paper_Trail_340M_Typo", $PT, "340M Typo"),
     @("Paper_Trail_Apple_800", $PT, "Apple 800"),
     @("Paper_Trail_Binance_Heist", $PT, "Binance Heist"),
@@ -76,16 +92,74 @@ function Has-Video($chan, $start) {
     return ($hit.Count -gt 0)
 }
 
+function Map-Rel($rel) {
+    # a path inside a zip -> the path in the new folder layout
+    $parts = @($rel -split '[\\/]')
+    if ($OldNames.ContainsKey($parts[0])) {
+        $parts[0] = $OldNames[$parts[0]]
+        if ($parts.Count -ge 3 -and $parts[1] -eq "Extra Shorts (older)") { $parts[0] = $FLS; $parts = @($parts[0]) + $parts[2..($parts.Count - 1)] }
+    }
+    return ($parts -join [IO.Path]::DirectorySeparatorChar)
+}
+
+function Move-OldFolders {
+    # folders made by the older version of this script -> the new layout (nothing is deleted)
+    foreach ($old in @($OldNames.Keys)) {
+        $src = Join-Path $Root $old
+        if (-not (Test-Path -LiteralPath $src)) { continue }
+        foreach ($d in @(Get-ChildItem -LiteralPath $src -Directory)) {
+            $to = Join-Path $Root $OldNames[$old]
+            if ($d.Name -eq "Extra Shorts (older)") {
+                foreach ($e in @(Get-ChildItem -LiteralPath $d.FullName -Directory)) {
+                    $t = Join-Path (Join-Path $Root $FLS) $e.Name
+                    if (-not (Test-Path -LiteralPath $t)) { Move-Item -LiteralPath $e.FullName -Destination $t }
+                }
+                if (-not @(Get-ChildItem -LiteralPath $d.FullName -Force)) { Remove-Item -LiteralPath $d.FullName -Force }
+                continue
+            }
+            $t = Join-Path $to $d.Name
+            if (-not (Test-Path -LiteralPath $t)) { Move-Item -LiteralPath $d.FullName -Destination $t }
+        }
+        foreach ($f in @(Get-ChildItem -LiteralPath $src -File)) {
+            $t = Join-Path (Join-Path $Root $OldNames[$old]) $f.Name
+            if (-not (Test-Path -LiteralPath $t)) { Move-Item -LiteralPath $f.FullName -Destination $t }
+        }
+        if (-not @(Get-ChildItem -LiteralPath $src -Force)) { Remove-Item -LiteralPath $src -Force }
+    }
+}
+
+function Pin-Home {
+    # pin the folder on the first page of File Explorer (Quick access / Home)
+    try {
+        $sh = New-Object -ComObject Shell.Application
+        $qa = $sh.Namespace("shell:::{679f85cb-0220-4080-b29b-5540cc05aab6}")
+        if ($qa) { foreach ($i in @($qa.Items())) { if ($i.Path -eq $Root) { return $true } } }
+        $sh.Namespace($Root).Self.InvokeVerb("pintohome")
+        return $true
+    } catch { return $false }
+}
+
+function Write-Plan {
+    $lines = @("POSTING PLAN - from today to March 20, 2027 (Albania time)", "")
+    foreach ($p in $Plan) { $lines += $p[0]; $lines += "   Shorts: " + $p[1]; $lines += "   Long videos: " + $p[2]; $lines += "" }
+    $lines += "Each video folder has the video, the cover picture and UPLOAD.txt (title, description, tags)."
+    $lines += "After you post a video, put POSTED at the start of its folder name."
+    $lines += "What If Lab Shorts are posted for you through vidIQ (3 a day). Everything else: upload in YouTube Studio."
+    Set-Content -LiteralPath (Join-Path $Root "POSTING PLAN.txt") -Value $lines -Encoding UTF8
+}
+
 function Zip-HasNew($path) {
     # true if the zip holds a video that isn't in the folder yet (so a zip is never unzipped twice)
     try { $za = [System.IO.Compression.ZipFile]::OpenRead($path) } catch { return $true }
     try {
         foreach ($e in $za.Entries) {
             $parts = $e.FullName -split '/'
-            if ($parts.Count -ge 4 -and $parts[0] -eq "YouTube Videos") {
-                $m = [regex]::Match($parts[2], '^(Day \d+ - |\d+ - )')
-                $start = if ($m.Success) { $m.Value } else { $parts[2] }
-                if (-not (Has-Video $parts[1] $start)) { return $true }
+            if ($parts.Count -ge 4 -and $parts[0] -eq "YouTube Videos" -and $parts[-1]) {
+                $vid = $parts[-2]
+                $chan = Split-Path (Map-Rel (($parts[1..($parts.Count - 2)]) -join [IO.Path]::DirectorySeparatorChar)) -Parent
+                $m = [regex]::Match($vid, '^(Day \d+ - |\d+ - )')
+                $start = if ($m.Success) { $m.Value } else { $vid }
+                if (-not (Has-Video $chan $start)) { return $true }
             }
         }
         return $false
@@ -128,7 +202,9 @@ try {
     Say ""
     Say "YouTube Videos - putting your videos into channel folders" Cyan
     New-Item -ItemType Directory -Path $Root -Force | Out-Null
-    foreach ($c in @($WIL, $HTP, $FL, $PT, $OTHER)) { New-Item -ItemType Directory -Path (Join-Path $Root $c) -Force | Out-Null }
+    foreach ($c in @($WIL, $HTP, $HTPS, $FL, $FLS, (Join-Path "1 What If Lab" "Long videos"), $PT, $OTHER)) { New-Item -ItemType Directory -Path (Join-Path $Root $c) -Force | Out-Null }
+    Move-OldFolders
+    Write-Plan
     Add-Type -AssemblyName System.IO.Compression.FileSystem
 
     # 1. the zip files Claude sent (Downloads, Desktop or Documents)
@@ -156,17 +232,13 @@ try {
         if (-not (Test-Path -LiteralPath $inner)) { $inner = $tmp }
         $inner = (Get-Item -LiteralPath $inner).FullName.TrimEnd('\', '/')
         foreach ($f in @(Get-ChildItem -LiteralPath $inner -Recurse -File)) {
-            $rel = $f.FullName.Substring($inner.Length).TrimStart('\', '/')
+            $rel = Map-Rel ($f.FullName.Substring($inner.Length).TrimStart('\', '/'))
             $dst = Join-Path $Root $rel
             # a video that is already there (maybe renamed to "POSTED ...") is not put in twice
-            $parts = $rel -split '[\\/]'
-            if ($parts.Count -ge 3) {
-                $vid = $parts[1]
-                $m = [regex]::Match($vid, '^(Day \d+ - |\d+ - )')
-                $chanDir = Join-Path $Root $parts[0]
-                $vidDir = Join-Path $chanDir $vid
-                if ($m.Success -and -not (Test-Path -LiteralPath $vidDir) -and (Has-Video $parts[0] $m.Value)) { continue }
-            }
+            $vidDir = Split-Path $dst -Parent
+            $chanRel = (Split-Path $vidDir -Parent).Substring($Root.Length).TrimStart('\', '/')
+            $m = [regex]::Match((Split-Path $vidDir -Leaf), '^(Day \d+ - |\d+ - )')
+            if ($m.Success -and $chanRel -and -not (Test-Path -LiteralPath $vidDir) -and (Has-Video $chanRel $m.Value)) { continue }
             New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null
             if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Force }
             Move-Item -LiteralPath $f.FullName -Destination $dst
@@ -204,9 +276,11 @@ try {
         if (Has-Video $v[0] $v[1]) { $have++ } elseif ($missing -notcontains $v[2]) { $missing += $v[2] }
     }
     $ok = Make-Shortcut "YouTube Videos" $Root
+    $pinned = Pin-Home
 
     Say ""
     Say "Done. Your folder: $Root" Green
+    if ($pinned) { Say "It is pinned on the first page of File Explorer (Home / Quick access)." Green }
     if ($ok) { Say "On your Desktop: 'YouTube Videos' opens it." Green }
     Say "  New videos in their channel folders: $have of $($Videos.Count)"
     if ($unzipped) { Say "  Zip files unzipped now: $unzipped" }
@@ -219,7 +293,7 @@ try {
         Say "You can delete the 'YouTube Videos - ...zip' files in Downloads now (everything is in the folder)." DarkGray
     }
     Say ""
-    Say "Open START HERE.txt in the folder for the posting calendar." Cyan
+    Say "Open 'POSTING PLAN.txt' in the folder for the posting times." Cyan
     Start-Process explorer.exe -ArgumentList "`"$Root`""
 } catch {
     Say ""
