@@ -52,6 +52,11 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
 - What If Lab Days 1-15 (`shorts_src/what_if_every_star`, `shorts_src/day02` ... `day15`).
   Days 1-6 are on YouTube. Day 3 (fixed, 4K) and Days 7-15 (4K, new hooks) were sent to the owner on Dec 20-21.
   Day 13 (Chase Midnight) is for Dec 31.
+- What If Lab slots already filled (sent Dec 20-21, the owner posts them): Dec 21 Day 3, 7, 8;
+  Dec 22 Day 4 (was scheduled on YouTube earlier, goes out by itself at 9:00), 9, 10;
+  Dec 23 Day 5 (by itself at 9:00), 11, 12; Dec 24 Day 6 (by itself at 9:00), 14, 15; Dec 31 9:00 Day 13.
+  So What If Lab needs new Shorts from Dec 25 on (and only 2 for Dec 31). How They Profit and
+  The Forgotten Lab need 3 Shorts each from Dec 22 on.
 - How They Profit 01 Costco (`longs_src/htp01_costco`), 02 McDonald's (`longs_src/htp02_mcdonalds`, not rendered yet).
 - The Forgotten Lab 01 Semmelweis (`longs_src/fl01_semmelweis`), 02 Henrietta Lacks (`longs_src/fl02_hela`, not rendered yet).
 - What If Lab topics still free: Days 16-30 in `plans/30_DAY_PLAN.md` (Drink Seawater, Earth Rings, Mariana Trench, ...).
