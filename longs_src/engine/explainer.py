@@ -460,6 +460,24 @@ def music_doc(total, pulse_at, bpm=60):
     return A.verb(out[: A.n_(total)], 0.3)
 
 
+def box_smooth(x, m):
+    """Same result as np.convolve(x, np.ones(m) / m, "same"), in linear time.
+
+    np.convolve is direct, so a 0.35 s window over a 10-minute track was
+    about 5e11 multiply-adds; a running sum needs one pass.
+    """
+    n = len(x)
+    if m <= 1 or n == 0:
+        return np.asarray(x, dtype=float).copy()
+    if m > n:                                          # tiny input: output is m long, cheap anyway
+        return np.convolve(x, np.ones(m) / m, "same")
+    cs = np.concatenate(([0.0], np.cumsum(x, dtype=np.float64)))
+    i = np.arange(n)
+    hi = np.minimum(i + (m - 1) // 2, n - 1)          # last sample in the window
+    lo = np.maximum(i + (m - 1) // 2 - m + 1, 0)      # first sample in the window
+    return (cs[hi + 1] - cs[lo]) / m
+
+
 def mix_audio(scenes, total, spec):
     N = A.n_(total)
     voice = np.zeros(N)
@@ -474,7 +492,7 @@ def mix_audio(scenes, total, spec):
     pk = np.max(np.abs(voice)) or 1.0
     voice = voice / pk * 0.85
     ramp = A.n_(0.35)
-    speech = np.convolve(speech, np.ones(ramp) / ramp, "same")
+    speech = box_smooth(speech, ramp)
     first_chapter = next((s.start for s in scenes if s.kind in ("title", "chapter")), 0.0)
     if getattr(spec, "MUSIC", "") == "doc":
         mus = music_doc(total, first_chapter, getattr(spec, "BPM", 60))
