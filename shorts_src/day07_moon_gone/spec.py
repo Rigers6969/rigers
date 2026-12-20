@@ -9,8 +9,8 @@ MOOD = "wonder"
 LOOP_TITLE = True
 
 LINES = [
-    dict(text="What if the Moon disappeared?", shots=[1]),
-    dict(text="For 1.3 seconds, you'd still see it. That's how long its light takes to reach us.", shots=[2]),
+    dict(text="What if the Moon vanished tonight? You'd still see it for 1.3 seconds.", shots=[1]),
+    dict(text="That's how long its light takes to reach us.", shots=[2]),
     dict(text="Then: darkness. The brightest thing in the night sky, gone.", shots=[3]),
     dict(text="Ocean tides would shrink to less than half. Only the Sun would pull them.", shots=[4]),
     dict(text="Corals that spawn by moonlight would lose their signal.", shots=[5]),

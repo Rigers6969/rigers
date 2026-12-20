@@ -9,7 +9,7 @@ MOOD = "dark"
 LOOP_TITLE = True
 
 LINES = [
-    dict(text="What if you went to space without a suit?", shots=[1]),
+    dict(text="What if you went to space without a suit? You'd stay awake for about 15 seconds.", shots=[1]),
     dict(text="First, breathe out. Held air could tear your lungs.", shots=[2]),
     dict(text="You wouldn't explode. Your skin holds you together.", shots=[3]),
     dict(text="But you'd swell, as water in your body turns to vapor.", shots=[4]),

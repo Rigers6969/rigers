@@ -9,7 +9,7 @@ MOOD = "tense"
 LOOP_TITLE = True
 
 LINES = [
-    dict(text="What happens if you hold your breath too long?", shots=[1]),
+    dict(text="What happens if you hold your breath too long? Your body will fight you, and win.", shots=[1]),
     dict(text="At first, you're fine. Your blood is full of oxygen.", shots=[2]),
     dict(text="Then carbon dioxide builds up. That's what triggers the urge to breathe.", shots=[3]),
     dict(text="Your diaphragm starts jerking, trying to force a breath.", shots=[4]),

@@ -10,7 +10,7 @@ LOOP_TITLE = True
 COVER_AT = 0.9
 
 LINES = [
-    dict(text="What if the Sun turned into a black hole?", shots=[1]),
+    dict(text="What if the Sun turned into a black hole? The scary part isn't what you think.", shots=[1]),
     dict(text="Same mass, crushed into a ball just 6 kilometers wide.", shots=[2]),
     dict(text="Would it swallow Earth? No. Our orbit wouldn't change.", shots=[3]),
     dict(text="Gravity depends on mass and distance. Neither changed.", shots=[4]),

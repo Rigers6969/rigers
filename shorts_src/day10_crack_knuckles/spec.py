@@ -9,7 +9,7 @@ MOOD = "mystery"
 LOOP_TITLE = True
 
 LINES = [
-    dict(text="What happens if you crack your knuckles every day?", shots=[1]),
+    dict(text="What happens if you crack your knuckles every day? One doctor spent 60 years finding out.", shots=[1]),
     dict(text="That pop isn't bone. It's a gas bubble forming in your joint fluid.", shots=[2]),
     dict(text="In 2015, scientists filmed it happening inside an MRI.", shots=[3]),
     dict(text="Then the joint needs about 20 minutes before it can pop again.", shots=[4]),

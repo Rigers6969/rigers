@@ -10,7 +10,7 @@ LOOP_TITLE = True
 COVER_AT = 1.0
 
 LINES = [
-    dict(text="What happens if lightning hits a plane?", shots=[1]),
+    dict(text="What happens if lightning hits a plane you're on? Here's what you'd feel.", shots=[1]),
     dict(text="It happens a lot. On average, each airliner is hit about once a year.", shots=[2]),
     dict(text="And most of the time, the plane triggers the bolt itself.", shots=[3]),
     dict(text="That bolt is about five times hotter than the Sun's surface.", shots=[4]),

@@ -34,7 +34,11 @@ APP = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 import audio  # noqa: E402
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, 30          # layout size: every spec draws in these units
+# Output is rendered SCALE times bigger. 2 = 4K (2160x3840), which YouTube serves
+# with its better encoder; set SHORTS_SCALE=1 for a quick 1080p test render.
+SCALE = max(1, int(os.environ.get("SHORTS_SCALE", "2")))
+OW, OH = W * SCALE, H * SCALE
 SR = audio.SR
 VOICE, RATE, PITCH = "en-US-GuyNeural", "+10%", "-2Hz"
 LEAD, GAP, CUT_EARLY, TAIL = 0.05, 0.08, 0.06, 0.35
@@ -66,6 +70,48 @@ def font(path, size):
     if key not in _fonts:
         _fonts[key] = ImageFont.truetype(path, int(size))
     return _fonts[key]
+
+
+def _sc(v, s):
+    if isinstance(v, (int, float)):
+        return v * s
+    return type(v)(_sc(x, s) for x in v)
+
+
+class ScaledDraw:
+    """ImageDraw that takes 1080x1920 layout units and draws SCALE times bigger."""
+
+    def __init__(self, d, s):
+        self._d, self._s = d, s
+
+    def _font(self, f):
+        return font(f.path, f.size * self._s) if f is not None and self._s != 1 else f
+
+    def _kw(self, kw):
+        for k in ("width", "radius", "stroke_width", "spacing"):
+            if k in kw and kw[k] is not None:
+                kw[k] = int(round(kw[k] * self._s))
+        if "font" in kw:
+            kw["font"] = self._font(kw["font"])
+        return kw
+
+    def text(self, xy, text, *a, **kw):
+        return self._d.text(_sc(xy, self._s), text, *a, **self._kw(kw))
+
+    def textlength(self, text, *a, **kw):
+        return self._d.textlength(text, *a, **self._kw(kw)) / self._s
+
+    def textbbox(self, xy, text, *a, **kw):
+        return tuple(v / self._s for v in self._d.textbbox(_sc(xy, self._s), text, *a, **self._kw(kw)))
+
+    def rounded_rectangle(self, xy, radius=0, *a, **kw):
+        return self._d.rounded_rectangle(_sc(xy, self._s), radius * self._s, *a, **self._kw(kw))
+
+    def __getattr__(self, name):           # ellipse, rectangle, line, polygon, arc, pieslice ...
+        fn = getattr(self._d, name)
+        if not callable(fn):
+            return fn
+        return lambda xy, *a, **kw: fn(_sc(xy, self._s), *a, **self._kw(kw))
 
 
 def spaced(d, xy, text, f, fill, spacing=4, anchor="mm", stroke=0, stroke_fill=(0, 0, 0)):
@@ -415,10 +461,10 @@ class Renderer:
         self.prog = self.ctx.program(vertex_shader=VS, fragment_shader=shader_source(folder))
         vbo = self.ctx.buffer(np.array([-1, -1, 3, -1, -1, 3], "f4").tobytes())
         self.vao = self.ctx.vertex_array(self.prog, [(vbo, "2f", "in_pos")])
-        self.fbo = self.ctx.simple_framebuffer((W, H), components=4)
+        self.fbo = self.ctx.simple_framebuffer((OW, OH), components=4)
         self.tex = [load_tex(self.ctx, TEX / "earth_atmos_2048.jpg"), load_tex(self.ctx, TEX / "earth_lights_2048.png"),
                     load_tex(self.ctx, TEX / "clouds_alpha.png", "L"), load_tex(self.ctx, TEX / "moon_1024.jpg")]
-        self.prog["R"].value = (W, H)
+        self.prog["R"].value = (OW, OH)
         for name, unit in (("earthTex", 0), ("lightsTex", 1), ("cloudTex", 2), ("moonTex", 3)):
             if name in self.prog:
                 self.prog[name].value = unit
@@ -440,7 +486,7 @@ class Renderer:
         self._set("S", shot.id); self._set("t", t); self._set("D", shot.dur); self._set("G", T)
         self._set("Z", zoom); self._set("CAM", cam); self._set("P", shot.P); self._set("O", shot.O)
         self.vao.render(moderngl.TRIANGLES)
-        return np.frombuffer(self.fbo.read(components=3), np.uint8).reshape(H, W, 3)[::-1]
+        return np.frombuffer(self.fbo.read(components=3), np.uint8).reshape(OH, OW, 3)[::-1]
 
 
 # ------------------------------------------------------------------ the frame
@@ -474,8 +520,8 @@ class Look:
         return z, tuple(cam)
 
     def overlay(self, img, shot, k, t, T):
-        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(lay)
+        lay = Image.new("RGBA", (OW, OH), (0, 0, 0, 0))
+        d = ScaledDraw(ImageDraw.Draw(lay), SCALE)
         if T < self.title_end:
             draw_title(d, self.spec, T, 1 - ease((T - self.title_end + 0.15) / 0.15))
         elif self.loop_at is not None and T >= self.loop_at:
@@ -518,7 +564,7 @@ def shot_at(ctx, T):
 def render(folder, spec, ctx, path):
     r = Renderer(folder)
     look = Look(spec, ctx)
-    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
                             "-pix_fmt", "yuv420p", str(path)], stdin=subprocess.PIPE)
     n = int(round(ctx.total * FPS))
@@ -583,7 +629,7 @@ def make(folder: Path, only_stills=False):
     say("2/5  Pictures...")
     silent = out / "silent.mp4"
     key = hashlib.sha1((json.dumps([s.__dict__ for s in ctx.shots]) + json.dumps(ctx.words) + shader_source(folder)
-                        + (folder / "spec.py").read_text() + Path(__file__).read_text()).encode()).hexdigest()
+                        + (folder / "spec.py").read_text() + Path(__file__).read_text() + str(SCALE)).encode()).hexdigest()
     keyf = out / "silent.key"
     if silent.exists() and keyf.exists() and keyf.read_text() == key:
         say("     (unchanged - reusing the last render)")
@@ -609,7 +655,7 @@ def make(folder: Path, only_stills=False):
     wav.unlink()
     say("5/5  Cover and upload text...")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(getattr(spec, "COVER_AT", 0.7)), "-i", str(final),
-                    "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=True)
+                    "-frames:v", "1", "-vf", f"scale={W}:{H}", "-q:v", "2", str(out / "cover.jpg")], check=True)
     up = spec.UPLOAD
     (out / "metadata.json").write_text(json.dumps({"youtube": up}, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "UPLOAD.txt").write_text(upload_txt(up), encoding="utf-8")

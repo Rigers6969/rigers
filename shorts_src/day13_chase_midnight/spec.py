@@ -11,7 +11,7 @@ LOOP_TITLE = True
 COVER_AT = 0.9
 
 LINES = [
-    dict(text="What if you chased midnight around the world?", shots=[1]),
+    dict(text="What if you chased midnight around the world? You could celebrate New Year twice.", shots=[1]),
     dict(text="New Year takes 26 hours to sweep the planet.", shots=[2]),
     dict(text="It starts in Kiribati, 14 hours ahead of London.", shots=[3]),
     dict(text="It ends on Baker Island, where nobody lives.", shots=[4]),

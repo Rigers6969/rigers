@@ -10,7 +10,7 @@ LOOP_TITLE = True
 COVER_AT = 0.8
 
 LINES = [
-    dict(text="What happens if you wake up a sleepwalker?", shots=[1]),
+    dict(text="What happens if you wake up a sleepwalker? Almost everyone gets this wrong.", shots=[1]),
     dict(text="They say it could give them a heart attack.", shots=[2]),
     dict(text="That's a myth. Waking them won't hurt them.", shots=[3]),
     dict(text="A sleepwalker is stuck halfway between deep sleep and awake.", shots=[4]),

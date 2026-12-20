@@ -9,7 +9,7 @@ MOOD = "wonder"
 LOOP_TITLE = True
 
 LINES = [
-    dict(text="What if Earth had no tilt?", shots=[1]),
+    dict(text="What if Earth had no tilt? You'd never see winter again.", shots=[1]),
     dict(text="It leans 23.4 degrees, and that lean is why we have seasons.", shots=[2]),
     dict(text="Not distance. We're closest to the Sun in January!", shots=[3]),
     dict(text="Stand it up straight, and winter... disappears.", shots=[4]),

@@ -9,7 +9,7 @@ MOOD = "tense"
 LOOP_TITLE = True
 
 LINES = [
-    dict(text="What if Earth stopped spinning for 5 seconds?", shots=[1]),
+    dict(text="What if Earth stopped spinning for 5 seconds? You'd keep going, faster than sound.", shots=[1]),
     dict(text="At the equator, the ground moves at about 1,670 kilometers per hour.", shots=[2]),
     dict(text="That's faster than sound. And you move with it.", shots=[3]),
     dict(text="Now the planet stops. You don't.", shots=[4]),
