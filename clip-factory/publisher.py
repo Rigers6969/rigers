@@ -40,7 +40,8 @@ ROOT = APP_DIR.parent
 SETTINGS_FILE = APP_DIR / "publisher.json"
 QUEUE_FILE = APP_DIR / "publish_queue.json"
 TOKENS_DIR = APP_DIR / "tokens"
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly",
+          "https://www.googleapis.com/auth/yt-analytics.readonly"]   # analytics: read-only, for channel_report.py
 UPLOAD_UNITS, THUMB_UNITS, DAILY_UNITS = 1600, 50, 10_000
 UPLOAD_AHEAD_DAYS = 3        # upload this far ahead of the publish time (spreads the daily quota)
 WEEK_DIR = APP_DIR / "to-upload"   # "this week" folders for bulk uploads in YouTube Studio
@@ -198,7 +199,7 @@ def _creds(cid: str):
     path = TOKENS_DIR / f"{cid}.json"
     if not path.exists():
         raise PublishError("this channel isn't connected")
-    creds = Credentials.from_authorized_user_file(str(path), SCOPES)
+    creds = Credentials.from_authorized_user_file(str(path), SCOPES[:2])   # older logins lack analytics; asking for it would fail the refresh
     if not creds.valid:
         if creds.expired and creds.refresh_token:
             try:

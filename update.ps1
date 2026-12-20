@@ -166,6 +166,7 @@ try {
     Set-Content -LiteralPath (Join-Path $clip ".version") -Value ("$version " + (Get-Date -Format "yyyy-MM-dd HH:mm"))
     $ok1 = Make-Shortcut "Clip Factory" (Join-Path $clip "start.bat") $clip
     $ok2 = Make-Shortcut "Update Clip Factory" (Join-Path $clip "update.bat") $clip
+    if (Test-Path -LiteralPath (Join-Path $clip "channel_report.bat")) { $null = Make-Shortcut "Channel Report" (Join-Path $clip "channel_report.bat") $clip }
 
     $wayne = $null
     if ($full -and (Test-Path -LiteralPath (Join-Path $full "start.bat"))) {
