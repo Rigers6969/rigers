@@ -28,7 +28,9 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
      a folder `longs_src/shorts_<channel><NN>_<topic>/spec.py` with SLUG, TITLE, HOOK (the line on top),
      CHANNEL, `VOICE = "kokoro:am_michael@1.08"`, 4-6 SCENES using only the scene kinds in
      `longs_src/engine/templates.py` / `templates_doc.py` and icons in `draw.py` / `icons_doc.py`, and UPLOAD.
-     Copy `longs_src/shorts_htp01_hotdog/spec.py`. 25-45 s. Make text appear early (`at=0.1`) so no scene
+     Copy `longs_src/shorts_htp01_hotdog/spec.py`. **Cheapest of all:** re-use a run of scenes from a finished
+     long episode with `engine/shortcut.py` (see `longs_src/shorts_fl01_street/spec.py`): pick scene numbers from
+     that episode's `content/<slug>/plan.json`. Never re-use the same run twice (check the log). 25-45 s. Make text appear early (`at=0.1`) so no scene
      sits empty. Forgotten Lab: `THEME = "archive"`, `FONT_MAP`, `MUSIC = "doc"` like `fl01_semmelweis`.
      Run `cd longs_src/engine && SHORTS_SCALE=1 python explainer.py ../<folder> --stills --vertical`,
      look at the sheet once, then `python explainer.py ../<folder> --vertical` (4K out).
@@ -72,3 +74,8 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
 - What If Lab topics still free: Days 16-30 in `plans/30_DAY_PLAN.md` (Drink Seawater, Earth Rings, Mariana Trench, ...).
 - Dec 21: built the free voice (Kokoro) and the template Short mode (`explainer.py --vertical`).
   Test Short: How They Profit "Costco hot dog" (`longs_src/shorts_htp01_hotdog`), sent for Dec 22 9:00.
+- Dec 21 (made Dec 21 night): How They Profit Shorts from Costco scenes 7-16 (2 cents), 18-22 (renewal),
+  30-32 (chicken); Forgotten Lab Shorts from Semmelweis scenes 0-4 (street), 23-27 (scalpel), 48-52 (locked away).
+  Slots: Dec 21 HTP 9:00 two cents, 15:00 renewal, 21:00 chicken; FL 9:00 street, 15:00 scalpel, 21:00 locked away.
+  Dec 22 9:00 HTP = Costco hot dog (already sent). So for Dec 22 still needed: HTP 15:00, 21:00 and FL 9:00, 15:00, 21:00.
+  Costco/Semmelweis runs left unused: Costco 0-4, 26-29, 33-41, 43-52; Semmelweis 7-14, 16-21, 31-35, 38-46, 54-60.
