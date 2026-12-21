@@ -91,3 +91,9 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   Slots: Dec 21 HTP 9:00 two cents, 15:00 renewal, 21:00 chicken; FL 9:00 street, 15:00 scalpel, 21:00 locked away.
   Dec 22 9:00 HTP = Costco hot dog (already sent). So for Dec 22 still needed: HTP 15:00, 21:00 and FL 9:00, 15:00, 21:00.
   Costco/Semmelweis runs left unused: Costco 0-4, 26-29, 33-41, 43-52; Semmelweis 7-14, 16-21, 31-35, 38-46, 54-60.
+- Dec 21 morning run (its push to GitHub was refused, so its specs are NOT in the repo; this line records
+  what it made and sent): Dec 22 HTP 15:00 Costco (another angle), 21:00 Starbucks; FL 9:00 Semmelweis,
+  15:00 water pump (John Snow), 21:00 Alice Ball. Long videos rendered: McDonald's, Henrietta Lacks,
+  What If Lab "Body in Space". Long schedule set Dec 21: Wed Dec 23 18:00 = Semmelweis (FL, first episode),
+  McDonald's (HTP), Body in Space (WIL); Henrietta Lacks moves to Sun Dec 27. Do not repeat Starbucks,
+  John Snow, Alice Ball. Costco and Semmelweis are now used enough: pick new companies and people.
