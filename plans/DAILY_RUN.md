@@ -52,6 +52,18 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
    and `claude/sweet-dijkstra-lyzrb5`. Add a line to the log.
 8. End with one short message to the owner: the list of what to post tomorrow and when.
 
+## YouTube safety (owner asked Dec 21: keep 3 Shorts a day, add these rules)
+
+YouTube refuses to monetize "inauthentic content": mass-produced videos that look the same with small changes.
+- Every Short must say something new: a new fact, angle or story. Never re-use a scene run or clip already
+  in the log, never re-upload anything, never use other people's videos.
+- Vary the look every day: rotate scene kinds (counter, tag, quote, timeline, flow, compare, people, chart...),
+  dark and light scenes, and the hook style (number, question, claim, "almost everyone gets this wrong").
+  No two Shorts of one channel on the same day may open with the same scene kind.
+- Cut-downs from a long episode: at most 1 a day per channel. The other Shorts are new template Shorts on
+  new topics (new facts, checked). The well of long-episode scenes runs dry fast, so plan new topics.
+- Every UPLOAD.txt says: Altered or synthetic content: Yes.
+
 ## Rules
 
 - The owner's Claude usage is limited (Claude Pro): no helper agents, look at one contact sheet per video
