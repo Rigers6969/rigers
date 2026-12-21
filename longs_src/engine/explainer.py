@@ -350,7 +350,7 @@ def draw_vertical(c, scenes, T, spec):
     # channel tag + hook title (stays on screen, like most viral Shorts)
     mark = getattr(spec, "CHANNEL", "")
     if mark:
-        D.pill(c, VW / 2, 205, mark, "black", 26, D.RED if not archive else "#8A2B1E", D.WHITE, 1.0, pad=22, track=3)
+        D.pill(c, VW / 2, 205, mark, "black", 26, getattr(spec, "PILL", None) or (D.RED if not archive else "#8A2B1E"), D.WHITE, 1.0, pad=22, track=3)
     hook = getattr(spec, "HOOK", None) or spec.TITLE
     lines = D.wrap(hook.upper(), "anton", 92, 960)[:3]
     y0 = 395 - (len(lines) - 1) * 52
