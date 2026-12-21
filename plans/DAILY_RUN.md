@@ -22,6 +22,17 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
 2. Read the log at the bottom: what was made already, which topics were used. Never repeat a topic.
 2b. **Setup (free voice):** `pip install -q kokoro-onnx soundfile skia-python edge-tts moderngl` and
    `python shorts_src/engine/download_models.py` (350 MB from GitHub, once per session).
+2c. **Research first (the owner asked for this every day, Dec 21).** Call vidIQ tools ONE AT A TIME (parallel calls crash it):
+   - `vidiq_daily_credits_claim`, then `vidiq_channel_analytics` for Deep Field44 (What If Lab, the one channel
+     connected; costs 5 credits). Note which recent videos got the most views and the best % watched.
+   - For each channel's niche, one `vidiq_outliers` (or `vidiq_youtube_search`) call for Shorts from the last
+     7-14 days that beat their channel's normal views: "what if" science, business / how companies make money,
+     forgotten history / medical history. Write down 3-5 topic ideas per channel.
+   - How They Profit and The Forgotten Lab are not connected to vidIQ: use any analytics screenshots or
+     Channel Report the owner pasted in the log below.
+   - Pick tomorrow's topics from what is working (ours) and what is trending (others), never copying anyone's
+     video. Add 2-3 lines to the log: what worked, what flopped, which trending topics you used.
+   If vidIQ is not available in the session, say so in the final message and use `plans/30_DAY_PLAN.md`.
 3. **Make tomorrow's 9 Shorts**, 4K. **Use the cheap template path wherever you can** (the owner is on
    Claude Pro, so usage is tight): write only a small `spec.py` with library scenes, no new drawing code.
    - **Template Shorts (default for How They Profit and The Forgotten Lab, fine for What If Lab too):**
