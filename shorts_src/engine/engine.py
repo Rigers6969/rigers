@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent
 APP = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 import audio  # noqa: E402
+import kokoro_voice  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30          # layout size: every spec draws in these units
 # Output is rendered SCALE times bigger. 2 = 4K (2160x3840), which YouTube serves
@@ -41,6 +42,10 @@ SCALE = max(1, int(os.environ.get("SHORTS_SCALE", "2")))
 OW, OH = W * SCALE, H * SCALE
 SR = audio.SR
 VOICE, RATE, PITCH = "en-US-GuyNeural", "+10%", "-2Hz"
+# Free local voice (Kokoro). Used when its model files are in engine/models
+# (download_models.py fetches them); SHORTS_VOICE=edge forces the online voice.
+KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "am_michael")
+KOKORO_SPEED = float(os.environ.get("KOKORO_SPEED", "1.08"))
 LEAD, GAP, CUT_EARLY, TAIL = 0.05, 0.08, 0.06, 0.35
 
 FONT_BIG = str(APP / "fonts" / "Anton-Regular.ttf")
@@ -177,8 +182,14 @@ def tokens(text):
     return [w for w in text.split() if re.search(r"\w", w)]
 
 
+def use_kokoro():
+    return os.environ.get("SHORTS_VOICE", "edge") == "kokoro" and kokoro_voice.available()
+
+
 def voice_line(text):
     """(audio, words) for one line, cached by text+voice. Word times relative to the trimmed start."""
+    if use_kokoro():
+        return kokoro_voice.line(text, KOKORO_VOICE, KOKORO_SPEED, SR, CACHE)
     CACHE.mkdir(exist_ok=True)
     h = hashlib.sha1(f"{VOICE}|{RATE}|{PITCH}|{text}".encode()).hexdigest()[:16]
     mp3, js = CACHE / f"v_{h}.mp3", CACHE / f"v_{h}.json"

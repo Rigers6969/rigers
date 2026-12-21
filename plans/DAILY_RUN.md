@@ -20,15 +20,24 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
 
 1. `git fetch origin claude/dreamy-einstein-imeyk4 && git checkout claude/dreamy-einstein-imeyk4`.
 2. Read the log at the bottom: what was made already, which topics were used. Never repeat a topic.
-3. **Make tomorrow's 9 Shorts**, 4K (the Shorts engine's default):
-   - What If Lab: a new folder `shorts_src/dayNN_<topic>/` (spec.py + scenes.glsl, copy the style of the
-     newest day folders), then `cd shorts_src/engine && python engine.py ../dayNN_<topic> --stills`,
-     look at `content/<slug>/sheet.jpg`, fix what's wrong, then render without `--stills`.
-   - How They Profit and The Forgotten Lab: cut 30-50 s from that channel's newest long video around its
-     strongest moment (with a hook title on top and captions), or make them with the Shorts engine in the
-     channel's own look (money/business for How They Profit, dark archive for The Forgotten Lab).
+2b. **Setup (free voice):** `pip install -q kokoro-onnx soundfile skia-python edge-tts moderngl` and
+   `python shorts_src/engine/download_models.py` (350 MB from GitHub, once per session).
+3. **Make tomorrow's 9 Shorts**, 4K. **Use the cheap template path wherever you can** (the owner is on
+   Claude Pro, so usage is tight): write only a small `spec.py` with library scenes, no new drawing code.
+   - **Template Shorts (default for How They Profit and The Forgotten Lab, fine for What If Lab too):**
+     a folder `longs_src/shorts_<channel><NN>_<topic>/spec.py` with SLUG, TITLE, HOOK (the line on top),
+     CHANNEL, `VOICE = "kokoro:am_michael@1.08"`, 4-6 SCENES using only the scene kinds in
+     `longs_src/engine/templates.py` / `templates_doc.py` and icons in `draw.py` / `icons_doc.py`, and UPLOAD.
+     Copy `longs_src/shorts_htp01_hotdog/spec.py`. 25-45 s. Make text appear early (`at=0.1`) so no scene
+     sits empty. Forgotten Lab: `THEME = "archive"`, `FONT_MAP`, `MUSIC = "doc"` like `fl01_semmelweis`.
+     Run `cd longs_src/engine && SHORTS_SCALE=1 python explainer.py ../<folder> --stills --vertical`,
+     look at the sheet once, then `python explainer.py ../<folder> --vertical` (4K out).
+   - **Custom What If Lab Shorts** (GLSL scenes, `shorts_src/dayNN_*`) cost far more usage: at most one
+     a day, and only for a topic that needs a real simulation. Add `SHORTS_VOICE=kokoro` for the free voice.
+   - Re-using facts from a channel's long episode is fine and cheap: those facts are already checked.
 4. **On Monday and Friday:** make the 3 long videos due Wednesday or Sunday (`longs_src/<channel><NN>_<topic>/spec.py`,
-   engine `longs_src/engine/explainer.py`). Long videos take longest: start them first that day.
+   engine `longs_src/engine/explainer.py`, `VOICE = "kokoro:am_michael"`, library scenes only unless one custom
+   scene really matters). Long videos take longest: start them first that day.
 5. **Hook rule:** every video opens with the question or claim **plus** a punch line in the first 3 seconds
    (stakes, a surprising number, or "almost everyone gets this wrong"), never the question alone.
    Topics: `plans/30_DAY_PLAN.md`, or what is trending this week if it fits the channel. Check every fact.
@@ -43,7 +52,8 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
 
 ## Rules
 
-- The owner's Claude usage is limited: no helper agents, short replies, read only the parts of files you need.
+- The owner's Claude usage is limited (Claude Pro): no helper agents, look at one contact sheet per video
+  (not many frames), short replies, read only the parts of files you need.
 - Never put the owner's name, email or keys in any request. Never print keys.
 - If something fails, still send what is ready and say plainly what is missing.
 
@@ -60,3 +70,5 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
 - How They Profit 01 Costco (`longs_src/htp01_costco`), 02 McDonald's (`longs_src/htp02_mcdonalds`, not rendered yet).
 - The Forgotten Lab 01 Semmelweis (`longs_src/fl01_semmelweis`), 02 Henrietta Lacks (`longs_src/fl02_hela`, not rendered yet).
 - What If Lab topics still free: Days 16-30 in `plans/30_DAY_PLAN.md` (Drink Seawater, Earth Rings, Mariana Trench, ...).
+- Dec 21: built the free voice (Kokoro) and the template Short mode (`explainer.py --vertical`).
+  Test Short: How They Profit "Costco hot dog" (`longs_src/shorts_htp01_hotdog`), sent for Dec 22 9:00.

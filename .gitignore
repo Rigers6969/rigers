@@ -52,3 +52,4 @@ clip-factory/models/
 playbooks/learned/
 claude_usage.json
 graphify-out/
+shorts_src/engine/models/

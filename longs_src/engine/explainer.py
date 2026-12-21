@@ -3,6 +3,11 @@
     python explainer.py <episode_folder>            # full video  -> content/<slug>/final.mp4 (+ .srt, UPLOAD.txt, thumbnail)
     python explainer.py <episode_folder> --stills   # contact sheet only (one frame per scene, fast)
     python explainer.py <episode_folder> --thumb    # thumbnail only
+    python explainer.py <episode_folder> --vertical # vertical Short (1080x1920 layout, 4K out): scene card,
+                                                    #   hook title on top, big word captions under it
+
+Voice: VOICE = "kokoro:am_michael" (free local voice, models via shorts_src/engine/download_models.py)
+or an edge-tts voice name like "en-GB-RyanNeural". LONG_VOICE=kokoro:<name> overrides any spec.
 
 An episode folder holds spec.py with SLUG, TITLE, VOICE, SCENES (see templates.py for the scene kinds) and UPLOAD.
 """
@@ -28,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shorts_src" / "engine"))
 import audio as A  # noqa: E402  (synth instruments + sound effects, shared with the Shorts engine)
+import kokoro_voice  # noqa: E402
 import draw as D  # noqa: E402
 from templates import TEMPLATES  # noqa: E402
 from templates_doc import DOC  # noqa: E402
@@ -78,6 +84,11 @@ def core(w):
 
 
 def voice_line(s, voice, rate, pitch):
+    if voice.startswith("kokoro:"):
+        if not kokoro_voice.available():
+            raise SystemExit("Free voice model missing: run  python shorts_src/engine/download_models.py")
+        name, _, spd = voice[7:].partition("@")
+        return kokoro_voice.line(s, name, float(spd or 1.0), SR, CACHE)
     CACHE.mkdir(exist_ok=True)
     h = hashlib.sha1(f"{voice}|{rate}|{pitch}|{s}".encode()).hexdigest()[:16]
     mp3, js = CACHE / f"v_{h}.mp3", CACHE / f"v_{h}.json"
@@ -192,7 +203,7 @@ def apply_theme(spec):
 
 
 def build(spec):
-    voice = getattr(spec, "VOICE", "en-GB-RyanNeural")
+    voice = os.environ.get("LONG_VOICE") or getattr(spec, "VOICE", "en-GB-RyanNeural")
     rate = getattr(spec, "RATE", "+0%")
     pitch = getattr(spec, "PITCH", "+0Hz")
     scenes = [Scene(i, d) for i, d in enumerate(spec.SCENES)]
@@ -266,12 +277,108 @@ def draw_frame(c, scenes, T, spec):
         else:
             bgc = D.NIGHT if s.dark else D.PAPER
         c.drawRect(skia.Rect.MakeWH(W, H), D.paint(bgc, 1 - t / 0.2))
-    if s.chapter and not s.p.get("clean"):
+    if s.chapter and not s.p.get("clean") and not VERT:
         pc = ("#3A2E24" if not s.dark else "#2A2119") if archive else (D.INK if not s.dark else "#1E2738")
         D.pill(c, 70, 66, s.chapter, "black", 22, pc, D.WHITE, 0.92, pad=20, track=2, align="l")
     mark = getattr(spec, "CHANNEL", "")
-    if mark:
+    if mark and not VERT:
         D.text(c, mark, W - 60, H - 46, "black", 20, D.WHITE if s.dark else D.INK, 0.35, "r", track=4)
+
+
+# ------------------------------------------------------------------ vertical Shorts (--vertical)
+# Layout is in 1080x1920 units; output is VS times bigger (2 = 4K, SHORTS_SCALE=1 for a quick test).
+VERT = False
+VW, VH = 1080, 1920
+VS = max(1, int(os.environ.get("SHORTS_SCALE", "2")))
+CARD_X, CARD_Y, CARD_W, CARD_R = 24, 540, 1032, 36
+CARD_K = 1.22 * CARD_W / W                  # scene zoom: crops ~9% off each side of the 16:9 scene
+CARD_H = H * CARD_K
+CAP_Y = 1430
+_VWORDS = {}
+
+
+def _vwords(scenes):
+    key = id(scenes)
+    if key not in _VWORDS:
+        ws = [{"text": w["text"], "start": s.start + w["start"], "end": s.start + w["end"]} for s in scenes for w in s.words]
+        chunks, cur = [], []
+        for w in ws:
+            cur.append(w)
+            n = sum(len(x["text"]) for x in cur)
+            if len(cur) >= 3 or n >= 13 or re.search(r"[,.!?;:]$", w["text"]):
+                chunks.append(cur); cur = []
+        if cur:
+            chunks.append(cur)
+        _VWORDS[key] = chunks
+    return _VWORDS[key]
+
+
+def _cap_text(c, s, x, y, size, col, k=1.0):
+    f = D.font("black", size)
+    m = f.getMetrics()
+    base = y - (m.fAscent + m.fDescent) / 2
+    st = D.paint("#000000", 1.0)
+    st.setStyle(skia.Paint.kStroke_Style); st.setStrokeWidth(size * 0.16); st.setStrokeJoin(skia.Paint.kRound_Join)
+    c.drawString(s, x, base, f, st)
+    c.drawString(s, x, base, f, D.paint(col, 1.0))
+
+
+def draw_vertical(c, scenes, T, spec):
+    s = scene_at(scenes, T)
+    c.save()
+    c.scale(VS, VS)
+    archive = getattr(spec, "THEME", "") == "archive"
+    dark = s.dark or archive
+    # full-frame background in the scene's look
+    c.save(); z = VH / H; c.translate(VW / 2, VH / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
+    if archive:
+        D.bg_archive(c, T, True)
+    elif s.dark:
+        D.bg_dark(c, T)
+    else:
+        D.bg_light(c, T)
+    c.restore()
+    # the 16:9 scene on a rounded card
+    D.shadow_rrect(c, CARD_X, CARD_Y, CARD_W, CARD_H, CARD_R, 1.0, blur=30, dy=14, strength=0.35)
+    c.save()
+    c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(CARD_X, CARD_Y, CARD_W, CARD_H), CARD_R, CARD_R), True)
+    c.translate(VW / 2 - W * CARD_K / 2, CARD_Y)
+    c.scale(CARD_K, CARD_K)
+    draw_frame(c, scenes, T, spec)
+    c.restore()
+    fgc = D.WHITE if dark else D.INK
+    # channel tag + hook title (stays on screen, like most viral Shorts)
+    mark = getattr(spec, "CHANNEL", "")
+    if mark:
+        D.pill(c, VW / 2, 205, mark, "black", 26, D.RED if not archive else "#8A2B1E", D.WHITE, 1.0, pad=22, track=3)
+    hook = getattr(spec, "HOOK", None) or spec.TITLE
+    lines = D.wrap(hook.upper(), "anton", 92, 960)[:3]
+    y0 = 395 - (len(lines) - 1) * 52
+    for i, ln in enumerate(lines):
+        D.text(c, ln, VW / 2, y0 + i * 104, "anton", 92, fgc, 1.0, shadow=0 if dark else 6)
+    # word-by-word captions under the card
+    for ch in _vwords(scenes):
+        if ch[0]["start"] - 0.02 <= T < (ch[-1]["end"] + 0.25):
+            nxt = [x for x in _vwords(scenes) if x[0]["start"] > ch[0]["start"]]
+            if nxt and T >= nxt[0][0]["start"] - 0.02:
+                continue
+            k = D.ease_out(min(1.0, (T - ch[0]["start"]) / 0.09))
+            size = 84
+            words = [w["text"].upper().strip(",.;:") for w in ch]
+            ws = [D.text_w(w, "black", size) for w in words]
+            gap = size * 0.28
+            tot = sum(ws) + gap * (len(ws) - 1)
+            sc = min(1.0, 1000 / tot) * (0.86 + 0.14 * k)
+            c.save(); c.translate(VW / 2, CAP_Y); c.scale(sc, sc)
+            x = -tot / 2
+            cur = max((i for i, w in enumerate(ch) if w["start"] - 0.02 <= T), default=0)
+            for i, (w, wt, word) in enumerate(zip(ch, ws, words)):
+                active = i == cur
+                _cap_text(c, word, x, 0, size, D.GOLD if active else D.WHITE)
+                x += wt + gap
+            c.restore()
+            break
+    c.restore()
 
 
 def probe_events(scenes, spec):
@@ -292,13 +399,15 @@ _G = {}
 def _render_chunk(args):
     a, b, path = args
     scenes, spec = _G["scenes"], _G["spec"]
-    surf = skia.Surface(W, H)
+    fw, fh = (VW * VS, VH * VS) if VERT else (W, H)
+    surf = skia.Surface(fw, fh)
     c = surf.getCanvas()
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", str(getattr(spec, "CRF", 18)), "-pix_fmt", "yuv420p", str(path)]
+    paint_frame = draw_vertical if VERT else draw_frame
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{fw}x{fh}", "-r", str(FPS),
+           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", str(getattr(spec, "CRF", 19 if VERT and VS > 1 else 18)), "-pix_fmt", "yuv420p", str(path)]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(a, b):
-        draw_frame(c, scenes, f / FPS, spec)
+        paint_frame(c, scenes, f / FPS, spec)
         pr.stdin.write(surf.makeImageSnapshot().toarray().tobytes())
         if (f - a) % 900 == 0:
             say(f"     frames {f}..")
@@ -584,11 +693,13 @@ def upload_txt(up, chaps):
 
 
 # ------------------------------------------------------------------ main
-def make(folder, mode="full"):
+def make(folder, mode="full", vertical=False):
+    global VERT
+    VERT = vertical
     spec = load_spec(folder)
     out = OUT / spec.SLUG
     out.mkdir(parents=True, exist_ok=True)
-    if mode in ("full", "thumb") and hasattr(spec, "thumbnail"):
+    if mode in ("full", "thumb") and hasattr(spec, "thumbnail") and not VERT:
         surf = skia.Surface(1280, 720)
         spec.thumbnail(surf.getCanvas())
         surf.makeImageSnapshot().save(str(out / "thumbnail.png"))
@@ -602,6 +713,22 @@ def make(folder, mode="full"):
     say(f"     {len(scenes)} scenes, {total / 60:.1f} min")
     (out / "plan.json").write_text(json.dumps([{"i": s.i, "kind": s.kind, "start": round(s.start, 2), "dur": round(s.dur, 2),
                                                 "lines": s.lines} for s in scenes], indent=1))
+    if mode == "stills" and VERT:
+        cols, tw, th = 6, 270, 480
+        surf = skia.Surface(VW * VS, VH * VS)
+        c = surf.getCanvas()
+        thumbs = []
+        for sc in scenes:
+            draw_vertical(c, scenes, sc.start + max(0.5, sc.dur - 0.35), spec)
+            thumbs.append(surf.makeImageSnapshot().resize(tw, th))
+        rows = math.ceil(len(thumbs) / cols)
+        big = skia.Surface(tw * cols, th * rows)
+        bc = big.getCanvas(); bc.clear(skia.ColorBLACK)
+        for i, im in enumerate(thumbs):
+            bc.drawImage(im, (i % cols) * tw, (i // cols) * th)
+        big.makeImageSnapshot().save(str(out / "sheet.png"))
+        say(str(out / "sheet.png"))
+        return
     if mode == "stills":
         cols = 6
         thumbs = []
@@ -633,6 +760,12 @@ def make(folder, mode="full"):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(norm), "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(final)], check=True)
     norm.unlink()
+    if VERT:   # cover frame for the upload (1080x1920)
+        surf = skia.Surface(VW * VS, VH * VS)
+        draw_vertical(surf.getCanvas(), scenes, min(total - 0.1, scenes[0].start + scenes[0].dur * 0.8), spec)
+        surf.makeImageSnapshot().resize(VW, VH).save(str(out / "cover.png"))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "cover.png"), "-q:v", "2", str(out / "cover.jpg")], check=True)
+        (out / "cover.png").unlink()
     (out / "subtitles.srt").write_text(srt(scenes))
     chaps = chapters(scenes)
     up = getattr(spec, "UPLOAD", None)
@@ -645,4 +778,4 @@ def make(folder, mode="full"):
 if __name__ == "__main__":
     f = Path(sys.argv[1]).resolve()
     mode = "stills" if "--stills" in sys.argv else "thumb" if "--thumb" in sys.argv else "full"
-    make(f, mode)
+    make(f, mode, vertical="--vertical" in sys.argv)
