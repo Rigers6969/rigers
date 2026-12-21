@@ -39,6 +39,7 @@ from templates import TEMPLATES  # noqa: E402
 from templates_doc import DOC  # noqa: E402
 
 TEMPLATES.update(DOC)
+TEMPLATES["footage"] = lambda c, S: None   # real footage; drawn by draw_footage in --vertical mode
 
 W, H, FPS = D.W, D.H, 30
 SR = A.SR
@@ -323,8 +324,49 @@ def _cap_text(c, s, x, y, size, col, k=1.0):
     c.drawString(s, x, base, f, D.paint(col, 1.0))
 
 
+_FOOT = {}
+
+
+def _foot_img(folder, idx):
+    files = _FOOT.get(folder)
+    if files is None:
+        files = _FOOT[folder] = sorted(Path(folder).glob("*.jpg"))
+    idx = max(0, min(len(files) - 1, idx))
+    import numpy as _np
+    from PIL import Image as _PI
+    arr = _np.asarray(_PI.open(files[idx]).convert("RGBA"))
+    return skia.Image.fromarray(arr, colorType=skia.ColorType.kRGBA_8888_ColorType)
+
+
+def draw_footage(c, s, spec):
+    """Real footage full-bleed (frames as JPGs at 30 fps in p['src']); p['t0'] = start second, slow push-in."""
+    p = s.p
+    im = _foot_img(p["src"], int((p.get("t0", 0.0) + s.t * p.get("speed", 1.0)) * 30))
+    z = max(VW / im.width(), VH / im.height()) * p.get("zoom", 1.08) * (1 + 0.04 * s.t / max(s.dur, 0.1))
+    fx, fy = p.get("focus", (0.5, 0.5))
+    w, h = im.width() * z, im.height() * z
+    x = min(0, max(VW - w, VW / 2 - w * fx)); y = min(0, max(VH - h, VH / 2 - h * fy))
+    c.drawImageRect(im, skia.Rect.MakeXYWH(x, y, w, h), skia.SamplingOptions(skia.FilterMode.kLinear))
+    # shade top and bottom so the title and captions stay readable
+    for y0, y1, a0, a1 in ((0, 700, 0.95, 0.0), (1150, VH, 0.0, 0.9)):
+        g = skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [D.C("#05070C", a0), D.C("#05070C", a1)])
+        c.drawRect(skia.Rect.MakeLTRB(0, y0, VW, y1), skia.Paint(Shader=g))
+    if s.t < 0.12:   # quick flash cut
+        c.drawRect(skia.Rect.MakeWH(VW, VH), D.paint("#FFFFFF", 0.35 * (1 - s.t / 0.12)))
+
+
 def draw_vertical(c, scenes, T, spec):
     s = scene_at(scenes, T)
+    if s.kind == "footage":
+        s.t = T - s.start
+        c.save(); c.scale(VS, VS)
+        draw_footage(c, s, spec)
+        c.restore()
+        c.save()
+        c.scale(VS, VS)
+        _vert_text(c, scenes, T, spec, True)
+        c.restore()
+        return
     c.save()
     c.scale(VS, VS)
     archive = getattr(spec, "THEME", "") == "archive"
@@ -346,6 +388,12 @@ def draw_vertical(c, scenes, T, spec):
     c.scale(CARD_K, CARD_K)
     draw_frame(c, scenes, T, spec)
     c.restore()
+    _vert_text(c, scenes, T, spec, dark)
+    c.restore()
+
+
+def _vert_text(c, scenes, T, spec, dark):
+    archive = getattr(spec, "THEME", "") == "archive"
     fgc = D.WHITE if dark else D.INK
     # channel tag + hook title (stays on screen, like most viral Shorts)
     mark = getattr(spec, "CHANNEL", "")
@@ -355,7 +403,7 @@ def draw_vertical(c, scenes, T, spec):
     lines = D.wrap(hook.upper(), "anton", 92, 960)[:3]
     y0 = 395 - (len(lines) - 1) * 52
     for i, ln in enumerate(lines):
-        D.text(c, ln, VW / 2, y0 + i * 104, "anton", 92, fgc, 1.0, shadow=0 if dark else 6)
+        D.text(c, ln, VW / 2, y0 + i * 104, "anton", 92, fgc, 1.0, shadow=8)
     # word-by-word captions under the card
     for ch in _vwords(scenes):
         if ch[0]["start"] - 0.02 <= T < (ch[-1]["end"] + 0.25):
@@ -378,7 +426,6 @@ def draw_vertical(c, scenes, T, spec):
                 x += wt + gap
             c.restore()
             break
-    c.restore()
 
 
 def probe_events(scenes, spec):
