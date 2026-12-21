@@ -108,3 +108,7 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   What If Lab "Body in Space". Long schedule set Dec 21: Wed Dec 23 18:00 = Semmelweis (FL, first episode),
   McDonald's (HTP), Body in Space (WIL); Henrietta Lacks moves to Sun Dec 27. Do not repeat Starbucks,
   John Snow, Alice Ball. Costco and Semmelweis are now used enough: pick new companies and people.
+- Dec 21 evening (made in the owner's chat, since the morning run's files were not in it): Dec 22 FL 9:00
+  Semmelweis scenes 31,33,34 (the rule), 15:00 John Snow pump, 21:00 Alice Ball; HTP 15:00 Costco scenes 44-45
+  (one credit card), 21:00 McDonald's landlord (95% franchised, Sonneborn quote). Semmelweis is now used up for Shorts.
+- The owner wants every video sent in the main chat too. Always send all 9 Shorts of the day, every day.
