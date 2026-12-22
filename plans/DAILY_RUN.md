@@ -3,8 +3,7 @@
 The owner set this plan on Dec 20 2026. A new session starts every morning at 08:13 UTC (09:13 Albania),
 reads this file, makes **tomorrow's** videos, sends them to the owner, updates the log below and pushes.
 
-**The owner posts every video by hand.** Do not post, schedule or publish anything anywhere
-or any other tool. Only make the videos and send them.
+**The owner posts every video by hand.** Do not post, schedule or publish anything anywhere. Only make the videos and send them.
 
 ## The plan (Albania time, UTC+1), the same for every channel
 
@@ -22,13 +21,21 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
 2. Read the log at the bottom: what was made already, which topics were used. Never repeat a topic.
 2b. **Setup (free voice):** `pip install -q kokoro-onnx soundfile skia-python edge-tts moderngl` and
    `python shorts_src/engine/download_models.py` (350 MB from GitHub, once per session).
-2c. **Research first (every day).** The owner does NOT want vidIQ (Dec 22): do not use any vidIQ tool.
-   - Channel numbers: use the newest "CHANNEL REPORT" text or screenshots the owner pasted (made by our own free tool,
-     `clip-factory/channel_report.py`, on their PC). It covers all connected channels: views, % watched, drop-off points.
-     No report: use the last findings in the log below. Ask for a fresh report at most once a week.
-   - Competitors: WebSearch for what is trending in each niche, plus the competitor findings in the log.
-   - Make more of what held viewers, drop what lost them, and write one line per channel in the log.
-   - Copy topics and formats only, never a script, footage or thumbnail.
+2c. **Analytics bot first, before any topic is chosen (the owner wants every video based on the numbers).**
+   Run `python analytics_bot.py` and read all of it. No vidIQ (the owner does not want it).
+   - It shows every recent video on our 3 channels (WINNER / FLOP against that channel's own normal pace), what changed
+     since yesterday, and which Shorts of small rivals are taking off. Ignore EARLY ones.
+   - Then choose tomorrow's 3 Shorts per channel like this:
+     1. **Double down:** a new topic in the same format as that channel's best WINNER.
+     2. **Proven outside:** a rival topic with a high views/subscribers number, told our own way.
+     3. **Test:** one new hook or format, so we keep learning.
+     Never a format that flopped twice. Same visual style and length as the winners unless testing.
+   - Write in the log, per Short: which number or video made you choose it. If you can't name one, choose another topic.
+   - Private numbers (how long people watch, where they leave) come only from a "CHANNEL REPORT" the owner pastes.
+     When there is one, fix the exact second where people leave.
+   - If the bot can't read YouTube, say so in the final message and use the last `plans/analytics/latest.txt`.
+   - Commit `plans/analytics/` every day: the bot compares with the days before.
+   - Every Sunday, add a short scoreboard: subscribers and Shorts views per channel against 1,000 subs and 10M views in 90 days.
 3. **Make tomorrow's 9 Shorts**, 4K. **Use the cheap template path wherever you can** (the owner is on
    Claude Pro, so usage is tight): write only a small `spec.py` with library scenes, no new drawing code.
    - **Template Shorts (default for How They Profit and The Forgotten Lab, fine for What If Lab too):**
