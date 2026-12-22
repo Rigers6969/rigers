@@ -89,6 +89,7 @@ def own(name: str, c: dict, hist: dict) -> list[str]:
     except ApiError:
         pl = {}
     vs = videos([x["contentDetails"]["videoId"] for x in pl.get("items", [])])
+    total = max(total, sum(v["views"] for v in vs))      # YouTube's channel total runs behind the videos
     h = hist.setdefault(name, {"channel": [], "videos": {}})
     prev = next((x for x in reversed(h["channel"]) if (NOW - dt.datetime.fromisoformat(x[0])).total_seconds() > 16 * 3600), None)
     line = f"=== {name} ({ch['snippet']['title']}): {subs} subscribers, {total:,} views, {st.get('videoCount', '?')} videos"
