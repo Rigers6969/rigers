@@ -155,3 +155,6 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   SAME words this month ("Why Costco's Hot Dog Is Still $1.50", "McDonald's Isn't a Burger Company. It's a Landlord."). The generic-medicine
   Short got 36 views in 12 h. So for HTP: no more Costco / McDonald's landlord; before making any video, search the exact title with the
   bot's API and, if 3+ channels already used it, change the topic or the angle and title.
+  Title check: 43 channels used the hot dog title in the last month. YouTube allows only about 100 searches a day (resets 9:00 Albania time);
+  the bot uses 6. Keep title checks to about 20 searches a day. Dec 22's HTP videos (million, popcorn, printer) were NOT posted on Dec 22:
+  told the owner to post those on Dec 23 instead of hot dog / one credit card / McDonald's.
