@@ -28,8 +28,8 @@ h1,h2,.n{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;ma
 <section class="band till"><div class="in" id="days"></div></section>
 <section class="band shelf"><div class="in"><h2>What sells for small channels</h2><p style="margin-top:8px">The tag shows views. The smaller the channel, the more the topic did the work.</p><ul class="tags" id="rl"></ul></div></section>
 <script src="core.js"></script><script>
-load(c=>{const V=c.videos,b=V[0],dead=V.filter(v=>v.hours>24&&v.views<10).length,G=gains(c),m=Math.max(1,...G.map(x=>x.n)),on=Math.floor(c.subs/50);
-$('find').textContent=!V.length?'Nothing on the shelf this week':dead==V.length?(V.length==1?'One video out, no sales yet':'No sales yet'):b.tag=='winner'?`${clean(b.title).split(/[.?!]/)[0]}: ${b.x}x normal`:`${F(c.views)} views in the till`;
+load(c=>{const V=c.videos,b=V[0],dead=V.filter(v=>v.hours>24&&v.views<10).length==V.length&&V.length>0,G=gains(c),m=Math.max(1,...G.map(x=>x.n)),on=Math.floor(c.subs/50);
+$('find').textContent=!V.length?'Nothing on the shelf this week':dead?(V.length==1?'One video out, no sales yet':'No sales yet'):b.tag=='winner'?`${clean(b.title).split(/[.?!]/)[0]}: ${b.x}x normal`:`${F(c.views)} views in the till`;
 $('lead').textContent=dead?'YouTube has not started showing this channel yet. The video is public and not marked for kids, so the next step is posting every day and checking the Studio page for hidden videos.':'Each line on the receipt is a video. Its price is the views it earned.';
 $('lcd').textContent=F(c.views);
 $('subs').innerHTML=`<div class="n">${F(c.subs)}</div><p style="font-weight:600">${c.subs==1?'subscriber':'subscribers'} of the 1,000 needed to get paid</p><div class="coins" role="img" aria-label="${F(c.subs)} of 1,000">${[...Array(20)].map((_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div><p>One coin is 50 subscribers. ${chg(c.dsubs)}.</p>`;

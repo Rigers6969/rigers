@@ -150,3 +150,8 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   operation (309K / 4.4K), James Barry (864K).
 - Dec 22 night: The Forgotten Lab is the YouTube channel "THE Archive" (@thearchive-o3u, UCpcONHy4pAkJWkAyeDa4hYg), confirmed by exact
   titles, descriptions and lengths. All 3 channels are now in the bot. ("Rewriting the Rules" used one similar title; it is NOT ours.)
+- Dec 22 night: the real How They Profit channel is @howdotheyprofit008 (UCVpRIQY8NPxzhnu3FbtvNbA, 19 subs), not @financashqip.
+  **Why it gets no views:** the two Costco Shorts got 0-1 views; a title search shows dozens of channels posted the same topics with the
+  SAME words this month ("Why Costco's Hot Dog Is Still $1.50", "McDonald's Isn't a Burger Company. It's a Landlord."). The generic-medicine
+  Short got 36 views in 12 h. So for HTP: no more Costco / McDonald's landlord; before making any video, search the exact title with the
+  bot's API and, if 3+ channels already used it, change the topic or the angle and title.

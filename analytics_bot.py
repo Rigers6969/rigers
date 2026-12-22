@@ -103,6 +103,8 @@ def own(name: str, c: dict, hist: dict) -> list[str]:
     for v in vs:
         v["pace"] = v["views"] / min(v["hours"], 48)
     med = statistics.median([v["pace"] for v in new]) if new else 0
+    if new and med < 0.1:      # most videos got nothing: compare with the average instead
+        med = statistics.mean([v["pace"] for v in new])
     for v in new:
         old = next((x for x in reversed(h["videos"].get(v["id"], [])) if (NOW - dt.datetime.fromisoformat(x[0])).total_seconds() > 16 * 3600), None)
         v["gain"] = v["views"] - old[1] if old else None
