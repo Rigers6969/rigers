@@ -148,3 +148,5 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   of steel, would Saturn float on water. HTP: how all-you-can-eat buffets make money (48K / 146), why Rolls-Royce costs so much.
   FL: the hole in a man's stomach (Alexis St. Martin, 66K / 231), why the stethoscope was invented (28K / 222), Vivien Thomas's blue-baby
   operation (309K / 4.4K), James Barry (864K).
+- Dec 22 night: The Forgotten Lab is the YouTube channel "THE Archive" (@thearchive-o3u, UCpcONHy4pAkJWkAyeDa4hYg), confirmed by exact
+  titles, descriptions and lengths. All 3 channels are now in the bot. ("Rewriting the Rules" used one similar title; it is NOT ours.)

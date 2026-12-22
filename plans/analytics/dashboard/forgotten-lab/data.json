@@ -1,6 +1,51 @@
 {
  "name": "The Forgotten Lab",
- "videos": [],
+ "videos": [
+  {
+   "id": "G8trwRILBDw",
+   "title": "He Begged for a Sea Burial. They Put Him in a Museum 😨 #shorts",
+   "views": 481,
+   "hours": 6,
+   "x": 7.7,
+   "likes": 9,
+   "gain": null,
+   "len": 36,
+   "tag": "winner"
+  },
+  {
+   "id": "f3nqXJf30sU",
+   "title": "3 Disgusting Old Remedies Doctors STILL Use 🪱 #shorts",
+   "views": 150,
+   "hours": 12,
+   "x": 1.2,
+   "likes": 2,
+   "gain": null,
+   "len": 40,
+   "tag": "ok"
+  },
+  {
+   "id": "ZJaz0m_ZQds",
+   "title": "Women Gave Birth in the Street to Avoid This Hospital Ward 🏥 #shorts",
+   "views": 299,
+   "hours": 37,
+   "x": 0.8,
+   "likes": 3,
+   "gain": null,
+   "len": 50,
+   "tag": "ok"
+  },
+  {
+   "id": "frxLZn9AmDc",
+   "title": "One Scalpel Cut Solved a Deadly Medical Mystery 🔪 #shorts",
+   "views": 1,
+   "hours": 33,
+   "x": 0.0,
+   "likes": 1,
+   "gain": null,
+   "len": 58,
+   "tag": "flop"
+  }
+ ],
  "rivals": [
   {
    "id": "ABY8UmF2hBE",
@@ -13,7 +58,7 @@
   {
    "id": "DWxY3X7ZQTU",
    "title": "They Never Valued Him, Until He Made Medical History.",
-   "views": 679541,
+   "views": 679628,
    "subs": 7230,
    "ch": "Yo.e Sanchez",
    "days": 14
@@ -21,7 +66,7 @@
   {
    "id": "kcKeBYYJKLk",
    "title": "A Black surgeon invented this operation. For 70 years, it had someone else's name.",
-   "views": 309571,
+   "views": 309786,
    "subs": 4360,
    "ch": "Todd Ponsky, MD",
    "days": 5
@@ -51,6 +96,18 @@
    "days": 4
   }
  ],
- "days": [],
- "at": "2026-12-22T23:20+00:00"
+ "days": [
+  [
+   "2026-12-22",
+   3289
+  ]
+ ],
+ "subs": 5,
+ "views": 3289,
+ "count": 15,
+ "yt": "THE Archive",
+ "id": "UCpcONHy4pAkJWkAyeDa4hYg",
+ "dviews": null,
+ "dsubs": null,
+ "at": "2026-12-22T23:27+00:00"
 }
