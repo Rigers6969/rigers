@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My channels</title>
+<meta name="claude:search" content="Dashboard of public YouTube numbers for three channels: subscribers, views, each video's pace against the channel's normal, daily views and rival Shorts that are taking off. Refreshed every morning. Also called channel analytics, YouTube stats page, creator scoreboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0c1022,#eef1fb);--dim:light-dark(#545b73,#a3abc6);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d5dbef,#2a3252);--blue:light-dark(#1240e0,#5f83ff);--grey:light-dark(#a9b1c9,#59617f);--head:light-dark(#1240e0,#1535a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:28px}h3{font-size:16px;margin:0 0 10px}p{margin:0}a{color:inherit}
+.w{max-width:1160px;margin:auto;padding:0 16px}
+header{background:var(--head);color:#fff;padding:28px 0 26px}h1{font-size:clamp(30px,6vw,46px);max-width:20ch}header p{margin-top:10px;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0}
+nav button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0a0d18)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 28px}
+.top>div{background:var(--zone);padding:14px 16px}.n{display:block;font-size:clamp(24px,6vw,38px)}.d{color:var(--dim);font-size:14px}
+.bar{height:8px;background:var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--blue);min-width:2px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;padding-bottom:40px}
+.v{padding:11px 0;border-top:1px solid var(--line);display:block;text-decoration:none}.v:hover .t{text-decoration:underline}
+.t{font-weight:600;overflow-wrap:anywhere}.r{display:flex;align-items:center;gap:10px;margin:6px 0 2px}.r .trk{flex:1}.r i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--grey);min-width:2px}.winner .r i{background:var(--blue)}
+.r span{font-weight:600;font-size:14px;white-space:nowrap;width:9.5em}
+.days{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line)}.days i{flex:1;max-width:36px;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px}
+.box{background:var(--zone);padding:16px;margin-bottom:24px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.top{gap:8px}.top>div{padding:12px 10px}}
+</style></head><body>
+<header><div class="w"><h1 id="find">Loading your numbers</h1><p id="at"></p></div></header>
+<main class="w"><nav id="nav" aria-label="Channels"></nav><section id="out"></section></main>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),F=n=>Number(n).toLocaleString('en');
+const S=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':F(n);
+const age=h=>h<48?h+' hours old':Math.round(h/24)+' days old',yt=i=>'https://www.youtube.com/shorts/'+encodeURIComponent(i);
+const L={winner:'Winner',flop:'Flop',ok:'Normal',early:'Too new'};
+let D,cur=0;
+const chg=n=>n==null?'first check today':(n>=0?'+':'')+F(n)+' since last day';
+function draw(){
+ $('nav').innerHTML=D.channels.map((c,i)=>`<button data-i="${i}" aria-pressed="${i==cur}">${E(c.name)}</button>`).join('');
+ const c=D.channels[cur],mx=Math.max(1,...c.videos.map(v=>v.x));
+ const gain=c.days.slice(1).map((d,i)=>[d[0],Math.max(0,d[1]-c.days[i][1])]),gm=Math.max(1,...gain.map(g=>g[1]));
+ const rv=c.rivals.length?c.rivals.map(r=>`<a class="v" href="${yt(r.id)}"><div class="t">${E(r.title)}</div><div class="d">${S(r.views)} views, channel has only ${S(r.subs)} subscribers, ${F(r.days)} days old</div></a>`).join(''):'<p class="d">Nothing found today.</p>';
+ const own=c.id==null?`<div class="box"><h3>This channel is not connected yet</h3><p>Send Claude the channel link and it shows up here the next morning.</p></div>`:
+ `<h3>Your videos, last 14 days</h3><p class="d" style="margin-bottom:10px">1x is a normal video for this channel. Longer bar means it gains views faster.</p>`+
+ (c.videos.length?c.videos.map(v=>`<a class="v ${E(v.tag)}" href="${yt(v.id)}"><div class="t">${E(v.title)}</div><div class="r"><div class="trk"><i style="width:${100*v.x/mx}%"></i></div><span>${F(v.x)}x · ${L[v.tag]||''}</span></div><div class="d">${F(v.views)} views${v.gain==null?'':' ('+(v.gain>=0?'+':'')+F(v.gain)+' since last day)'}, ${F(v.likes)} likes, ${age(v.hours)}</div></a>`).join(''):'<p>No public videos in the last 14 days.</p>');
+ $('out').innerHTML=`<h2>${E(c.name)}</h2>`+(c.id==null?'':`<div class="top"><div><b class="n">${F(c.subs)}</b><div class="d">subscribers<br>${chg(c.dsubs)}</div><div class="bar"><i style="width:${Math.min(100,c.subs/10)}%"></i></div><div class="d">Goal: 1,000</div></div><div><b class="n">${F(c.views)}</b><div class="d">total views<br>${chg(c.dviews)}</div></div><div><b class="n">${F(c.count)}</b><div class="d">public videos</div></div></div>`)+
+ `<div class="two" ${c.id==null?'style="margin-top:16px"':''}><div>${own}</div><div>${c.id==null?'':`<div class="box"><h3>New views each day</h3>${gain.length?`<div class="days" role="img" aria-label="${gain.map(g=>g[0]+': '+g[1]).join(', ')}">${gain.map(g=>`<i title="${E(g[0])}: ${F(g[1])} views" style="height:${100*g[1]/gm}%"></i>`).join('')}</div><p class="d">Best day: ${F(gm)} views. Latest, ${E(gain.at(-1)[0])}: ${F(gain.at(-1)[1])}.</p>`:'<p class="d">This chart starts tomorrow, after the second daily check.</p>'}</div>`}<h3>Taking off on small channels</h3><p class="d" style="margin-bottom:10px">Topics people want right now. Claude makes its own version of these.</p>${rv}</div></div>`;
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+ const all=D.channels.flatMap(c=>c.videos.map(v=>({...v,c:c.name}))).filter(v=>v.tag=='winner').sort((a,b)=>b.x-a.x)[0];
+ $('find').textContent=all?`Your best video is growing ${all.x}x faster than normal`:'No clear winner yet';
+ $('at').textContent=(all?all.title+' ('+all.c+'). ':'')+'Checked '+new Date(D.at).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.';draw()
+}).catch(()=>{$('find').textContent='The numbers did not load';$('at').textContent='Reload the page to try again.'});
+}
+</script></body></html>

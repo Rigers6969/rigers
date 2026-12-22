@@ -34,6 +34,9 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
    - Private numbers (how long people watch, where they leave) come only from a "CHANNEL REPORT" the owner pastes.
      When there is one, fix the exact second where people leave.
    - If the bot can't read YouTube, say so in the final message and use the last `plans/analytics/latest.txt`.
+   - Then refresh the owner's private dashboard: claude-artifacts `get_artifact` slug 878b6655-104b-4319-869e-0e87a8a556b3 for the
+     live version, then `publish_files` with that slug + base_version and only `data.json`
+     (`plans/analytics/dashboard/data.json`). It keeps the page. Do it before the videos.
    - Commit `plans/analytics/` every day: the bot compares with the days before.
    - Every Sunday, add a short scoreboard: subscribers and Shorts views per channel against 1,000 subs and 10M views in 90 days.
 3. **Make tomorrow's 9 Shorts**, 4K. **Use the cheap template path wherever you can** (the owner is on
