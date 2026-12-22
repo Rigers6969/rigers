@@ -62,7 +62,7 @@ def channel_section(name: str, path: Path) -> list[str]:
              f"Total: {st.get('subscriberCount', '?')} subscribers, {st.get('viewCount', '?')} views, "
              f"{st.get('videoCount', '?')} videos"]
     if not has_scope:
-        return lines + ["(No analytics yet: in Clip Factory -> Publish, press Connect again on this channel.)", ""]
+        return lines + ["(No analytics yet: connect this channel again.)", ""]
 
     ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
     end = dt.date.today()
@@ -112,7 +112,7 @@ def channel_section(name: str, path: Path) -> list[str]:
 def main() -> int:
     tokens = sorted(TOKENS_DIR.glob("*.json")) if TOKENS_DIR.exists() else []
     if not tokens:
-        print("No channel is connected. Open Clip Factory -> Publish and press Connect on each channel.")
+        print("No channel is connected yet. Connect your channels first.")
         return 1
     try:
         names = {k: v.get("title", k) for k, v in json.loads(SETTINGS_FILE.read_text(encoding="utf-8")).get("connected", {}).items()}
@@ -127,7 +127,7 @@ def main() -> int:
             if "accessNotConfigured" in msg or "has not been used" in msg or "disabled" in msg:
                 msg = "Turn on 'YouTube Analytics API' in Google Cloud (see the top of channel_report.py)."
             elif "invalid_grant" in msg or "expired" in msg:
-                msg = "The Google login expired: in Clip Factory -> Publish, press Connect again."
+                msg = "The Google login expired: connect that channel again."
             out += [f"=== {names.get(p.stem, p.stem)}: could not read ({msg[:200]})", ""]
     text = "\n".join(out)
     OUT.parent.mkdir(exist_ok=True)
