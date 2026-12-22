@@ -68,6 +68,12 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
    `<Mon DD> - <HH-MM> - <Channel> - <Title>.mp4`, and next to it `... - UPLOAD.txt`
    (title, description, tags, pinned comment; altered content: Yes). Put the files in
    `content/to_post/<Mon DD>/` first.
+   **Autopost** (owner asked Dec 22, "posting is autopilot"): GitHub makes and schedules the videos listed in `autopost/queue.json`
+   (rules in `autopost/post.py`). Every video for tomorrow gets a line there (channel, Albania time, spec folder, `"long": true` for long ones);
+   drop lines older than 2 days, run `python autopost/post.py check`, and push to `claude/sweet-dijkstra-lyzrb5`: the push starts it.
+   Then read the result: `gh api repos/rigers6969/rigers/actions/runs?per_page=1` and, if it failed, that run's jobs and logs.
+   `mode`: "test" = private copies, "on" = real scheduling. Only `longs_src` specs work there; `shorts_src/dayNN` videos are still sent by hand.
+   While the mode is not "on", the owner posts by hand and still gets the files. Never list a video the owner has already posted.
 7. Commit the specs (not the mp4s, `content/` is not in git) and push to `claude/dreamy-einstein-imeyk4`
    and `claude/sweet-dijkstra-lyzrb5`. Add a line to the log.
 8. End with one short message to the owner: the list of what to post tomorrow and when.

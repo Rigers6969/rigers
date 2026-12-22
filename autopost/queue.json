@@ -1,0 +1,8 @@
+{
+ "mode": "test",
+ "videos": [
+  {"channel": "what-if-lab", "at": "2026-12-23T15:00", "src": "longs_src/shorts_wil18_drop"},
+  {"channel": "how-they-profit", "at": "2026-12-23T21:00", "src": "longs_src/shorts_htp09_printer"},
+  {"channel": "forgotten-lab", "at": "2026-12-23T21:00", "src": "longs_src/shorts_fl06_alice_ball"}
+ ]
+}

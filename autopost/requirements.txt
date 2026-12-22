@@ -1,0 +1,10 @@
+kokoro-onnx==0.6.1
+onnxruntime==1.29.0
+skia-python==144.1
+soundfile==0.14.0
+scipy==1.18.1
+numpy==2.5.3
+pillow
+edge-tts==7.4.2
+google-api-python-client
+google-auth

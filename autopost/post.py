@@ -1,0 +1,180 @@
+"""Autopost: makes the videos in autopost/queue.json and schedules them on YouTube. Runs on GitHub (.github/workflows/autopost.yml),
+so no computer has to be on.
+
+    python autopost/post.py check     # test the list: no login, no render, no upload
+    python autopost/post.py run       # render + upload everything due in the next HOURS hours
+
+queue.json: {"mode": "off" | "test" | "on", "videos": [{"channel": "what-if-lab", "at": "2026-12-24T09:00", "src": "longs_src/shorts_x"}]}
+  off  = nothing happens
+  test = the first due video of each channel is uploaded as PRIVATE with TEST in the title, nothing goes public
+  on   = each video is uploaded privately with a publish time; YouTube makes it public at that minute
+"at" is Albania time. src needs a spec.py for longs_src/engine/explainer.py; long videos add "long": true.
+
+Login: the YOUTUBE_LOGIN secret (made by connect_autopost.ps1). It is never printed. A video whose title is already on the
+channel (public, private or scheduled) is never uploaded again, so running this twice is safe.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import runpy
+import subprocess
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+ENGINE = ROOT / "longs_src" / "engine"
+TZ = ZoneInfo("Europe/Tirane")
+HOURS = 40          # how far ahead to upload
+LATE = 5            # a video this many hours late is still posted (publicly, right away); later than that it is skipped
+CHANNELS = {"what-if-lab": "UCBL9FpFfYCo_foO8ohgUKUQ", "how-they-profit": "UCVpRIQY8NPxzhnu3FbtvNbA",
+            "forgotten-lab": "UCpcONHy4pAkJWkAyeDa4hYg"}
+MAX_A_DAY = 5       # per channel, a safety stop against a broken list
+
+
+def norm(title: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"#\S+", "", title.lower()))
+
+
+def load_queue() -> tuple[str, list[dict]]:
+    q = json.loads((ROOT / "autopost" / "queue.json").read_text(encoding="utf-8"))
+    mode, out, seen, per_day = q["mode"], [], set(), {}
+    if mode not in ("off", "test", "on"):
+        raise SystemExit(f"mode must be off, test or on, not {mode!r}")
+    sys.path.insert(0, str(ENGINE))
+    for it in q["videos"]:
+        src = (ROOT / it["src"]).resolve()
+        if it["channel"] not in CHANNELS or ROOT not in src.parents or not (src / "spec.py").exists():
+            raise SystemExit(f"bad line in queue.json: {it}")
+        cwd = os.getcwd()
+        os.chdir(ENGINE)
+        spec = runpy.run_path(str(src / "spec.py"))
+        os.chdir(cwd)
+        up, at = spec["UPLOAD"], dt.datetime.fromisoformat(it["at"]).replace(tzinfo=TZ)
+        key, day = (it["channel"], norm(up["title"])), (it["channel"], at.date())
+        per_day[day] = per_day.get(day, 0) + 1
+        if key in seen:
+            raise SystemExit(f"twice in queue.json: {up['title']}")
+        if per_day[day] > MAX_A_DAY:
+            raise SystemExit(f"more than {MAX_A_DAY} videos for {day[0]} on {day[1]}")
+        if len(up["title"]) > 100 or re.search(r"[<>]", up["title"] + up["description"]):
+            raise SystemExit(f"YouTube would refuse this title or description: {up['title']}")
+        seen.add(key)
+        out.append(dict(channel=it["channel"], at=at, src=src, long=bool(it.get("long")), slug=spec["SLUG"], up=up))
+    return mode, sorted(out, key=lambda v: v["at"])
+
+
+def login(cid: str, info: dict):
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    c = Credentials(None, refresh_token=info["tokens"][cid], client_id=info["client_id"], client_secret=info["client_secret"],
+                    token_uri="https://oauth2.googleapis.com/token")
+    c.refresh(Request())
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::add-mask::{c.token}")
+    yt = build("youtube", "v3", credentials=c, cache_discovery=False)
+    ch = yt.channels().list(part="id,contentDetails", mine=True).execute().get("items") or [{}]
+    if ch[0].get("id") != cid:
+        raise RuntimeError("this login belongs to a different channel; run the connect window again")
+    return yt, ch[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+
+
+def titles(yt, playlist: str) -> set[str]:
+    """The last 100 titles on the channel, private and scheduled ones included."""
+    out, page = set(), None
+    for _ in range(2):
+        r = yt.playlistItems().list(part="snippet", playlistId=playlist, maxResults=50, pageToken=page).execute()
+        out |= {norm(x["snippet"]["title"]) for x in r.get("items", [])}
+        page = r.get("nextPageToken")
+        if not page:
+            break
+    return out
+
+
+def render(v: dict) -> Path:
+    cmd = [sys.executable, "explainer.py", str(v["src"])] + ([] if v["long"] else ["--vertical"])
+    p = subprocess.run(cmd, cwd=ENGINE, capture_output=True, text=True, timeout=3 * 3600)
+    f = ROOT / "content" / v["slug"] / "final.mp4"
+    if p.returncode or not f.exists() or f.stat().st_size < 300_000:
+        raise RuntimeError("the video could not be made: " + (p.stderr or p.stdout)[-600:])
+    info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
+                                               "-of", "json", str(f)]))
+    kinds, secs = {s["codec_type"] for s in info["streams"]}, float(info["format"]["duration"])
+    if kinds != {"video", "audio"} or not (120 < secs < 3600 if v["long"] else 8 < secs < 175):
+        raise RuntimeError(f"the finished video looks wrong ({kinds}, {secs:.0f} s), so it was not uploaded")
+    return f
+
+
+def body(v: dict, mode: str, now: dt.datetime) -> dict:
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+    if mode == "on":
+        if v["at"] > now + dt.timedelta(minutes=10):
+            status["publishAt"] = v["at"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        else:
+            status["privacyStatus"] = "public"
+    up = v["up"]
+    return {"snippet": {"title": up["title"], "description": up["description"][:4900], "tags": up.get("tags", []), "defaultLanguage": "en",
+                        "defaultAudioLanguage": "en", "categoryId": "28" if v["channel"] == "what-if-lab" else "27"}, "status": status}
+
+
+def upload(yt, v: dict, f: Path, mode: str) -> str:
+    from googleapiclient.http import MediaFileUpload
+    req = yt.videos().insert(part="snippet,status", body=body(v, mode, dt.datetime.now(TZ)),
+                             media_body=MediaFileUpload(str(f), chunksize=16 * 1024 * 1024, resumable=True))
+    r = None
+    while r is None:
+        _, r = req.next_chunk(num_retries=5)
+    return r["id"]
+
+
+def main() -> int:
+    what = sys.argv[1] if len(sys.argv) > 1 else "check"
+    mode, vids = load_queue()
+    now = dt.datetime.now(TZ)
+    due = [v for v in vids if now - dt.timedelta(hours=LATE) < v["at"] < now + dt.timedelta(hours=HOURS)]
+    print(f"mode {mode}, {len(vids)} in the list, {len(due)} due")
+    for v in vids if what == "check" else due:
+        print(f"  {v['at']:%a %d %b %H:%M}  {v['channel']:16} {v['up']['title']}")
+    if what == "check" or mode == "off" or not due:
+        return 0
+    if not os.environ.get("YOUTUBE_LOGIN"):
+        print("No YouTube login yet: add the YOUTUBE_LOGIN secret (connect_autopost.ps1). Nothing was posted.")
+        return 0
+    try:
+        info = json.loads(os.environ["YOUTUBE_LOGIN"])
+        info["client_id"], info["client_secret"], info["tokens"]
+    except (ValueError, KeyError):
+        print("No YouTube login yet: the YOUTUBE_LOGIN secret was not pasted whole.")
+        return 1
+    if os.environ.get("GITHUB_ACTIONS"):
+        for s in [info["client_id"], info["client_secret"], *info["tokens"].values()]:
+            print(f"::add-mask::{s}")
+    bad = 0
+    for name in dict.fromkeys(v["channel"] for v in due):
+        try:
+            yt, playlist = login(CHANNELS[name], info)
+            have = titles(yt, playlist)
+        except KeyError:
+            print(f"{name}: not connected yet"); bad += 1; continue
+        except Exception as exc:
+            print(f"{name}: login failed ({type(exc).__name__}: {str(exc)[:200]})"); bad += 1; continue
+        for v in [v for v in due if v["channel"] == name][: 1 if mode == "test" else None]:
+            if mode == "test":      # another title, so the test copy never blocks the real video
+                v["up"] = {**v["up"], "title": ("TEST " + v["up"]["title"])[:100]}
+            if norm(v["up"]["title"]) in have:
+                print(f"{name}: already on YouTube: {v['up']['title']}"); continue
+            try:
+                vid = upload(yt, v, render(v), mode)
+                have.add(norm(v["up"]["title"]))
+                print(f"{name}: {'PRIVATE TEST' if mode == 'test' else 'scheduled'} https://youtu.be/{vid}  {v['up']['title']}", flush=True)
+            except Exception as exc:
+                print(f"{name}: FAILED {v['up']['title']} ({type(exc).__name__}: {str(exc)[:500]})", flush=True); bad += 1
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
