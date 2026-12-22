@@ -185,6 +185,8 @@ def main() -> int:
         for d in DATA["channels"]:
             f = DASH / PAGES[d["name"]] / "data.json"
             f.parent.mkdir(parents=True, exist_ok=True)
+            if not d["rivals"] and f.exists():      # searches used up (about 100 a day): keep the last good list
+                d["rivals"] = json.loads(f.read_text(encoding="utf-8")).get("rivals", [])
             f.write_text(json.dumps(dict(d, at=DATA["at"]), ensure_ascii=False, indent=1), encoding="utf-8")
     return 1 if bad else 0
 
