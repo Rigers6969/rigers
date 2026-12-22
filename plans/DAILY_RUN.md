@@ -133,3 +133,13 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   Weak spot: 114% watching at 10% of the video, 81% at 25%, 57% at half. So: 20-30 s Shorts, a new visual by second 3,
   the payoff teased early, and no slow setup. Disaster and space topics win; abstract "science" topics get under 50 views.
 - YouTube Partner Program: from 2027-02-01 new applicants need 8K watch hours or 20M Shorts views (reported by vidIQ).
+- Dec 22 night, **first run of analytics_bot.py** (key works). What If Lab: weighing Short x3.9 and jump Short x3.6 its normal
+  pace, everything else about x1, so comparisons / step-by-step escalation win. How They Profit (@financashqip, UCDKiM6NCtIjwKWGLGbq9aHA):
+  only ONE public video, Costco 2 cents, 0 views after 31 h; settings look fine (public, not made for kids), so ask the owner whether
+  the others are private/deleted. The Forgotten Lab: channel not found, owner must send the link.
+  Made from the numbers: WIL19 "What If Gravity Got 100x Stronger?" for Dec 23 9:00 (our weighing format + a rival's 312K views on 213 subs).
+  Ideas the bot found (check the log, then use):
+  WIL: standing on a neutron star (1.1M / 661 subs, 14 s long), all continents moved to Mars (481K / 478), sleeping for one year, bones made
+  of steel, would Saturn float on water. HTP: how all-you-can-eat buffets make money (48K / 146), why Rolls-Royce costs so much.
+  FL: the hole in a man's stomach (Alexis St. Martin, 66K / 231), why the stethoscope was invented (28K / 222), Vivien Thomas's blue-baby
+  operation (309K / 4.4K), James Barry (864K).
