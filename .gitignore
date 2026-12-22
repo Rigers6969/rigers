@@ -53,3 +53,7 @@ playbooks/learned/
 claude_usage.json
 graphify-out/
 shorts_src/engine/models/
+
+# dashboard pictures: rebuilt by analytics_bot.py, some belong to other channels
+plans/analytics/dashboard/*/t/
+plans/analytics/dashboard/*/pics.json

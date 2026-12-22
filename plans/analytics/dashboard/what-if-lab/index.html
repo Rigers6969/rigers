@@ -1,71 +1,88 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What If Lab</title>
-<meta name="claude:search" content="YouTube numbers for the What If Lab channel, drawn as rockets leaving Earth: the higher a rocket, the faster that video gains views. Tap a rocket for its numbers. Also a subscriber track to the Moon, daily views and rival Shorts. A channel analytics dashboard in deep space.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Unbounded:wght@600;800&display=swap">
+<meta name="claude:search" content="YouTube analytics dashboard for the What If Lab channel: views, subscribers, a chart of every Short, a sortable video table with thumbnails, topics taking off on small channels, and what to post next. Dark, like YouTube Studio. Refreshed every morning.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--sky:#080a1f;--deep:#12153a;--ink:#f3f6ff;--dim:#a9b2dc;--cy:#4fdcff;--hot:#ff7a45}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.n{font-family:Unbounded,Archivo,sans-serif;font-weight:800;line-height:1.08;margin:0}h2{font-size:clamp(24px,4vw,36px)}p{margin:0}a{color:inherit;text-decoration:none}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
-.hero{position:relative;padding:26px max(5vw,16px) 0}canvas{position:absolute;inset:0;width:100%;height:100%}.hero>div{position:relative}
-h1{font-size:clamp(28px,5.2vw,52px);max-width:17ch;text-wrap:balance}.who{font-weight:600;margin-bottom:12px}.sub{color:var(--dim);margin-top:12px;max-width:46ch}
-#field{height:clamp(430px,62vh,560px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-#field button{background:none;border:0;cursor:pointer;padding:0;border-radius:10px}#field button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
-#pick{background:var(--hot);color:#1c0a02}#pick .in{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px 24px;align-items:center}#pick.band{padding-block:22px}
-#pick b{display:block;font:600 clamp(20px,2.6vw,28px)/1.15 Unbounded,sans-serif}#pick a{font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0}
-.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:40px}.n{font-size:clamp(34px,8vw,84px)}.dim{color:var(--dim)}
-.trk{position:relative;height:120px;margin:18px 0 8px}.trk .ln{position:absolute;left:70px;right:100px;top:59px;border-top:3px dotted #59629b}
-.trk .e,.trk .m{position:absolute;top:50%;border-radius:50%;transform:translateY(-50%);background-size:auto 130%;box-shadow:inset -14px -8px 26px #000c}.e{left:0;width:72px;height:72px;background-image:url(earth.jpg);background-position:30% 30%}.m{right:0;width:104px;height:104px;background-image:url(moon.jpg);background-position:40% 40%}
-.ship{position:absolute;top:44px;width:30px;height:30px}
-.day{display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:2px solid #59629b;margin:18px 0 8px}.day i{flex:1;max-width:46px;min-height:3px;background:var(--cy);border-radius:4px 4px 0 0}
-#riv{background:#dff6ff;color:#0a1030}#riv .dim{color:#47527c}#riv ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
-#riv li a{display:block}#riv li b{font:800 clamp(26px,3.4vw,40px)/1 Unbounded,sans-serif;display:block;margin-bottom:8px}#riv strong{font-weight:600;font-size:18px;line-height:1.3;display:block;margin-bottom:4px}#riv a:hover strong{text-decoration:underline}
-@media(max-width:720px){#riv ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}#pick .in{grid-template-columns:repeat(3,minmax(0,1fr))}#pick .t{grid-column:1/-1}}
-</style></head><body>
-<section class="hero" id="hero"><canvas id="cv" aria-hidden="true"></canvas><div class="in"><p class="who">What If Lab</p><h1 id="find">Counting down</h1><p class="sub">Each rocket is one video. Higher means it gains views faster. Oldest on the left. Tap one.</p></div><div class="in" id="field"></div></section>
-<section class="band" id="pick" aria-live="polite"><div class="in" id="card"></div></section>
-<section class="band" style="background:var(--deep)"><div class="in" id="nums"></div></section>
-<section class="band" id="riv"><div class="in"><h2>Signals from small channels</h2><p class="dim" style="margin-top:8px">Shorts that took off with almost no subscribers. These topics are wanted right now.</p><ol id="rl"></ol></div></section>
-<script src="core.js"></script><script>
+:root{color-scheme:dark;--bg:#0f0f0f;--card:#1a1a1a;--hi:#272727;--line:#333;--ink:#f1f1f1;--dim:#aaa;--mute:#6b6b6b;--ac:#3ea6ff;--good:#3ecf6b;--bad:#ff6b5e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:24px;font-weight:700}h2{font-size:18px;font-weight:500}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.dim{color:var(--dim)}.sm{font-size:13px}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh}
+.me{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding-bottom:20px}.me img{width:92px;height:92px;border-radius:50%;margin-bottom:8px}.me b{font-weight:500;font-size:16px}
+nav button{display:flex;align-items:center;gap:16px;width:100%;min-height:46px;padding:0 14px;border-radius:10px;text-align:left;color:var(--dim)}nav svg{width:22px;height:22px;flex:none;fill:currentColor}
+nav button:hover{background:var(--card)}nav button[aria-current=true]{background:var(--hi);color:var(--ink);font-weight:500}nav button[aria-current=true] svg{fill:var(--ac)}
+main{padding:24px clamp(16px,3vw,36px) 48px;max-width:1320px;width:100%}.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.g{display:grid;gap:16px;margin-bottom:16px}
+.k{grid-template-columns:repeat(4,minmax(0,1fr))}.k .v{font-size:clamp(26px,3vw,36px);font-weight:500;line-height:1.2;margin-top:4px}
+.m{grid-template-columns:minmax(0,1fr) 330px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:flex;background:var(--bg);border-radius:8px;padding:3px}.seg button{min-height:38px;padding:0 13px;border-radius:6px;font-size:14px;color:var(--dim)}.seg button[aria-pressed=true]{background:var(--hi);color:var(--ink)}
+.ch{position:relative}.ch svg{display:block;width:100%;height:290px}.ch rect.b{cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:#fff;color:#111;border-radius:8px;padding:9px 11px;font-size:13px;width:200px;display:none;z-index:3;line-height:1.35}#tip b{font-size:16px}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.th{background:var(--hi);border-radius:6px;object-fit:cover;display:grid;place-items:center;overflow:hidden;color:var(--dim);font-size:13px;flex:none}img.th{display:block}
+.best{display:flex;gap:16px}.best .th{width:116px;height:206px;border-radius:10px}.best>div{flex:1}.best dl{margin:10px 0 0;display:grid;gap:7px}.best dl div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:7px}dt{color:var(--dim)}dd{margin:0;font-weight:500}
+.tag{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:500;background:var(--hi);color:var(--dim);white-space:nowrap}.winner{background:#123a20;color:#6ee796}.flop{background:#44201c;color:#ff9d93}
+.pr{height:10px;background:var(--hi);border-radius:6px;margin:12px 0 8px;overflow:hidden}.pr i{display:block;height:100%;background:var(--ac);min-width:5px;border-radius:6px}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--dim);font-size:13px;text-align:right;padding:0 10px 10px;white-space:nowrap}th button{min-height:36px}th button[aria-pressed=true]{color:var(--ink)}
+td{padding:10px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;padding-left:0}tr:hover td{background:#202020}
+.vt{display:flex;gap:12px;align-items:center}.vt .th{width:45px;height:80px}.vt b{font-weight:500;display:block}.vt:hover b{text-decoration:underline}.bar{height:5px;border-radius:3px;background:var(--ac);margin:5px 0 0 auto;min-width:2px}
+.nx{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}.nx time{font-size:24px;font-weight:500;line-height:1.2}.nx b{font-weight:500;font-size:17px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.m{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.app{display:block;padding-bottom:72px}aside{position:static;height:auto;border:0;padding:14px 16px 0}.me{flex-direction:row;padding:0;text-align:left;gap:12px}.me img{width:44px;height:44px;margin:0}.me span{margin-left:auto}
+nav{position:fixed;z-index:9;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:4px}nav button{flex-direction:column;gap:2px;justify-content:center;font-size:13px;padding:6px 0;min-height:54px}nav button[aria-current=true]{background:none}
+main{padding-top:16px}.k{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px}.two{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1;padding:0 4px}
+#vt thead{display:none}#vt tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:12px 0}#vt td{border:0;padding:4px 0;text-align:left}#vt td:first-child{grid-column:1/-1}#vt td::before{content:attr(data-l);display:block;color:var(--dim);font-size:13px}#vt td:first-child::before{display:none}#vt .bar{margin-left:0}
+#rt th,#rt td{padding-inline:5px}#rt td:first-child,#rt th:first-child{padding-left:0}}
+</style></head><body><div class="app">
+<aside><div class="me"><img src="logo.jpg" alt=""><b>What If Lab</b><span class="dim sm" id="yt"></span></div>
+<nav id="nav" aria-label="Sections"><button data-v="overview"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Overview</button><button data-v="videos"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 8.5v7l6-3.5z" fill-rule="evenodd"/></svg>Videos</button><button data-v="topics"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 6-7h-4V6h7v7h-2V9l-7 9-4-4-4.500 4.500z"/></svg>Hot topics</button><button data-v="next"><svg viewBox="0 0 24 24"><path d="M4 4h3V2h2v2h6V2h2v2h3v17H4zM6 10v9h12v-9z" fill-rule="evenodd"/></svg>Post next</button></nav></aside>
+<main><div class="hd"><h1 id="h">Overview</h1><p class="dim sm" id="at">Loading</p></div>
+<section id="s-overview"><div class="g k" id="kpi"></div>
+<div class="g m"><div class="card"><div class="top"><h2>Every Short, oldest to newest</h2><div class="seg" id="seg"><button data-m="views">Views</button><button data-m="speed">Views per hour</button><button data-m="like">Likes %</button></div></div><div class="ch"><svg id="c1" role="img" aria-label="Bar chart of every Short. The same numbers are in the Videos section."></svg><div id="tip"></div></div><div class="key sm dim"><span><i style="background:var(--ac)"></i>Winner, last 14 days</span><span><i style="background:#5c5c5c"></i>Other Shorts</span></div></div><div class="card" id="best"></div></div>
+<div class="g two"><div class="card" id="goal"></div><div class="card"><h2>New views each day</h2><div class="ch" id="dw"></div></div></div></section>
+<section id="s-videos" hidden><div class="card"><table id="vt"></table></div></section>
+<section id="s-topics" hidden><div class="card"><p class="dim" style="margin-bottom:14px">Shorts from the last 3 weeks with far more views than their channel has subscribers. The topic did the work, so they are good ones to make next.</p><table id="rt"></table></div></section>
+<section id="s-next" hidden><div class="card" id="nx"></div></section></main></div>
+<script>
 {
-const cv=$('cv'),g=cv.getContext('2d'),earth=new Image(),t0=performance.now();let V=[],sel=0,W=0,H=0,raf=0,C;
-const stars=[...Array(170)].map((_,i)=>[(i*.61803)%1,(i*.75487)%1,.5+(i*37%10)/7]);
-const rocket=(x,y,s,c,fl)=>{g.save();g.translate(x,y);g.scale(s,s);
- g.fillStyle='#ffd27a';g.beginPath();g.moveTo(-5,15);g.quadraticCurveTo(0,26+fl*12,5,15);g.fill();
- g.fillStyle=c;g.beginPath();g.moveTo(-7,3);g.lineTo(-14,16);g.lineTo(-6,13);g.moveTo(7,3);g.lineTo(14,16);g.lineTo(6,13);g.fill();
- g.fillStyle='#f3f6ff';g.beginPath();g.moveTo(0,-24);g.bezierCurveTo(9,-14,10,2,6,15);g.lineTo(-6,15);g.bezierCurveTo(-10,2,-9,-14,0,-24);g.fill();
- g.fillStyle='#b8c2e6';g.beginPath();g.moveTo(0,-24);g.bezierCurveTo(9,-14,10,2,6,15);g.lineTo(1,15);g.quadraticCurveTo(5,-6,0,-24);g.fill();
- g.fillStyle=c;g.beginPath();g.arc(0,-5,3.6,0,7);g.fill();g.restore()};
-const draw=now=>{const t=(now-t0)/1e3,k=still?1:Math.min(1,t/1.8),up=1-(1-k)**3,f=$('field').getBoundingClientRect(),h=$('hero').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
- if(W!=h.width||H!=h.height||cv.width!=Math.round(h.width*d)){W=h.width;H=h.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
- g.setTransform(d,0,0,d,0,0);const s0=g.createLinearGradient(0,0,0,H);s0.addColorStop(0,'#080a1f');s0.addColorStop(.7,'#1b1f5c');s0.addColorStop(1,'#2c56b8');g.fillStyle=s0;g.fillRect(0,0,W,H);
- g.fillStyle='#fff';for(const [x,y,r] of stars){g.globalAlpha=.25+.5*Math.abs(Math.sin(t*(still?0:.6)+x*40));g.fillRect(x*W,y*H*.86,r,r)}g.globalAlpha=1;
- const R=Math.max(W*1.15,620),cx=W/2,gy=H-96,cy=gy+R,base=x=>cy-Math.sqrt(R*R-(x-cx)**2),left=f.left-h.left,top=f.top-h.top+66;
- const a=g.createRadialGradient(cx,cy,R-4,cx,cy,R+70);a.addColorStop(0,'#8fdcffcc');a.addColorStop(.3,'#4fa8ff66');a.addColorStop(1,'#4fa8ff00');g.fillStyle=a;g.beginPath();g.arc(cx,cy,R+70,0,7);g.fill();
- g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.fillStyle='#123a7c';g.fillRect(0,gy-5,W,H);
- if(earth.complete&&earth.naturalWidth){const iw=Math.max(W*2,1300),ih=iw/2,o=(t*(still?0:6)+iw*.42)%iw;for(let x=-o;x<W;x+=iw)g.drawImage(earth,x,gy-ih*.2,iw,ih)}
- const sh=g.createLinearGradient(0,gy,0,H);sh.addColorStop(0,'#bfeaff55');sh.addColorStop(.3,'#0000');sh.addColorStop(1,'#040618aa');g.fillStyle=sh;g.fillRect(0,gy-5,W,H);g.restore();
- const n=V.length;if(n){const mx=Math.max(2,...V.map(v=>v.x)),room=gy-34-top,cw=f.width/n,yy=(x,p)=>base(x)-30-(p/mx)*room;
-  g.setLineDash([5,7]);g.strokeStyle='#cfd8ff99';g.lineWidth=1.5;g.beginPath();for(let x=left;x<=left+f.width;x+=12)g.lineTo(x,yy(x,1));g.stroke();g.setLineDash([]);
-  V.forEach((v,i)=>{const x=left+cw*(i+.5),y=yy(x,v.x*up)+(still||k<1?0:Math.sin(t*1.7+i*1.3)*3),b=base(x),c=v.tag=='winner'?'#ff7a45':v.tag=='flop'?'#8a93bd':'#4fdcff',sz=Math.min(1.35,Math.max(.72,cw/62)),w=sz*(i==sel?9:6);
-   const tr=g.createLinearGradient(0,y,0,b);tr.addColorStop(0,c);tr.addColorStop(1,c+'11');g.fillStyle=tr;g.beginPath();g.moveTo(x-w*.45,y+14*sz);g.lineTo(x+w*.45,y+14*sz);g.lineTo(x+w*1.5,b+3);g.lineTo(x-w*1.5,b+3);g.fill();
-   if(i==sel){g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y-3,27*sz,0,7);g.stroke()}
-   rocket(x,y,sz,c,still?.4:.5+.5*Math.sin(t*22+i));g.fillStyle='#fff';g.textAlign='center';g.font=`600 ${cw<52?13:17}px Unbounded,sans-serif`;g.fillText(F(v.x)+'x',x,y-(i==sel?35:30)*sz)});
-  g.fillStyle='#fff';g.font='600 14px Archivo,sans-serif';g.textAlign='left';const ly=yy(left,1);g.strokeStyle='#1b1f5c';g.lineWidth=4;g.strokeText('Normal speed',left,ly+20);g.fillText('Normal speed',left,ly+20)}
- if(!still)raf=requestAnimationFrame(draw)};
-const card=()=>{const v=V[sel];if(!v){$('card').innerHTML='<p>No public videos in the last 14 days.</p>';return}
- $('card').innerHTML=`<div class="t">${word[v.tag]}, ${age(v.hours)}<br><a href="${yt(v.id)}">${E(clean(v.title))}</a></div><div><b>${F(v.views)}</b>views</div><div><b>${F(v.likes)}</b>likes</div><div><b>${v.gain==null?F(v.len)+' s':(v.gain>=0?'+':'')+F(v.gain)}</b>${v.gain==null?'long':'views since last day'}</div>`;
- [...$('field').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==sel));if(still)draw(performance.now())};
-load(c=>{C=c;V=[...c.videos].sort((a,b)=>b.hours-a.hours);const best=V.reduce((m,v,i)=>v.x>(V[m]?.x??-1)?i:m,0),b=V[best];sel=best;
- $('find').textContent=b?`${clean(b.title).replace(/[?.!]$/,'')}: ${b.x}x faster than normal`:'No launches in the last 14 days';
- $('field').innerHTML=V.map((v,i)=>`<button data-i="${i}" aria-label="${E(clean(v.title))}, ${F(v.x)} times normal speed"></button>`).join('');card();
- const p=Math.min(1,c.subs/1000),G=gains(c),m=Math.max(1,...G.map(x=>x.n));
- $('nums').innerHTML=`<div class="big"><div><div class="n">${F(c.views)}</div><p>views in total</p><p class="dim">${chg(c.dviews)}</p></div><div><div class="n">${F(c.subs)}</div><p>subscribers</p><p class="dim">${chg(c.dsubs)}</p></div></div>
- <h2>${F(Math.max(0,1000-c.subs))} subscribers to the Moon</h2><div class="trk"><div class="ln"></div><div class="e"></div><div class="m"></div><svg class="ship" style="left:calc(74px + (100% - 212px)*${p})" viewBox="0 0 30 30"><path d="M29 15C22 7 12 6 4 9v12c8 3 18 2 25-6z" fill="#fff"/><path d="M4 9 0 4v22l4-5z" fill="#ff7a45"/><circle cx="18" cy="15" r="3" fill="#4fdcff"/></svg></div><p class="dim">YouTube starts paying from 1,000 subscribers, and it also asks for 10 million Shorts views in 90 days.</p>
- <h2 style="margin-top:44px">New views each day</h2>${G.length?`<div class="day" role="img" aria-label="${G.map(x=>x.day+': '+x.n).join(', ')}">${G.map(x=>`<i title="${E(x.day)}: ${F(x.n)} views" style="height:${100*x.n/m}%"></i>`).join('')}</div><p class="dim">Best day ${F(m)}. Latest day ${F(G.at(-1).n)}.</p>`:'<p class="dim" style="margin-top:8px">The first bar appears after tomorrow\u2019s check.</p>'}<p class="dim" style="margin-top:28px">${F(c.count)} public videos. Checked ${when(c.at)}.</p>`;
- $('rl').innerHTML=c.rivals.map(r=>`<li><a href="${yt(r.id)}"><b>${S(r.views)}</b><strong>${E(clean(r.title))}</strong><span class="dim">${S(r.subs)} subscribers, ${old(r.days)}</span></a></li>`).join('')||'<li>Nothing found today.</li>';
- $('field').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;card()}});
- earth.onload=()=>still&&draw(performance.now());earth.src='earth.jpg';draw(performance.now());if(still)addEventListener('resize',()=>draw(performance.now()))});
-document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&C&&!still)raf=requestAnimationFrame(draw)});
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),F=n=>Number(n).toLocaleString('en'),S=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':F(Math.round(n));
+const T=t=>E(String(t).replace(/#\S+/g,'').replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/\s+/g,' ').trim()),L=i=>'https://www.youtube.com/shorts/'+encodeURIComponent(i);
+const age=h=>h<48?Math.round(h)+' hours ago':h<1440?Math.round(h/24)+' days ago':Math.round(h/730)+' months ago',W={winner:'Winner',flop:'Flop',ok:'Normal',early:'Too new',old:'Older'};
+const pic=v=>P[v.id]?`<img class="th" src="${E(P[v.id])}" alt="">`:'<span class="th">Short</span>',sp=n=>n.toFixed(n<10?1:0),AC=getComputedStyle(document.documentElement).getPropertyValue('--ac');
+const chg=n=>n==null?'<span class="dim">Change shows tomorrow</span>':`<span style="color:var(--${n<0?'bad':n>0?'good':'dim'})">${n>=0?'+':''}${F(n)}</span> <span class="dim">since last day</span>`;
+let D,P={},M='views',srt='at',dir=-1,R=[];
+const fm=n=>M=='views'?F(n):M=='speed'?sp(n):n.toFixed(1)+'%',day=a=>new Date(a).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const nice=m=>{const p=10**Math.floor(Math.log10(m));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x>=m)||m};
+const bars=(el,rows,H,label)=>{const w=el.clientWidth;if(!w)return;const l=46,b=26,t=20,mx=nice(Math.max(.1,...rows.map(r=>r.n))),y=n=>t+(H-t-b)*(1-n/mx),bw=(w-l)/rows.length,iw=Math.min(46,Math.max(3,bw-Math.min(8,bw*.25)));let s='';
+ for(let i=0;i<=4;i++){const n=mx*i/4;s+=`<line x1="${l}" x2="${w}" y1="${y(n)}" y2="${y(n)}" stroke="#2c2c2c"/><text x="${l-8}" y="${y(n)+4}" fill="#aaa" font-size="12" text-anchor="end">${n>=1e4?S(n):F(+n.toFixed(1))}</text>`}
+ const hi=rows.reduce((m,r,i)=>r.n>rows[m].n?i:m,0),ev=Math.ceil(rows.length/(w<500?4:8));
+ rows.forEach((r,i)=>{const x=l+bw*(i+.5)-iw/2,h=Math.max(2,y(0)-y(r.n)),q=Math.min(4,h,iw/2);
+  s+=`<path d="M${x} ${y(0)}v${-(h-q)}q0 ${-q} ${q} ${-q}h${iw-2*q}q${q} 0 ${q} ${q}v${h-q}z" fill="${r.c}"/>`+(i==hi?`<text x="${Math.min(w-20,x+iw/2)}" y="${y(r.n)-6}" fill="#f1f1f1" font-size="13" font-weight="500" text-anchor="middle">${label(r.n)}</text>`:'')+(i%ev==0?`<text x="${Math.min(w-20,x+iw/2)}" y="${H-8}" fill="#aaa" font-size="12" text-anchor="middle">${r.d}</text>`:'')+`<rect class="b" data-i="${i}" x="${l+bw*i}" y="0" width="${bw}" height="${H-b}" fill="#0000"/>`});el.innerHTML=s};
+const chart=()=>{R=[...D.videos].reverse().map(v=>({n:M=='views'?v.views:M=='speed'?v.speed:v.like,v,d:day(v.at),c:v.tag=='winner'?AC:'#5c5c5c'}));if(R.length)bars($('c1'),R,290,fm);
+ const G=D.days.slice(1).map((x,i)=>({n:Math.max(0,x[1]-D.days[i][1]),d:day(x[0]),c:AC}));
+ if(G.length){if(!$('c2'))$('dw').innerHTML='<svg id="c2" style="height:200px" role="img" aria-label="New views each day"></svg>';bars($('c2'),G,200,F)}else $('dw').innerHTML='<p class="dim" style="margin-top:10px">The first bar appears after tomorrow\u2019s 9:13 check. It needs two days of numbers.</p>';
+ for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m==M)};
+const cols=[['title','Short'],['tag','Result'],['views','Views'],['speed','Views per hour'],['like','Likes %'],['comments','Comments'],['len','Length'],['at','Posted']];
+const table=()=>{const mx=Math.max(1,...D.videos.map(v=>v.views)),V=[...D.videos].sort((a,b)=>(a[srt]>b[srt]?1:a[srt]<b[srt]?-1:0)*dir);
+ $('vt').innerHTML='<thead><tr>'+cols.map(([k,n])=>`<th aria-sort="${srt==k?(dir<0?'descending':'ascending'):'none'}"><button data-s="${k}" aria-pressed="${srt==k}">${n}${srt==k?(dir<0?' ↓':' ↑'):''}</button></th>`).join('')+'</tr></thead><tbody>'+V.map(v=>`<tr><td><a class="vt" href="${L(v.id)}">${pic(v)}<b>${T(v.title)}</b></a></td><td data-l="Result"><span class="tag ${E(v.tag)}">${W[v.tag]||''}</span></td><td data-l="Views">${F(v.views)}<div class="bar" style="width:${100*v.views/mx}%"></div></td><td data-l="Per hour">${sp(v.speed)}</td><td data-l="Likes">${v.like.toFixed(1)}%</td><td data-l="Comments">${F(v.comments)}</td><td data-l="Length">${F(v.len)} s</td><td data-l="Posted">${age(v.hours)}</td></tr>`).join('')+'</tbody>'};
+const views=['overview','videos','topics','next'];
+const show=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'overview';for(const b of $('nav').children){const on=b.dataset.v==v;b.setAttribute('aria-current',on);$('s-'+b.dataset.v).hidden=!on;if(on)$('h').textContent=b.textContent}if(v=='overview')chart();scrollTo(0,0)};
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('pics.json').then(r=>r.json()).catch(()=>({}))]).then(([c,q])=>{D=c;P=q;for(const v of D.videos){v.speed=v.views/Math.max(1,v.hours);v.like=v.views<20?0:100*v.likes/v.views}
+ const V=D.videos,N=V.filter(v=>v.hours<=336),sum=(a,k)=>a.reduce((s,v)=>s+v[k],0),b=N.filter(v=>v.tag=='winner').sort((a,b)=>b.x-a.x)[0]||[...V].sort((a,b)=>b.views-a.views)[0];
+ $('yt').textContent=D.yt;$('at').textContent='Updated '+new Date(D.at).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ $('kpi').innerHTML=[['Total views',F(D.views),chg(D.dviews)],['Subscribers',F(D.subs),chg(D.dsubs)],['Average views per Short',N.length?F(Math.round(sum(N,'views')/N.length)):'0',`<span class="dim">${N.length} videos, last 14 days</span>`],['Likes per 100 views',sum(N,'views')?(100*sum(N,'likes')/sum(N,'views')).toFixed(1):'0','<span class="dim">Last 14 days</span>']].map(k=>`<div class="card"><p class="dim">${k[0]}</p><p class="v">${k[1]}</p><p class="sm">${k[2]}</p></div>`).join('');
+ $('best').innerHTML='<h2 style="margin-bottom:14px">Best Short right now</h2>'+(b?`<a class="best" href="${L(b.id)}">${pic(b)}<div><b style="font-weight:500">${T(b.title)}</b><dl>${b.x?`<div><dt>Speed</dt><dd>${F(b.x)}x normal</dd></div>`:''}<div><dt>Views</dt><dd>${F(b.views)}</dd></div><div><dt>Per hour</dt><dd>${sp(b.speed)}</dd></div><div><dt>Likes</dt><dd>${F(b.likes)}</dd></div></dl></div></a>`:'<p class="dim">No videos yet.</p>');
+ $('goal').innerHTML=`<h2>Road to getting paid</h2><p style="font-size:30px;font-weight:500;margin-top:8px">${F(D.subs)} <span class="dim" style="font-size:16px">of 1,000 subscribers</span></p><div class="pr"><i style="width:${Math.min(100,D.subs/10)}%"></i></div><p class="dim sm">YouTube also asks for 10 million Shorts views in 90 days, or 4,000 hours watched on long videos in a year.</p>`;
+ $('rt').innerHTML='<thead><tr><th>Topic</th><th>Views</th><th>Subs</th><th>Age</th></tr></thead><tbody>'+D.rivals.map(r=>`<tr><td><a class="vt" href="${L(r.id)}">${pic(r)}<span><b>${T(r.title)}</b><span class="dim sm">${E(r.ch)}</span></span></a></td><td>${S(r.views)}</td><td>${S(r.subs)}</td><td>${F(r.days)}&nbsp;d</td></tr>`).join('')+'</tbody>';
+ $('nx').innerHTML=D.next.length?`<h2 style="margin-bottom:12px">${E(D.next[0].day)}</h2>`+D.next.map(n=>`<div class="nx"><time>${E(n.time)}</time><div><b>${E(n.title)}</b><p class="dim">${E(n.why)}</p></div></div>`).join(''):'<p>The next plan appears after the morning check.</p>';
+ table();show()}).catch(e=>{console.error(e);$('at').textContent='The numbers did not load. Reload the page.'});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});addEventListener('hashchange',()=>D&&show());
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){M=b.dataset.m;chart()}});
+$('vt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.s;dir=srt==k?-dir:(k=='title'?1:-1);srt=k;table()}});
+const tip=e=>{const r=e.target.closest('rect.b'),t=$('tip');if(!r){t.style.display='none';return}const i=+r.dataset.i,v=R[i].v,x=+r.getAttribute('x')+r.getAttribute('width')/2,w=$('c1').clientWidth;t.innerHTML=`<b>${fm(R[i].n)}</b> ${M=='views'?'views':M=='speed'?'views per hour':'likes'}<br>${T(v.title)}<br>${age(v.hours)}`;t.style.display='block';t.style.left=Math.max(0,Math.min(w-200,x-100))+'px';t.style.top='30px'};
+$('c1').addEventListener('pointermove',tip);$('c1').addEventListener('click',tip);$('c1').addEventListener('pointerleave',()=>$('tip').style.display='none');
+const ro=new ResizeObserver(()=>D&&!$('s-overview').hidden&&chart());ro.observe(document.querySelector('main'));
 }
 </script></body></html>

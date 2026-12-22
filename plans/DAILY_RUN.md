@@ -34,9 +34,10 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
    - Private numbers (how long people watch, where they leave) come only from a "CHANNEL REPORT" the owner pastes.
      When there is one, fix the exact second where people leave.
    - If the bot can't read YouTube, say so in the final message and use the last `plans/analytics/latest.txt`.
-   - Then refresh the owner's 3 private dashboards, one per channel (before making videos). For each: claude-artifacts `get_artifact`
-     with the slug for the live version, then `publish_files` with slug + base_version and only that channel's `data.json`
-     from `plans/analytics/dashboard/<folder>/`. The page itself stays.
+   - Write tomorrow's posts into `plans/analytics/next.json` (per channel: day, time, title, why), then run the bot again if you changed
+     it after the first run, and refresh the owner's 3 private dashboards, one per channel. For each: claude-artifacts `get_artifact`
+     with the slug for the live version, then `publish_files` with slug + base_version and that channel's `data.json` and `pics.json`
+     from `plans/analytics/dashboard/<folder>/`. The page itself stays (source: `dashboard/app.html`, copied into each folder's index.html).
      what-if-lab = 878b6655-104b-4319-869e-0e87a8a556b3, how-they-profit = 8ca93839-2e86-4049-bc9d-77a2a13822cd,
      forgotten-lab = ebf9342b-1238-4211-8745-0dc35dd0184d.
    - Commit `plans/analytics/` every day: the bot compares with the days before.

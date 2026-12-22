@@ -4,35 +4,44 @@
   {
    "id": "mF7Hf4Mo0nc",
    "title": "Same Medicine. Two Prices. Why? 💊 #shorts",
+   "at": "2026-12-22T11:04:05Z",
    "views": 36,
-   "hours": 12,
-   "x": 3.0,
    "likes": 1,
-   "gain": null,
+   "comments": 0,
    "len": 33,
-   "tag": "winner"
-  },
-  {
-   "id": "iIzLpAga5CU",
-   "title": "Why Almost Nobody Cancels Costco 🛒 #shorts",
-   "views": 1,
-   "hours": 40,
-   "x": 0.0,
-   "likes": 0,
+   "hours": 12.5,
+   "x": 3.0,
    "gain": null,
-   "len": 36,
-   "tag": "flop"
+   "tag": "winner",
+   "pic": true
   },
   {
    "id": "WFXyIIlaTLM",
    "title": "Costco Makes Just 2 Cents Per Dollar. So Where Do the Billions Come From? 💳 #shorts",
+   "at": "2026-12-21T14:15:30Z",
    "views": 0,
-   "hours": 33,
-   "x": 0.0,
    "likes": 0,
-   "gain": null,
+   "comments": 0,
    "len": 50,
-   "tag": "flop"
+   "hours": 33.3,
+   "x": 0.0,
+   "gain": null,
+   "tag": "flop",
+   "pic": true
+  },
+  {
+   "id": "iIzLpAga5CU",
+   "title": "Why Almost Nobody Cancels Costco 🛒 #shorts",
+   "at": "2026-12-21T07:23:50Z",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "len": 36,
+   "hours": 40.2,
+   "x": 0.0,
+   "gain": null,
+   "tag": "flop",
+   "pic": true
   }
  ],
  "rivals": [
@@ -42,7 +51,8 @@
    "views": 47542,
    "subs": 146,
    "ch": "Business Math",
-   "days": 13
+   "days": 13,
+   "pic": true
   },
   {
    "id": "i_vRp5SLNtQ",
@@ -50,7 +60,8 @@
    "views": 332589,
    "subs": 3910,
    "ch": "Nitin Yadav",
-   "days": 13
+   "days": 13,
+   "pic": true
   },
   {
    "id": "ytyMR2TcbUw",
@@ -58,7 +69,8 @@
    "views": 22052,
    "subs": 92,
    "ch": "QuirkTales",
-   "days": 3
+   "days": 3,
+   "pic": true
   },
   {
    "id": "zjWmmGfGUiM",
@@ -66,15 +78,17 @@
    "views": 159250,
    "subs": 3880,
    "ch": "tanmaythinks",
-   "days": 20
+   "days": 20,
+   "pic": true
   },
   {
    "id": "OFndN-6bNJ0",
    "title": "Unlimited Wedding Buffet: How Does the Caterer Still Make Money? 🍛",
-   "views": 176467,
+   "views": 176505,
    "subs": 6720,
    "ch": "Anidoc Team ",
-   "days": 4
+   "days": 4,
+   "pic": true
   },
   {
    "id": "tgLbFiwZNlk",
@@ -82,7 +96,8 @@
    "views": 160007,
    "subs": 6720,
    "ch": "Anidoc Team ",
-   "days": 6
+   "days": 6,
+   "pic": true
   }
  ],
  "days": [
@@ -98,5 +113,25 @@
  "id": "UCVpRIQY8NPxzhnu3FbtvNbA",
  "dviews": null,
  "dsubs": null,
- "at": "2026-12-22T23:29+00:00"
+ "next": [
+  {
+   "day": "Wed 23 Dec",
+   "time": "09:00",
+   "title": "Who Makes $1 Million the FASTEST?",
+   "why": "Race format. Similar races got over 1M views on small channels."
+  },
+  {
+   "day": "Wed 23 Dec",
+   "time": "15:00",
+   "title": "Why Is Cinema Popcorn So Expensive?",
+   "why": "A new topic, away from Costco, which gets no views here."
+  },
+  {
+   "day": "Wed 23 Dec",
+   "time": "21:00",
+   "title": "Your Printer Was Cheap for a Reason",
+   "why": "A hidden cost story, like Same Medicine, Two Prices."
+  }
+ ],
+ "at": "2026-12-22T23:35+00:00"
 }
