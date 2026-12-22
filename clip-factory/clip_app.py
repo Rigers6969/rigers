@@ -2053,7 +2053,7 @@ PAGE = r"""<!DOCTYPE html>
         <details style="margin-top:6px"><summary class="msg" style="cursor:pointer">How to get it (10 minutes, free)</summary>
           <ol class="msg" style="margin:8px 0 0;padding-left:20px;line-height:1.7">
             <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:var(--accent)">console.cloud.google.com</a> and create a project (top bar &rarr; New project), or use the one your API key is in.</li>
-            <li>APIs &amp; Services &rarr; Library &rarr; search <b>YouTube Data API v3</b> &rarr; Enable.</li>
+            <li>APIs &amp; Services &rarr; Library &rarr; search <b>YouTube Data API v3</b> &rarr; Enable. Do the same for <b>YouTube Analytics API</b> (for the Channel Report).</li>
             <li>Open <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener" style="color:var(--accent)">Google Auth Platform</a> (same project). If you see <b>Get started</b>: app name <b>Clip Factory</b>, your email, Audience <b>External</b>, your email again, tick I agree &rarr; <b>Create</b>.</li>
             <li>Left menu &rarr; <b>Audience</b> &rarr; under Publishing status click <b>Publish app</b> &rarr; Confirm (otherwise logins expire every 7 days).</li>
             <li>Left menu &rarr; <b>Clients</b> &rarr; <b>+ Create client</b> &rarr; Application type <b>Desktop app</b> &rarr; Create &rarr; click the download button.</li>
