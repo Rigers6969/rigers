@@ -125,3 +125,8 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   cinema popcorn 15:00, printer ink 21:00; FL Dally 9:00, Irish Giant 15:00, Marthe Gautier 21:00.
   The older Dec 22 HTP and FL Shorts move to Dec 23 (same times); WIL Days 9 and 10 move to Dec 25, Day 11 to Dec 26.
 - Next ideas from the research: branding (same product, two prices), bite force vs materials, ancient remedies, four arms style body changes.
+- Dec 22 audit of Deep Field44 (What If Lab): best is "Every Star Disappeared" (2K views, 9x the channel's normal, 3 subs).
+  Also good: 5 Tsunamis 1.2K, Reactor 4 1.3K, 5 Space Facts 1.2K. Viewers: 69% male, mostly 25-44; 96% from the Shorts feed.
+  Weak spot: 114% watching at 10% of the video, 81% at 25%, 57% at half. So: 20-30 s Shorts, a new visual by second 3,
+  the payoff teased early, and no slow setup. Disaster and space topics win; abstract "science" topics get under 50 views.
+- YouTube Partner Program: from 2027-02-01 new applicants need 8K watch hours or 20M Shorts views (reported by vidIQ).
