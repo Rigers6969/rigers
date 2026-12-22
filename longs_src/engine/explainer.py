@@ -39,6 +39,8 @@ from templates import TEMPLATES  # noqa: E402
 from templates_doc import DOC  # noqa: E402
 
 TEMPLATES.update(DOC)
+import templates_vert as TV
+TEMPLATES.update({k: TV.probe for k in TV.KINDS})   # full-screen vertical scenes
 TEMPLATES["footage"] = lambda c, S: None   # real footage; drawn by draw_footage in --vertical mode
 
 W, H, FPS = D.W, D.H, 30
@@ -357,10 +359,13 @@ def draw_footage(c, s, spec):
 
 def draw_vertical(c, scenes, T, spec):
     s = scene_at(scenes, T)
-    if s.kind == "footage":
+    if s.kind == "footage" or s.kind in TV.KINDS:
         s.t = T - s.start
         c.save(); c.scale(VS, VS)
-        draw_footage(c, s, spec)
+        if s.kind == "footage":
+            draw_footage(c, s, spec)
+        else:
+            TV.KINDS[s.kind](c, s, T)
         c.restore()
         c.save()
         c.scale(VS, VS)

@@ -112,3 +112,16 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   Semmelweis scenes 31,33,34 (the rule), 15:00 John Snow pump, 21:00 Alice Ball; HTP 15:00 Costco scenes 44-45
   (one credit card), 21:00 McDonald's landlord (95% franchised, Sonneborn quote). Semmelweis is now used up for Shorts.
 - The owner wants every video sent in the main chat too. Always send all 9 Shorts of the day, every day.
+- Dec 22 morning, competitor research (vidIQ outliers, Shorts). What works right now, mostly on tiny channels:
+  - What If Lab niche: "same thing on every world" comparisons (Speed Nova 1.2M, Physik Compass 682K with 638 subs),
+    "which bite cracks the ISS window" (Extinct Odds 2.9M), Zack D. Films "How having four arms would work" (4.9M).
+  - How They Profit niche: "how fast do companies make $1 million" races (Peakline 5.8M, MsProject 1.4M),
+    branding price tricks (50-cent juice sold for $6: 16.3M), printers (202K), cinema economics (268K).
+  - The Forgotten Lab niche: Clarence Dally (929K), Irish Giant on display (613K), Down syndrome discovery credit (520K),
+    HeLa cells (1.7M, 519K), "Father of gynecology" (918K), three ancient remedies (595K).
+  Use the topic and format only, with our own script, facts and drawings. Never copy a script, footage or thumbnail.
+- New full-screen scene kinds in `longs_src/engine/templates_vert.py`: world (jump/weigh), drop, money, heights.
+- Dec 22 made: WIL jump 15:00, weigh 21:00 (9:00 = Day 4 by itself), WIL drop race Dec 23 15:00; HTP million race 9:00,
+  cinema popcorn 15:00, printer ink 21:00; FL Dally 9:00, Irish Giant 15:00, Marthe Gautier 21:00.
+  The older Dec 22 HTP and FL Shorts move to Dec 23 (same times); WIL Days 9 and 10 move to Dec 25, Day 11 to Dec 26.
+- Next ideas from the research: branding (same product, two prices), bite force vs materials, ancient remedies, four arms style body changes.
