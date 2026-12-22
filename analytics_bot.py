@@ -26,7 +26,8 @@ HERE = Path(__file__).resolve().parent / "plans" / "analytics"
 CFG, HIST, OUT = HERE / "channels.json", HERE / "history.json", HERE / "latest.txt"
 API = "https://youtube.googleapis.com/youtube/v3/"
 NOW = dt.datetime.now(dt.timezone.utc)
-DASH = HERE / "dashboard" / "data.json"      # read by the owner's private dashboard page (dashboard/index.html)
+DASH = HERE / "dashboard"      # one private page per channel, each with only its own data.json
+PAGES = {"What If Lab": "what-if-lab", "How They Profit": "how-they-profit", "The Forgotten Lab": "forgotten-lab"}
 DATA: dict = {"at": "", "channels": []}
 
 
@@ -178,8 +179,10 @@ def main() -> int:
         HIST.write_text(json.dumps(hist), encoding="utf-8")
         OUT.write_text(text, encoding="utf-8")
         DATA["at"] = NOW.isoformat(timespec="minutes")
-        DASH.parent.mkdir(exist_ok=True)
-        DASH.write_text(json.dumps(DATA, ensure_ascii=False, indent=1), encoding="utf-8")
+        for d in DATA["channels"]:
+            f = DASH / PAGES[d["name"]] / "data.json"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(dict(d, at=DATA["at"]), ensure_ascii=False, indent=1), encoding="utf-8")
     return 1 if bad else 0
 
 

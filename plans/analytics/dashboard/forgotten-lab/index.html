@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Forgotten Lab</title>
+<meta name="claude:search" content="YouTube numbers for The Forgotten Lab channel, shown as an old laboratory cabinet: each video is a flask, and the fuller it is the faster that video gains views. Also subscribers, daily views and rival history Shorts as case files. A channel analytics dashboard in a dark apothecary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Special+Elite&family=Anton&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#0f2b2c;--deep:#091b1d;--cream:#f4e8cc;--mint:#4ff0c0;--wood:#6d3f22;--wood2:#48270f;--ink:#241a10}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--wall);color:var(--cream);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.n{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.07;margin:0}h1{font-size:clamp(34px,5.4vw,60px);max-width:20ch;text-wrap:balance}h2{font-size:clamp(28px,4vw,42px)}p{margin:0}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.dim{color:#a9c4b8}
+.cab{margin-top:26px;background:linear-gradient(#12393a,#0b2324);border:14px solid var(--wood);border-image:linear-gradient(90deg,#7d4a29,#54301a 40%,#7d4a29) 14;box-shadow:inset 0 22px 34px #0009}
+#sh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.f{display:flex;flex-direction:column;border-bottom:16px solid var(--wood);box-shadow:inset 0 -5px 0 #0005}
+.f svg{display:block;width:min(74%,190px);margin:20px auto -3px;overflow:visible}.lab{margin:14px 10px 14px;background:var(--cream);color:var(--ink);padding:9px 10px 8px;font:15px/1.3 "Special Elite",monospace;flex:1;box-shadow:0 3px 0 #0006;border:1px solid #c7b083}
+.lab b{display:block;font:400 22px/1.1 Anton,Impact,sans-serif;margin-top:6px}.f:nth-child(odd) .lab{transform:rotate(-.8deg)}.f:nth-child(3n) .lab{transform:rotate(.9deg)}a.f:hover .lab{text-decoration:underline}
+@keyframes b{from{transform:translateY(0);opacity:.9}to{transform:translateY(-46px);opacity:0}}.f circle.b{animation:b 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.f circle.b{animation:none}}
+.nums{background:var(--mint);color:#06201c}.nums .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.n{font-size:clamp(38px,8vw,88px)}.nums .in.one{grid-template-columns:minmax(0,1fr)}
+.day{display:flex;align-items:flex-end;gap:4px;height:160px;border-bottom:3px solid var(--cream);margin:18px 0 8px}.day i{flex:1;max-width:46px;min-height:3px;background:var(--mint);border-radius:4px 4px 0 0}
+.file{background:var(--deep)}.cards{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 20px}
+.cards a{position:relative;display:block;height:100%;background:#e3c78f;color:var(--ink);padding:18px 16px 14px;border-radius:0 6px 4px 4px}.cards a::before{content:"";position:absolute;left:0;top:-15px;width:46%;height:16px;background:#cfae70;border-radius:7px 7px 0 0}
+.cards b{font:400 clamp(30px,4.4vw,48px)/1 Anton,Impact,sans-serif;display:block}.cards strong{display:block;font:17px/1.32 "Special Elite",monospace;margin:8px 0 10px}.cards a:hover strong{text-decoration:underline}
+@media(max-width:760px){#sh,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{gap:36px 12px}.cards a{padding-inline:12px}.lab{margin-inline:6px}.nums .in{gap:12px}}
+</style></head><body>
+<section class="band"><div class="in"><p style="font-weight:700;margin-bottom:8px">The Forgotten Lab</p><h1 id="find">Unlocking the cabinet</h1><p class="dim" id="lead" style="margin-top:10px;max-width:60ch"></p><div class="cab"><div id="sh"></div></div></div></section>
+<section class="band nums"><div id="nums" class="in"></div></section><section class="band" id="dsec"><div class="in" id="days"></div></section>
+<section class="band file"><div class="in"><h2>Case files from small channels</h2><p class="dim" style="margin-top:8px">History Shorts that took off with few subscribers. We tell our own version.</p><ul class="cards" id="rl"></ul></div></section>
+<script src="core.js"></script><script>
+{
+const P='M46 8h28v46l34 74c6 13-1 24-14 24H26c-13 0-20-11-14-24l34-74z';
+const flask=(i,lv,c)=>{const y=150-lv*96;return `<svg viewBox="0 0 120 156" aria-hidden="true"><defs><clipPath id="k${i}"><path d="${P}"/></clipPath></defs><g clip-path="url(#k${i})"><rect width="120" height="156" fill="#ffffff0d"/>${lv?`<rect y="${y}" width="120" height="156" fill="${c}"/><ellipse cx="60" cy="${y}" rx="70" ry="4" fill="#fff" opacity=".5"/><path d="M74 54l34 74c6 13-1 24-14 24H70z" fill="#00332a" opacity=".28"/>${[38,58,76,50].map((x,j)=>`<circle class="b" cx="${x}" cy="${146-j*3}" r="${3+j%3}" fill="#fff" opacity=".6" style="animation-delay:${-j*.8-i*.3}s"/>`).join('')}`:'<path d="M20 146c20-7 58-7 80 0v10H20z" fill="#cdbf9c" opacity=".35"/>'}</g><path d="${P}" fill="none" stroke="#f4e8cc" stroke-width="5" stroke-linejoin="round"/><rect x="38" y="2" width="44" height="10" rx="4" fill="#f4e8cc"/><path d="M52 20v36L30 106" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/></svg>`};
+load(c=>{const V=c.videos,off=c.id==null,mx=Math.max(2,...V.map(v=>v.x)),b=V[0],G=gains(c),m=Math.max(1,...G.map(x=>x.n));
+$('find').textContent=off?'The flasks are empty until this channel is connected':!V.length?'No new experiments in 14 days':b.views<10?'No views yet, the first reaction is still coming':`${clean(b.title).replace(/[.?!]$/,'')}: ${b.x}x faster than normal`;
+$('lead').textContent=off?'Paste the channel link in the chat. After the next check, every video gets its own flask here.':'Each flask is a video. The fuller it is, the faster it gains views. 1x is normal for this channel.';
+$('sh').innerHTML=(V.length?V.map((v,i)=>`<a class="f" href="${yt(v.id)}">${flask(i,Math.max(.05,v.x/mx),v.tag=='winner'?'#4ff0c0':v.tag=='flop'?'#8c7a5a':'#2fa39b')}<div class="lab">${E(clean(v.title))}<b>${F(v.x)}x, ${word[v.tag]}</b>${F(v.views)} views, ${F(v.likes)} likes<br>${age(v.hours)}${v.gain==null?'':'<br>'+(v.gain>=0?'+':'')+F(v.gain)+' since last day'}</div></a>`):[0,1,2,3].map(i=>`<div class="f">${flask(i,0)}<div class="lab">Video ${i+1}<br>Waiting</div></div>`)).join('');
+$('nums').className='in'+(off?' one':'');$('nums').innerHTML=off?'<h2>Next step: send the channel link</h2><p style="max-width:60ch">In the YouTube app, open the channel, tap Share, then Copy link, and paste it in the chat with Claude.</p>':`<div><div class="n">${F(c.subs)}</div><p>subscribers, goal 1,000<br>${chg(c.dsubs)}</p></div><div><div class="n">${F(c.views)}</div><p>views in total<br>${chg(c.dviews)}</p></div><div><div class="n">${F(c.count)}</div><p>public videos</p></div>`;
+$('dsec').hidden=off;$('days').innerHTML='<h2>New views each day</h2>'+(G.length?`<div class="day" role="img" aria-label="${G.map(x=>x.day+': '+x.n).join(', ')}">${G.map(x=>`<i title="${E(x.day)}: ${F(x.n)} views" style="height:${100*x.n/m}%"></i>`).join('')}</div><p class="dim">Best day ${F(m)}, latest day ${F(G.at(-1).n)}. Checked ${when(c.at)}.</p>`:'<p class="dim" style="margin-top:8px">The first bar appears after the second daily check.</p>');
+$('rl').innerHTML=c.rivals.map(r=>`<li><a href="${yt(r.id)}"><b>${S(r.views)}</b><strong>${E(clean(r.title))}</strong><span>${S(r.subs)} subscribers, ${old(r.days)}</span></a></li>`).join('')||'<li>Nothing found today.</li>'});
+}
+</script></body></html>
