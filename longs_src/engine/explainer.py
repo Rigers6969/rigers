@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import sys
+import types
 import wave
 from pathlib import Path
 
@@ -187,6 +188,17 @@ class Scene:
 
 
 def load_spec(folder):
+    """spec.py, or spec.json (same names, plain data only: safe for scenes written by an AI)."""
+    js = folder / "spec.json"
+    if js.exists() and not (folder / "spec.py").exists():
+        m = types.SimpleNamespace(**json.loads(js.read_text(encoding="utf-8")), __file__=str(js))
+        bad = [d.get("kind") for d in m.SCENES if d.get("kind") not in TEMPLATES]
+        if bad:
+            raise ValueError(f"unknown scene kinds: {bad}. Known: {sorted(TEMPLATES)}")
+        if not re.fullmatch(r"[a-z0-9-]{3,90}", m.SLUG):
+            raise ValueError("SLUG may only have a-z, 0-9 and -")
+        apply_theme(m)
+        return m
     sp = importlib.util.spec_from_file_location("spec", folder / "spec.py")
     m = importlib.util.module_from_spec(sp)
     sp.loader.exec_module(m)
@@ -448,6 +460,16 @@ def probe_events(scenes, spec):
 _G = {}
 
 
+def _worker(folder, vertical):
+    """Windows can't copy a running program (no fork), so each worker loads the video again; the voice comes from the cache."""
+    global VERT
+    VERT = vertical
+    spec = load_spec(Path(folder))
+    scenes, _ = build(spec)
+    probe_events(scenes, spec)
+    _G["scenes"], _G["spec"] = scenes, spec
+
+
 def _render_chunk(args):
     a, b, path = args
     scenes, spec = _G["scenes"], _G["spec"]
@@ -480,8 +502,11 @@ def render_video(scenes, total, spec, out):
         if a < b:
             parts.append((a, b, tmp / f"p{i}.mp4"))
     _G["scenes"], _G["spec"] = scenes, spec
-    ctx = mp.get_context("fork")
-    with ctx.Pool(len(parts)) as pool:
+    if "fork" in mp.get_all_start_methods() and not os.environ.get("ENGINE_SPAWN"):
+        pool = mp.get_context("fork").Pool(len(parts))
+    else:
+        pool = mp.get_context("spawn").Pool(len(parts), _worker, (str(Path(spec.__file__).parent), VERT))
+    with pool:
         pool.map(_render_chunk, parts)
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{p[2].name}'\n" for p in parts))
@@ -764,7 +789,11 @@ def make(folder, mode="full", vertical=False):
     scenes, total = build(spec)
     say(f"     {len(scenes)} scenes, {total / 60:.1f} min")
     (out / "plan.json").write_text(json.dumps([{"i": s.i, "kind": s.kind, "start": round(s.start, 2), "dur": round(s.dur, 2),
-                                                "lines": s.lines} for s in scenes], indent=1))
+                                                "lines": s.lines} for s in scenes], indent=1), encoding="utf-8")
+    if mode == "check":     # voice + every timing cue, no pictures: finds a wrong setting or a cue word that is never spoken
+        probe_events(scenes, spec)
+        say("OK")
+        return
     if mode == "stills" and VERT:
         cols, tw, th = 6, 270, 480
         surf = skia.Surface(VW * VS, VH * VS)
@@ -818,16 +847,17 @@ def make(folder, mode="full", vertical=False):
         surf.makeImageSnapshot().resize(VW, VH).save(str(out / "cover.png"))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "cover.png"), "-q:v", "2", str(out / "cover.jpg")], check=True)
         (out / "cover.png").unlink()
-    (out / "subtitles.srt").write_text(srt(scenes))
+    (out / "subtitles.srt").write_text(srt(scenes), encoding="utf-8")
     chaps = chapters(scenes)
     up = getattr(spec, "UPLOAD", None)
     if up:
-        (out / "UPLOAD.txt").write_text(upload_txt(up, chaps))
-        (out / "metadata.json").write_text(json.dumps({**up, "chapters": chaps, "length_sec": round(total, 1)}, indent=1))
+        (out / "UPLOAD.txt").write_text(upload_txt(up, chaps), encoding="utf-8")
+        (out / "metadata.json").write_text(json.dumps({**up, "chapters": chaps, "length_sec": round(total, 1)}, indent=1), encoding="utf-8")
     say(f"DONE: {final}  ({total / 60:.1f} min)")
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     f = Path(sys.argv[1]).resolve()
-    mode = "stills" if "--stills" in sys.argv else "thumb" if "--thumb" in sys.argv else "full"
+    mode = "stills" if "--stills" in sys.argv else "thumb" if "--thumb" in sys.argv else "check" if "--check" in sys.argv else "full"
     make(f, mode, vertical="--vertical" in sys.argv)
