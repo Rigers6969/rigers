@@ -2,6 +2,20 @@
  "name": "How They Profit",
  "videos": [
   {
+   "id": "0jcNQK41gAE",
+   "title": "Who Makes $1 Million the FASTEST? 💰 #shorts",
+   "at": "2026-12-23T08:00:09Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "len": 22,
+   "hours": 0.5,
+   "x": 0.0,
+   "gain": null,
+   "tag": "early",
+   "pic": true
+  },
+  {
    "id": "mF7Hf4Mo0nc",
    "title": "Same Medicine. Two Prices. Why? 💊 #shorts",
    "at": "2026-12-22T11:04:05Z",
@@ -9,8 +23,8 @@
    "likes": 1,
    "comments": 0,
    "len": 33,
-   "hours": 12.5,
-   "x": 3.0,
+   "hours": 21.3,
+   "x": 3.9,
    "gain": null,
    "tag": "winner",
    "pic": true
@@ -23,7 +37,7 @@
    "likes": 0,
    "comments": 0,
    "len": 50,
-   "hours": 33.3,
+   "hours": 42.1,
    "x": 0.0,
    "gain": null,
    "tag": "flop",
@@ -33,12 +47,12 @@
    "id": "iIzLpAga5CU",
    "title": "Why Almost Nobody Cancels Costco 🛒 #shorts",
    "at": "2026-12-21T07:23:50Z",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "len": 36,
-   "hours": 40.2,
-   "x": 0.0,
+   "hours": 48.9,
+   "x": 0.1,
    "gain": null,
    "tag": "flop",
    "pic": true
@@ -48,16 +62,16 @@
   {
    "id": "OgwxuYBFMb8",
    "title": "How Do All-You-Can-Eat Buffets Make Money? 🍽️",
-   "views": 47542,
+   "views": 47552,
    "subs": 146,
    "ch": "Business Math",
-   "days": 13,
+   "days": 14,
    "pic": true
   },
   {
    "id": "i_vRp5SLNtQ",
    "title": "HOW MUCH DOES A TRUCK OWNER EARN IN INDIA?? #business",
-   "views": 332589,
+   "views": 332684,
    "subs": 3910,
    "ch": "Nitin Yadav",
    "days": 13,
@@ -66,37 +80,37 @@
   {
    "id": "ytyMR2TcbUw",
    "title": "How Does Costco Make Money?!",
-   "views": 22052,
-   "subs": 92,
+   "views": 22069,
+   "subs": 93,
    "ch": "QuirkTales",
-   "days": 3,
-   "pic": true
-  },
-  {
-   "id": "zjWmmGfGUiM",
-   "title": "How Much Money YouTube Really Pays Creators | Tanmay Bhat",
-   "views": 159250,
-   "subs": 3880,
-   "ch": "tanmaythinks",
-   "days": 20,
+   "days": 4,
    "pic": true
   },
   {
    "id": "OFndN-6bNJ0",
    "title": "Unlimited Wedding Buffet: How Does the Caterer Still Make Money? 🍛",
-   "views": 176505,
-   "subs": 6720,
+   "views": 184723,
+   "subs": 6730,
    "ch": "Anidoc Team ",
-   "days": 4,
+   "days": 5,
    "pic": true
   },
   {
    "id": "tgLbFiwZNlk",
    "title": "Unlimited Pani Puri ₹50 : How Does the Vendor Still Make Money? 🥟 #shorts",
-   "views": 160007,
-   "subs": 6720,
+   "views": 160017,
+   "subs": 6730,
    "ch": "Anidoc Team ",
-   "days": 6,
+   "days": 7,
+   "pic": true
+  },
+  {
+   "id": "gjSVRd6AFNw",
+   "title": "Poultry Farm Business: Big Income or Big Loss? (Full Breakdown) #shorts",
+   "views": 120479,
+   "subs": 6730,
+   "ch": "Anidoc Team ",
+   "days": 9,
    "pic": true
   }
  ],
@@ -104,34 +118,38 @@
   [
    "2026-12-22",
    37
+  ],
+  [
+   "2026-12-23",
+   38
   ]
  ],
  "subs": 19,
- "views": 37,
- "count": 3,
+ "views": 38,
+ "count": 4,
  "yt": "How do they profit",
  "id": "UCVpRIQY8NPxzhnu3FbtvNbA",
  "dviews": null,
  "dsubs": null,
  "next": [
   {
-   "day": "Wed 23 Dec",
+   "day": "Thu 24 Dec",
    "time": "09:00",
-   "title": "Who Makes $1 Million the FASTEST?",
-   "why": "Race format. Similar races got over 1M views on small channels."
+   "title": "Your Glasses, the Shop and the Insurance: Same Owner",
+   "why": "Same idea as your best Short, Same Medicine."
   },
   {
-   "day": "Wed 23 Dec",
+   "day": "Thu 24 Dec",
    "time": "15:00",
-   "title": "Why Is Cinema Popcorn So Expensive?",
-   "why": "A new topic, away from Costco, which gets no views here."
+   "title": "You Spend $100. Apple Keeps $27. Costco Keeps...?",
+   "why": "Answers the question that ends today's $1 Million Short."
   },
   {
-   "day": "Wed 23 Dec",
+   "day": "Thu 24 Dec",
    "time": "21:00",
-   "title": "Your Printer Was Cheap for a Reason",
-   "why": "A hidden cost story, like Same Medicine, Two Prices."
+   "title": "Toyota Sells More in 5 Hours Than Rolls-Royce in a YEAR",
+   "why": "A rival's Rolls-Royce Short got 66K views. New angle."
   }
  ],
- "at": "2026-12-22T23:35+00:00"
+ "at": "2026-12-23T08:20+00:00"
 }

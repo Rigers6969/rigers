@@ -8,7 +8,7 @@ queue.json: {"mode": "off" | "test" | "on", "videos": [{"channel": "what-if-lab"
   off  = nothing happens
   test = the first due video of each channel is uploaded as PRIVATE with TEST in the title, nothing goes public
   on   = each video is uploaded privately with a publish time; YouTube makes it public at that minute
-"at" is Albania time. src needs a spec.py for longs_src/engine/explainer.py; long videos add "long": true.
+"at" is Albania time. src is a folder with spec.py: longs_src/* (explainer.py) or shorts_src/day* (engine.py, 3D scenes); long videos add "long": true.
 
 Login: the YOUTUBE_LOGIN secret (made by connect_autopost.ps1). It is never printed. A video whose title is already on the
 channel (public, private or scheduled) is never uploaded again, so running this twice is safe.
@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / "longs_src" / "engine"
+ENGINE3D = ROOT / "shorts_src" / "engine"
 TZ = ZoneInfo("Europe/Tirane")
 HOURS = 40          # how far ahead to upload
 LATE = 5            # a video this many hours late is still posted (publicly, right away); later than that it is skipped
@@ -44,7 +45,7 @@ def load_queue() -> tuple[str, list[dict]]:
     mode, out, seen, per_day = q["mode"], [], set(), {}
     if mode not in ("off", "test", "on"):
         raise SystemExit(f"mode must be off, test or on, not {mode!r}")
-    sys.path.insert(0, str(ENGINE))
+    sys.path[:0] = [str(ENGINE), str(ENGINE3D)]
     for it in q["videos"]:
         src = (ROOT / it["src"]).resolve()
         if it["channel"] not in CHANNELS or ROOT not in src.parents or not (src / "spec.py").exists():
@@ -97,7 +98,11 @@ def titles(yt, playlist: str) -> set[str]:
 
 def render(v: dict) -> Path:
     cmd = [sys.executable, "explainer.py", str(v["src"])] + ([] if v["long"] else ["--vertical"])
-    p = subprocess.run(cmd, cwd=ENGINE, capture_output=True, text=True, timeout=3 * 3600)
+    if v["src"].parent.name == "shorts_src":
+        cmd = [sys.executable, "engine.py", str(v["src"])]
+    p = subprocess.run(cmd, cwd=ENGINE3D if "engine.py" in cmd else ENGINE, capture_output=True, text=True, timeout=3 * 3600)
+    if p.returncode and "engine.py" in cmd:      # the online voice may refuse a cloud machine: use the free local one
+        p = subprocess.run(cmd, cwd=ENGINE3D, capture_output=True, text=True, timeout=3 * 3600, env={**os.environ, "SHORTS_VOICE": "kokoro"})
     f = ROOT / "content" / v["slug"] / "final.mp4"
     if p.returncode or not f.exists() or f.stat().st_size < 300_000:
         raise RuntimeError("the video could not be made: " + (p.stderr or p.stdout).strip()[-400:])

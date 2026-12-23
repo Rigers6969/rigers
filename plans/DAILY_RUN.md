@@ -165,3 +165,11 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   Title check: 43 channels used the hot dog title in the last month. YouTube allows only about 100 searches a day (resets 9:00 Albania time);
   the bot uses 6. Keep title checks to about 20 searches a day. Dec 22's HTP videos (million, popcorn, printer) were NOT posted on Dec 22:
   told the owner to post those on Dec 23 instead of hot dog / one credit card / McDonald's.
+- Dec 23 morning: all three 9:00 autopilot Shorts went public on time. Numbers: WIL Drop a Ball x13.6 (637 views in 1 h), Jump x2.3, Weigh x1.7;
+  HTP Same Medicine x3.9 (36 views), both Costco Shorts flops; FL Irish Giant x5.6 (553), Scalpel flop (1). "Drop a Ball" went out at 8:00, not 15:00
+  (time changed in Studio, not by the robot). autopost/post.py now also makes `shorts_src/dayNN` videos.
+  Made for Dec 24: WIL Earth spins faster 9:00 (scale format = our winners), Sleepwalker 15:00, Sun->black hole 21:00; HTP glasses same owner 9:00
+  (shape of Same Medicine), $100 who keeps the most 15:00 (sequel to the million race), Rolls-Royce vs Toyota 21:00 (rival 66K);
+  FL Laennec 9:00 (rival 28K/223 subs), Alexis St. Martin 15:00 (theme of Irish Giant + rival 66K/230), Vivien Thomas 21:00 (rivals 690K, 322K).
+  Title check found these titles used by 12-24 channels this month, so avoid the plain wording: How Old on Every Planet, Earth Spun 17x Faster,
+  $20 Shrimp / Red Lobster, Man With a Hole in His Stomach, Why the Stethoscope Was Invented.

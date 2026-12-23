@@ -8,3 +8,4 @@ pillow
 edge-tts==7.4.2
 google-api-python-client
 google-auth
+moderngl==5.13.0
