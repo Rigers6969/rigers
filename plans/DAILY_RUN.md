@@ -35,11 +35,10 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
      When there is one, fix the exact second where people leave.
    - If the bot can't read YouTube, say so in the final message and use the last `plans/analytics/latest.txt`.
    - Write tomorrow's posts into `plans/analytics/next.json` (per channel: day, time, title, why), then run the bot again if you changed
-     it after the first run, and refresh the owner's 3 private dashboards, one per channel. For each: claude-artifacts `get_artifact`
-     with the slug for the live version, then `publish_files` with slug + base_version and that channel's `data.json` and `pics.json`
-     from `plans/analytics/dashboard/<folder>/`. The page itself stays (source: `dashboard/app.html`, copied into each folder's index.html).
-     what-if-lab = 878b6655-104b-4319-869e-0e87a8a556b3, how-they-profit = 8ca93839-2e86-4049-bc9d-77a2a13822cd,
-     forgotten-lab = ebf9342b-1238-4211-8745-0dc35dd0184d.
+     it after the first run, and refresh the owner's ONE private dashboard (all 3 channels, numbers kept separate; owner asked Dec 23):
+     claude-artifacts `get_artifact` for the live version, then `publish_files` with slug 5d5c7561-b1ff-4fb5-8c93-f26ecf4582ed, base_version,
+     and `<folder>/data.json` + `<folder>/pics.json` for what-if-lab, how-they-profit and forgotten-lab from `plans/analytics/dashboard/`.
+     The page is `dashboard/index.html`. The 3 older one-channel pages are no longer refreshed.
    - Commit `plans/analytics/` every day: the bot compares with the days before.
    - Every Sunday, add a short scoreboard: subscribers and Shorts views per channel against 1,000 subs and 10M views in 90 days.
 3. **Make tomorrow's 9 Shorts**, 4K. **Use the cheap template path wherever you can** (the owner is on

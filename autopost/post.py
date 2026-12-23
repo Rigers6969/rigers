@@ -100,7 +100,7 @@ def render(v: dict) -> Path:
     p = subprocess.run(cmd, cwd=ENGINE, capture_output=True, text=True, timeout=3 * 3600)
     f = ROOT / "content" / v["slug"] / "final.mp4"
     if p.returncode or not f.exists() or f.stat().st_size < 300_000:
-        raise RuntimeError("the video could not be made: " + (p.stderr or p.stdout)[-600:])
+        raise RuntimeError("the video could not be made: " + (p.stderr or p.stdout).strip()[-400:])
     info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
                                                "-of", "json", str(f)]))
     kinds, secs = {s["codec_type"] for s in info["streams"]}, float(info["format"]["duration"])
@@ -172,7 +172,7 @@ def main() -> int:
                 have.add(norm(v["up"]["title"]))
                 print(f"{name}: {'PRIVATE TEST' if mode == 'test' else 'scheduled'} https://youtu.be/{vid}  {v['up']['title']}", flush=True)
             except Exception as exc:
-                print(f"{name}: FAILED {v['up']['title']} ({type(exc).__name__}: {str(exc)[:500]})", flush=True); bad += 1
+                print(f"{name}: FAILED {v['up']['title']} ({type(exc).__name__}: {str(exc)[:900]})", flush=True); bad += 1
     return 1 if bad else 0
 
 

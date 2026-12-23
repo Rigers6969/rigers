@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent / "plans" / "analytics"
 CFG, HIST, OUT = HERE / "channels.json", HERE / "history.json", HERE / "latest.txt"
 API = "https://youtube.googleapis.com/youtube/v3/"
 NOW = dt.datetime.now(dt.timezone.utc)
-DASH = HERE / "dashboard"      # one private page per channel, each with only its own data.json
+DASH = HERE / "dashboard"      # one private page; each channel has its own data.json, shown separately
 PAGES = {"What If Lab": "what-if-lab", "How They Profit": "how-they-profit", "The Forgotten Lab": "forgotten-lab"}
 DATA: dict = {"at": "", "channels": []}
 
