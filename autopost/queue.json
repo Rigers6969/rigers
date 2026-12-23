@@ -1,8 +1,14 @@
 {
- "mode": "test",
+ "mode": "on",
  "videos": [
+  {"channel": "what-if-lab", "at": "2026-12-23T09:00", "src": "longs_src/shorts_wil19_gravity"},
   {"channel": "what-if-lab", "at": "2026-12-23T15:00", "src": "longs_src/shorts_wil18_drop"},
+  {"channel": "how-they-profit", "at": "2026-12-23T09:00", "src": "longs_src/shorts_htp07_million"},
+  {"channel": "how-they-profit", "at": "2026-12-23T15:00", "src": "longs_src/shorts_htp08_popcorn"},
   {"channel": "how-they-profit", "at": "2026-12-23T21:00", "src": "longs_src/shorts_htp09_printer"},
+  {"channel": "forgotten-lab", "at": "2026-12-23T09:00", "src": "longs_src/shorts_fl04_rule"},
+  {"channel": "forgotten-lab", "at": "2026-12-23T15:00", "src": "longs_src/shorts_fl05_snow"},
+  {"channel": "forgotten-lab", "at": "2026-12-23T18:00", "src": "longs_src/fl01_semmelweis", "long": true},
   {"channel": "forgotten-lab", "at": "2026-12-23T21:00", "src": "longs_src/shorts_fl06_alice_ball"}
  ]
 }

@@ -106,6 +106,10 @@ def render(v: dict) -> Path:
     kinds, secs = {s["codec_type"] for s in info["streams"]}, float(info["format"]["duration"])
     if kinds != {"video", "audio"} or not (120 < secs < 3600 if v["long"] else 8 < secs < 175):
         raise RuntimeError(f"the finished video looks wrong ({kinds}, {secs:.0f} s), so it was not uploaded")
+    meta = json.loads(f.with_name("metadata.json").read_text(encoding="utf-8"))
+    ch = meta.get("chapters", [])
+    if v["long"] and len(ch) > 2 and ch[0] not in v["up"]["description"]:
+        v["up"] = {**v["up"], "description": v["up"]["description"] + "\n\nChapters:\n" + "\n".join(ch)}
     return f
 
 
@@ -128,6 +132,11 @@ def upload(yt, v: dict, f: Path, mode: str) -> str:
     r = None
     while r is None:
         _, r = req.next_chunk(num_retries=5)
+    if v["long"]:
+        try:
+            yt.thumbnails().set(videoId=r["id"], media_body=MediaFileUpload(str(f.with_name("thumbnail.jpg")))).execute()
+        except Exception as exc:
+            print(f"{v['channel']}: posted, but the thumbnail was refused ({str(exc)[:160]})")
     return r["id"]
 
 

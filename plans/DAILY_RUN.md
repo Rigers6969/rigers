@@ -71,6 +71,7 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
    (rules in `autopost/post.py`). Every video for tomorrow gets a line there (channel, Albania time, spec folder, `"long": true` for long ones);
    drop lines older than 2 days, run `python autopost/post.py check`, and push to `claude/sweet-dijkstra-lyzrb5`: the push starts it.
    Then read the result: `gh api repos/rigers6969/rigers/actions/runs?per_page=1` and, if it failed, that run's jobs and logs.
+   **ON since Dec 23, the owner said "turn autopilot now".** Tell the owner each day what was scheduled and what they must post themselves.
    `mode`: "test" = private copies, "on" = real scheduling. Only `longs_src` specs work there; `shorts_src/dayNN` videos are still sent by hand.
    While the mode is not "on", the owner posts by hand and still gets the files. Never list a video the owner has already posted.
 7. Commit the specs (not the mp4s, `content/` is not in git) and push to `claude/dreamy-einstein-imeyk4`
