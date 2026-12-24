@@ -406,7 +406,7 @@ def draw_hud(d, spec, hud, T, a=1.0):
     """hud: dict(label, value, color=, bar=0..1, sub=)."""
     A = int(255 * a)
     # sim label with a blinking red "recording" dot
-    lab = f"SIM {spec.NUM:03d}  ·  {spec.HUD}"
+    lab = getattr(spec, "HUD_LABEL", None) or f"SIM {spec.NUM:03d}  ·  {spec.HUD}"
     f = font(FONT_LAB, 27)
     wlab = spaced(d, (W / 2 + 16, 178), lab, f, (255, 255, 255, int(A * .78)), spacing=4)
     if int(T * 2) % 2 == 0:
