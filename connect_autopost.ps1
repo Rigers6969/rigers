@@ -58,12 +58,11 @@ function Connect-Autopost {
     if ($LASTEXITCODE -ne 0) { Write-Host "No channel is connected yet. Paste the code again to retry." -ForegroundColor Yellow; return }
 
     Set-Clipboard -Value (Get-Content -LiteralPath (Join-Path $dir "autopost_login.json") -Raw)
-    Start-Process "https://github.com/Rigers6969/rigers/settings/secrets/actions/new"
+    Start-Process "https://github.com/Rigers6969/rigers/settings/secrets/actions/YOUTUBE_LOGIN"
     Write-Host ""
     Write-Host "Last step, on the GitHub page that just opened:" -ForegroundColor Green
-    Write-Host "  Name:    YOUTUBE_LOGIN"
-    Write-Host "  Secret:  click in the big box and press Ctrl+V"
-    Write-Host "  Then press 'Add secret'."
+      Write-Host "  Click in the big Value box and press Ctrl+V"
+    Write-Host "  Then press the green button (Update secret)."
     Write-Host "Paste it ONLY there. Never in a chat, not even to Claude." -ForegroundColor Yellow
     Read-Host "Press Enter when it is saved" | Out-Null
     Set-Clipboard -Value " "
