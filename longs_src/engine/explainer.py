@@ -407,56 +407,227 @@ def _cine_img(path_str, spec):
     return _CINE[key]
 
 
+def _draw_vfx(c, fx_list, s, T):
+    """Real 30fps procedural foreground VFX overlays for 2.5D motion-comic animation."""
+    if not fx_list:
+        return
+    if isinstance(fx_list, str):
+        fx_list = [fx_list]
+    import random as _rnd
+
+    for fx in fx_list:
+        if fx == "light_sweep":
+            # Sweeping diagonal volumetric spotlight beam
+            sx = VW * (0.15 + 0.70 * (0.5 + 0.5 * math.sin(T * 1.15 + s.i)))
+            p = skia.Path()
+            p.moveTo(sx - 180, -40); p.lineTo(sx + 140, -40)
+            p.lineTo(sx + 460, VH + 40); p.lineTo(sx - 60, VH + 40); p.close()
+            g = skia.GradientShader.MakeLinear(
+                [(sx, 0), (sx + 160, VH)],
+                [D.C("#FFE8A3", 0.22), D.C("#FFE8A3", 0.06), D.C("#FFE8A3", 0.0)],
+            )
+            c.drawPath(p, skia.Paint(Shader=g, AntiAlias=True))
+
+        elif fx == "coins":
+            # Spinning, glinting 3D-shaded gold coins tumbling across the frame
+            r = _rnd.Random(101 + s.i * 17)
+            for i in range(22):
+                x0 = r.uniform(40, VW - 40)
+                y0 = r.uniform(-VH, VH)
+                spd = r.uniform(260, 540)
+                rad = r.uniform(14, 30)
+                ph = r.uniform(0, 6.28)
+                spin = r.uniform(4.5, 9.5)
+                x = (x0 + 55 * math.sin(T * 1.8 + ph)) % (VW + 80) - 40
+                y = (y0 + T * spd) % (VH + 160) - 80
+                flip = max(0.18, abs(math.cos(T * spin + ph)))
+                alpha = 0.78 if rad > 20 else 0.52
+                c.save()
+                c.translate(x, y)
+                c.rotate(math.sin(T * 2.4 + ph) * 28)
+                c.scale(flip, 1.0)
+                c.drawCircle(0, 0, rad, D.paint("#B87B14", alpha))
+                c.drawCircle(0, 0, rad * 0.84, D.paint("#FFD447", alpha))
+                c.drawCircle(-rad * 0.22, -rad * 0.22, rad * 0.28, D.paint("#FFF6C4", alpha * 0.85))
+                c.restore()
+
+        elif fx == "money_rain":
+            # Fluttering green banknotes drifting down
+            r = _rnd.Random(303 + s.i * 13)
+            for i in range(16):
+                x0 = r.uniform(40, VW - 40)
+                y0 = r.uniform(-VH, VH)
+                spd = r.uniform(180, 360)
+                ph = r.uniform(0, 6.28)
+                x = (x0 + 85 * math.sin(T * 2.1 + ph)) % (VW + 120) - 60
+                y = (y0 + T * spd) % (VH + 140) - 70
+                c.save()
+                c.translate(x, y)
+                c.rotate(math.sin(T * 3.0 + ph) * 35)
+                c.scale(1.0, max(0.25, abs(math.cos(T * 4.2 + ph))))
+                D.rrect(c, -34, -17, 68, 34, 4, "#2E8B57", 0.78)
+                D.rrect(c, -28, -11, 56, 22, 2, "#8AE6A8", 0.65, 2)
+                D.circle(c, 0, 0, 7, "#1B5E3A", 0.75)
+                c.restore()
+
+        elif fx == "steam":
+            # Soft curling translucent steam wisps rising
+            r = _rnd.Random(404 + s.i * 11)
+            for i in range(9):
+                bx = VW * r.uniform(0.18, 0.55)
+                ph = r.uniform(0, 6.28)
+                life = (T * 0.42 + i / 9.0) % 1.0
+                y = VH * 0.68 - life * 520
+                x = bx + 38 * math.sin(life * 5.0 + ph)
+                rad = 26 + 52 * life
+                a = 0.22 * math.sin(life * math.pi)
+                g = skia.GradientShader.MakeRadial((x, y), rad, [D.C("#FFFFFF", a), D.C("#FFFFFF", 0.0)])
+                c.drawCircle(x, y, rad, skia.Paint(Shader=g, AntiAlias=True))
+
+        elif fx in ("fire", "rocket_fire"):
+            # Roaring animated orange-gold embers & flickering heat glow rising from bottom
+            fl = 0.82 + 0.18 * math.sin(T * 29.0)
+            g = skia.GradientShader.MakeRadial(
+                (VW / 2, VH * 0.96), 640,
+                [D.C("#FF8A1F", 0.42 * fl), D.C("#FF3B1F", 0.16 * fl), D.C("#000000", 0.0)],
+            )
+            c.drawRect(skia.Rect.MakeWH(VW, VH), skia.Paint(Shader=g))
+            r = _rnd.Random(505 + s.i * 19)
+            for i in range(42):
+                life = (T * r.uniform(0.55, 1.35) + r.random()) % 1.0
+                x = VW * 0.5 + r.uniform(-420, 420) * (0.35 + 0.85 * life) + 28 * math.sin(T * 8 + i)
+                y = VH * (1.02 - 0.92 * life)
+                rad = r.uniform(3.5, 11.0) * (1.0 - 0.5 * life)
+                col = "#FFF3A8" if life < 0.25 else ("#FFA62B" if life < 0.65 else "#FF4B2B")
+                a = (1.0 - life) * 0.92
+                D.circle(c, x, y, rad * 2.2, col, a * 0.25)
+                D.circle(c, x, y, rad, col, a)
+
+        elif fx in ("sparkles", "gold_dust"):
+            # Floating warm bokeh & twinkling sparkles
+            r = _rnd.Random(606 + s.i * 23)
+            for i in range(34):
+                x = (r.random() * VW + T * r.uniform(-22, 26)) % VW
+                y = (r.random() * VH - T * r.uniform(18, 55)) % VH
+                rad = r.uniform(2.5, 9.5)
+                tw = 0.22 + 0.45 * (0.5 + 0.5 * math.sin(T * r.uniform(2.5, 6.0) + i))
+                col = "#FFE88A" if i % 3 else "#FFFFFF"
+                g = skia.GradientShader.MakeRadial((x, y), rad * 2.4, [D.C(col, tw), D.C(col, 0.0)])
+                c.drawCircle(x, y, rad * 2.4, skia.Paint(Shader=g, AntiAlias=True))
+
+        elif fx == "speed_lines":
+            # Comic/anime radial action speed lines pulsing around the frame edges
+            pulse = 0.35 + 0.45 * (0.5 + 0.5 * math.sin(T * 18.0))
+            cx, cy = VW / 2, VH * 0.46
+            for i in range(36):
+                ang = (i / 36.0) * math.tau + 0.03 * math.sin(T * 12 + i)
+                r0 = 470 + 80 * ((i * 7) % 3) + 25 * math.sin(T * 22 + i)
+                r1 = 1180
+                D.line(
+                    c,
+                    cx + math.cos(ang) * r0, cy + math.sin(ang) * r0,
+                    cx + math.cos(ang) * r1, cy + math.sin(ang) * r1,
+                    "#FFE8A3", 3.5 if i % 2 else 2.0, 0.16 * pulse,
+                )
+
+
 def draw_cinematic(c, s, T, spec):
-    """Full-bleed 1080x1920 cinematic 3D/Pixar keyframe with smooth Ken Burns camera motion & impact FX."""
+    """Full-bleed 1080x1920 2.5D animated keyframe: whip-cuts, parallax depth, camera breathing, & live VFX."""
     p = s.p
     im = _cine_img(p["image"], spec)
     u = D.clamp(s.t / max(s.dur, 0.1))
     motion = p.get("motion", "zoom_in")
-    base_zoom = p.get("zoom", 1.12)
+    base_zoom = p.get("zoom", 1.15)
     pan_x, pan_y = 0.0, 0.0
     if motion == "zoom_in":
-        z_mul = 1.0 + 0.11 * u
+        z_mul = 1.0 + 0.14 * u
     elif motion == "zoom_out":
-        z_mul = 1.12 - 0.10 * u
+        z_mul = 1.15 - 0.12 * u
     elif motion == "pan_left":
-        z_mul = 1.14
-        pan_x = (0.5 - u) * 0.09
+        z_mul = 1.16
+        pan_x = (0.5 - u) * 0.11
     elif motion == "pan_right":
-        z_mul = 1.14
-        pan_x = (u - 0.5) * 0.09
+        z_mul = 1.16
+        pan_x = (u - 0.5) * 0.11
     elif motion == "tilt_up":
-        z_mul = 1.14
-        pan_y = (0.5 - u) * 0.08
+        z_mul = 1.16
+        pan_y = (0.5 - u) * 0.10
     else:
-        z_mul = 1.05 + 0.05 * math.sin(u * math.pi)
+        z_mul = 1.06 + 0.06 * math.sin(u * math.pi)
 
-    # Subtle handheld micro-drift + optional impact shake
-    shake_x = 3.0 * math.sin(T * 1.9)
-    shake_y = 2.5 * math.cos(T * 1.4)
+    # Elastic whip-zoom / whip-pan entrance transition (first 0.24s)
+    trans = p.get("transition", "whip_zoom")
+    whip_k = 1.0 - D.ease_out(D.clamp(s.t / 0.24))
+    whip_z = 1.0
+    whip_dx, whip_dy = 0.0, 0.0
+    if s.t < 0.24:
+        if trans == "whip_zoom":
+            whip_z = 1.0 + 0.22 * whip_k
+        elif trans == "whip_left":
+            whip_dx = 260.0 * whip_k
+            whip_z = 1.0 + 0.08 * whip_k
+        elif trans == "whip_right":
+            whip_dx = -260.0 * whip_k
+            whip_z = 1.0 + 0.08 * whip_k
+
+    # Beat-synced subtle punch-in on each spoken sentence
+    beat_z = 1.0
+    for a0, _a1 in s.line_spans:
+        dt_b = s.t - a0
+        if 0.0 <= dt_b < 0.22:
+            beat_z = max(beat_z, 1.0 + 0.032 * math.sin((dt_b / 0.22) * math.pi))
+
+    # Handheld 2.5D breathing + gentle camera tilt + impact shake
+    roll_deg = 0.9 * math.sin(T * 1.35 + s.i)
+    shake_x = 5.0 * math.sin(T * 2.1) + whip_dx
+    shake_y = 4.5 * math.cos(T * 1.6) + whip_dy
     if p.get("impact_at") is not None:
         dt_imp = s.t - s.at(p["impact_at"])
-        if 0.0 <= dt_imp < 0.35:
-            amp = 18.0 * math.exp(-dt_imp * 12.0)
-            shake_x += amp * math.sin(dt_imp * 95.0)
-            shake_y += amp * math.cos(dt_imp * 77.0)
+        if 0.0 <= dt_imp < 0.38:
+            amp = 24.0 * math.exp(-dt_imp * 11.0)
+            shake_x += amp * math.sin(dt_imp * 105.0)
+            shake_y += amp * math.cos(dt_imp * 83.0)
+            roll_deg += 2.2 * math.exp(-dt_imp * 11.0) * math.sin(dt_imp * 75.0)
 
-    z = max(VW / im.width(), VH / im.height()) * base_zoom * z_mul
+    z = max(VW / im.width(), VH / im.height()) * base_zoom * z_mul * whip_z * beat_z
     fx, fy = p.get("focus", (0.5, 0.5))
-    fx = D.clamp(fx + pan_x, 0.15, 0.85)
-    fy = D.clamp(fy + pan_y, 0.15, 0.85)
+    fx = D.clamp(fx + pan_x, 0.14, 0.86)
+    fy = D.clamp(fy + pan_y, 0.14, 0.86)
     w, h = im.width() * z, im.height() * z
     x = min(0.0, max(VW - w, VW / 2 - w * fx)) + shake_x
     y = min(0.0, max(VH - h, VH / 2 - h * fy)) + shake_y
+
+    # Layer 1: Background base with 2.5D camera roll
+    c.save()
+    c.translate(VW / 2, VH / 2); c.rotate(roll_deg); c.translate(-VW / 2, -VH / 2)
     c.drawImageRect(im, skia.Rect.MakeXYWH(x, y, w, h), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
 
+    # Layer 2: 2.5D center-subject depth parallax pop (subtle faster-moving center plane)
+    if p.get("parallax", True):
+        pz = 1.0 + 0.055 * u
+        pw, ph = w * pz, h * pz
+        px = x - (pw - w) * 0.5 - pan_x * 45.0
+        py = y - (ph - h) * 0.5 - 12.0 * math.sin(T * 1.7)
+        c.save()
+        clip_r = skia.Path()
+        clip_r.addOval(skia.Rect.MakeXYWH(VW * 0.10, VH * 0.14, VW * 0.80, VH * 0.72))
+        c.clipPath(clip_r, True)
+        p_paint = skia.Paint()
+        p_paint.setAlphaf(0.32)
+        c.drawImageRect(im, skia.Rect.MakeXYWH(px, py, pw, ph), skia.SamplingOptions(skia.FilterMode.kLinear), p_paint)
+        c.restore()
+    c.restore()
+
+    # Layer 3: Live 30fps procedural foreground VFX (coins, steam, rocket fire, light sweep, speed lines)
+    _draw_vfx(c, p.get("fx"), s, T)
+
     # Subtle cinematic top & bottom readability gradient (keeps middle 65% crystal clear)
-    for y0, y1, a0, a1 in ((0, 420, 0.52, 0.0), (1260, VH, 0.0, 0.78)):
+    for y0, y1, a0, a1 in ((0, 380, 0.45, 0.0), (1240, VH, 0.0, 0.76)):
         g = skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [D.C("#04060A", a0), D.C("#04060A", a1)])
         c.drawRect(skia.Rect.MakeLTRB(0, y0, VW, y1), skia.Paint(Shader=g))
 
     # Soft vignette
-    vg = skia.GradientShader.MakeRadial((VW / 2, VH / 2), VH * 0.68, [D.C("#000000", 0.0), D.C("#000000", 0.34)])
+    vg = skia.GradientShader.MakeRadial((VW / 2, VH / 2), VH * 0.68, [D.C("#000000", 0.0), D.C("#000000", 0.32)])
     c.drawRect(skia.Rect.MakeWH(VW, VH), skia.Paint(Shader=vg))
 
     # Optional floating kinetic stat / year callout (no boxy template bar!)
@@ -473,8 +644,8 @@ def draw_cinematic(c, s, T, spec):
             c.restore()
 
     # Crisp cinematic cut flash / entrance polish
-    if s.t < 0.14:
-        flash = 0.28 * (1.0 - s.t / 0.14)
+    if s.t < 0.12:
+        flash = 0.26 * (1.0 - s.t / 0.12)
         c.drawRect(skia.Rect.MakeWH(VW, VH), D.paint("#FFF6E5" if p.get("warm_cut") else "#FFFFFF", flash))
 
 
