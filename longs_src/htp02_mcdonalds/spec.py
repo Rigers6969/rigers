@@ -16,8 +16,8 @@ from draw import RED, BLUE, GREEN, GOLD, ORANGE, INK, MUTED, WHITE
 from templates import TEMPLATES, fg, pop_scale
 
 SLUG = "how-they-profit-002-mcdonalds"
-TITLE = "McDonald's Isn't a Burger Company (It's a Landlord)"
-CHANNEL = "HOW THEY PROFIT"
+TITLE = "How McDonald's Collects $10.4 Billion in Rent Every Year"
+CHANNEL = "HOW DO THEY PROFIT"
 VOICE, RATE, PITCH = "en-GB-RyanNeural", "+2%", "+0Hz"
 BPM = 96
 
@@ -538,7 +538,7 @@ def thumbnail(c):
 
 
 UPLOAD = {
-    "title": "McDonald's Isn't a Burger Company (It's a Landlord)",
+    "title": "How McDonald's Collects $10.4 Billion in Rent Every Year",
     "description": (
         "McDonald's collected about $10.4 billion in rent from its franchisees in 2025 - more than all the food sold in "
         "its own restaurants. Here's how a 1950s real estate idea turned a burger chain into a landlord "

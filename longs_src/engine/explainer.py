@@ -44,6 +44,21 @@ import templates_vert as TV
 TEMPLATES.update({k: TV.probe for k in TV.KINDS})   # full-screen vertical scenes
 TEMPLATES["footage"] = lambda c, S: None   # real footage; drawn by draw_footage in --vertical mode
 
+
+def _probe_cinematic(c, S):
+    p = S.p
+    if S.i > 0:
+        S.k(0.0, 0.25, D.ease_out, p.get("sfx", "whoosh"))
+    elif p.get("sfx"):
+        S.k(0.05, 0.25, D.ease_out, p["sfx"])
+    if p.get("callout"):
+        S.k(S.at(p.get("callout_at", 0.35)), 0.35, D.ease_out, p.get("callout_sfx", "stamp"))
+    if p.get("impact_at") is not None:
+        S.k(S.at(p["impact_at"]), 0.35, D.ease_out, p.get("impact_sfx", "boom"))
+
+
+TEMPLATES["cinematic"] = _probe_cinematic  # full-bleed 1080x1920 30fps keyframe motion scene
+
 W, H, FPS = D.W, D.H, 30
 SR = A.SR
 APP = HERE.parents[1]
@@ -103,6 +118,9 @@ def voice_line(s, voice, rate, pitch):
                 break
             except Exception as exc:  # noqa: BLE001
                 if attempt == 4:
+                    if kokoro_voice.available():
+                        say(f"  edge-tts failed ({exc}); falling back to local kokoro:am_michael")
+                        return kokoro_voice.line(s, "am_michael", 1.05, SR, CACHE)
                     raise
                 say(f"  voice retry ({exc})")
     wb = json.loads(js.read_text())
@@ -228,7 +246,10 @@ def build(spec):
     done = 0
     for s in scenes:
         s.start = T
-        t = s.p.get("lead", 0.25)
+        default_lead = 0.12 if VERT else 0.25
+        default_gap = 0.14 if VERT else 0.28
+        default_hold = 0.16 if VERT else 0.25
+        t = s.p.get("lead", default_lead)
         for ln in s.lines:
             a, words = voice_line(ln, voice, rate, pitch)
             done += 1
@@ -238,9 +259,9 @@ def build(spec):
             for w in words:
                 s.words.append({"text": w["text"], "start": t + w["start"], "end": t + w["end"]})
             s.line_spans.append((t, t + len(a) / SR))
-            t += len(a) / SR + s.p.get("gap", 0.28)
-        t += s.p.get("hold", 0.25)
-        s.dur = max(t, s.p.get("min", 1.5))
+            t += len(a) / SR + s.p.get("gap", default_gap)
+        t += s.p.get("hold", default_hold)
+        s.dur = max(t, s.p.get("min", 1.2 if VERT else 1.5))
         T += s.dur
         if s.kind == "chapter":
             chap = f"{s.p.get('label', 'PART ' + str(s.p['num']))} · {s.p['title']}"
@@ -252,7 +273,8 @@ def build(spec):
         for t0, kind in s.events:
             last = max(last, kind[1] if isinstance(kind, tuple) else t0)
         if s.kind not in ("endcard",):
-            s.dur = max(s.dur, last + s.p.get("after", 1.5))
+            default_after = 0.45 if VERT else 1.5
+            s.dur = max(s.dur, last + s.p.get("after", default_after))
         s.start = T
         T += s.dur
     probe_events(scenes, spec)
@@ -369,8 +391,102 @@ def draw_footage(c, s, spec):
         c.drawRect(skia.Rect.MakeWH(VW, VH), D.paint("#FFFFFF", 0.35 * (1 - s.t / 0.12)))
 
 
+_CINE = {}
+
+
+def _cine_img(path_str, spec):
+    p = Path(path_str)
+    if not p.is_absolute():
+        base = Path(spec.__file__).resolve().parent
+        p = (base / p).resolve()
+    key = str(p)
+    if key not in _CINE:
+        from PIL import Image as _PI
+        arr = np.asarray(_PI.open(p).convert("RGBA"))
+        _CINE[key] = skia.Image.fromarray(arr, colorType=skia.ColorType.kRGBA_8888_ColorType)
+    return _CINE[key]
+
+
+def draw_cinematic(c, s, T, spec):
+    """Full-bleed 1080x1920 cinematic 3D/Pixar keyframe with smooth Ken Burns camera motion & impact FX."""
+    p = s.p
+    im = _cine_img(p["image"], spec)
+    u = D.clamp(s.t / max(s.dur, 0.1))
+    motion = p.get("motion", "zoom_in")
+    base_zoom = p.get("zoom", 1.12)
+    pan_x, pan_y = 0.0, 0.0
+    if motion == "zoom_in":
+        z_mul = 1.0 + 0.11 * u
+    elif motion == "zoom_out":
+        z_mul = 1.12 - 0.10 * u
+    elif motion == "pan_left":
+        z_mul = 1.14
+        pan_x = (0.5 - u) * 0.09
+    elif motion == "pan_right":
+        z_mul = 1.14
+        pan_x = (u - 0.5) * 0.09
+    elif motion == "tilt_up":
+        z_mul = 1.14
+        pan_y = (0.5 - u) * 0.08
+    else:
+        z_mul = 1.05 + 0.05 * math.sin(u * math.pi)
+
+    # Subtle handheld micro-drift + optional impact shake
+    shake_x = 3.0 * math.sin(T * 1.9)
+    shake_y = 2.5 * math.cos(T * 1.4)
+    if p.get("impact_at") is not None:
+        dt_imp = s.t - s.at(p["impact_at"])
+        if 0.0 <= dt_imp < 0.35:
+            amp = 18.0 * math.exp(-dt_imp * 12.0)
+            shake_x += amp * math.sin(dt_imp * 95.0)
+            shake_y += amp * math.cos(dt_imp * 77.0)
+
+    z = max(VW / im.width(), VH / im.height()) * base_zoom * z_mul
+    fx, fy = p.get("focus", (0.5, 0.5))
+    fx = D.clamp(fx + pan_x, 0.15, 0.85)
+    fy = D.clamp(fy + pan_y, 0.15, 0.85)
+    w, h = im.width() * z, im.height() * z
+    x = min(0.0, max(VW - w, VW / 2 - w * fx)) + shake_x
+    y = min(0.0, max(VH - h, VH / 2 - h * fy)) + shake_y
+    c.drawImageRect(im, skia.Rect.MakeXYWH(x, y, w, h), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
+
+    # Subtle cinematic top & bottom readability gradient (keeps middle 65% crystal clear)
+    for y0, y1, a0, a1 in ((0, 420, 0.52, 0.0), (1260, VH, 0.0, 0.78)):
+        g = skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [D.C("#04060A", a0), D.C("#04060A", a1)])
+        c.drawRect(skia.Rect.MakeLTRB(0, y0, VW, y1), skia.Paint(Shader=g))
+
+    # Soft vignette
+    vg = skia.GradientShader.MakeRadial((VW / 2, VH / 2), VH * 0.68, [D.C("#000000", 0.0), D.C("#000000", 0.34)])
+    c.drawRect(skia.Rect.MakeWH(VW, VH), skia.Paint(Shader=vg))
+
+    # Optional floating kinetic stat / year callout (no boxy template bar!)
+    if p.get("callout"):
+        ct0 = s.at(p.get("callout_at", 0.35))
+        ck = D.back(D.clamp((s.t - ct0) / 0.32))
+        if ck > 0:
+            cy = p.get("callout_y", 340)
+            c.save(); c.translate(VW / 2, cy); c.scale(ck, ck)
+            csz = min(116, 116 * 940 / max(1, D.text_w(p["callout"], "anton", 116)))
+            D.text(c, p["callout"], 0, 0, "anton", csz, p.get("callout_col", D.GOLD), shadow=12)
+            if p.get("callout_sub"):
+                D.text(c, p["callout_sub"], 0, 74, "black", 34, D.WHITE, 0.95, shadow=6, track=2)
+            c.restore()
+
+    # Crisp cinematic cut flash / entrance polish
+    if s.t < 0.14:
+        flash = 0.28 * (1.0 - s.t / 0.14)
+        c.drawRect(skia.Rect.MakeWH(VW, VH), D.paint("#FFF6E5" if p.get("warm_cut") else "#FFFFFF", flash))
+
+
 def draw_vertical(c, scenes, T, spec):
     s = scene_at(scenes, T)
+    if s.kind == "cinematic":
+        s.t = T - s.start
+        c.save(); c.scale(VS, VS)
+        draw_cinematic(c, s, T, spec)
+        _vert_text(c, scenes, T, spec, True, minimal=True)
+        c.restore()
+        return
     if s.kind == "footage" or s.kind in TV.KINDS:
         s.t = T - s.start
         c.save(); c.scale(VS, VS)
@@ -409,32 +525,55 @@ def draw_vertical(c, scenes, T, spec):
     c.restore()
 
 
-def _vert_text(c, scenes, T, spec, dark):
+def _vert_text(c, scenes, T, spec, dark, minimal=False):
     archive = getattr(spec, "THEME", "") == "archive"
     fgc = D.WHITE if dark else D.INK
-    # channel tag + hook title (stays on screen, like most viral Shorts)
-    mark = getattr(spec, "CHANNEL", "")
-    if mark:
-        D.pill(c, VW / 2, 205, mark, "black", 26, getattr(spec, "PILL", None) or (D.RED if not archive else "#8A2B1E"), D.WHITE, 1.0, pad=22, track=3)
-    hook = getattr(spec, "HOOK", None) or spec.TITLE
-    lines = D.wrap(hook.upper(), "anton", 92, 960)[:3]
-    y0 = 395 - (len(lines) - 1) * 52
-    for i, ln in enumerate(lines):
-        D.text(c, ln, VW / 2, y0 + i * 104, "anton", 92, fgc, 1.0, shadow=8)
-    # word-by-word captions under the card
+    total_dur = max(0.1, scenes[-1].start + scenes[-1].dur)
+
+    # Top progress bar (keeps forward momentum without cluttering artwork)
+    prog = D.clamp(T / total_dur)
+    bar_col = getattr(spec, "PILL", None) or (D.GOLD if (archive or minimal) else D.RED)
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, VW, 8), D.paint("#000000", 0.35))
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, VW * prog, 8), D.paint(bar_col, 0.95))
+
+    # Pop-in hook banner (in minimal/cinematic mode, fades out cleanly after 2.7s so artwork shines)
+    hook_alpha = 1.0
+    if minimal:
+        if T > 2.8:
+            hook_alpha = 0.0
+        elif T > 2.3:
+            hook_alpha = D.clamp(1.0 - (T - 2.3) / 0.5)
+    if hook_alpha > 0.01:
+        pop = D.back(D.clamp(T / 0.32))
+        c.save()
+        if not minimal:
+            mark = getattr(spec, "CHANNEL", "")
+            if mark:
+                D.pill(c, VW / 2, 205, mark, "black", 26, getattr(spec, "PILL", None) or (D.RED if not archive else "#8A2B1E"), D.WHITE, hook_alpha, pad=22, track=3)
+        hook = getattr(spec, "HOOK", None) or spec.TITLE
+        lines = D.wrap(hook.upper(), "anton", 82 if minimal else 92, 960)[:3]
+        cy = 245 if minimal else 395
+        y0 = cy - (len(lines) - 1) * (46 if minimal else 52)
+        c.translate(VW / 2, cy); c.scale(pop, pop); c.translate(-VW / 2, -cy)
+        for i, ln in enumerate(lines):
+            D.text(c, ln, VW / 2, y0 + i * (92 if minimal else 104), "anton", 82 if minimal else 92, fgc, hook_alpha, shadow=10)
+        c.restore()
+
+    # Clean minimal word-by-word captions
+    cap_y = 1495 if minimal else CAP_Y
     for ch in _vwords(scenes):
         if ch[0]["start"] - 0.02 <= T < (ch[-1]["end"] + 0.25):
             nxt = [x for x in _vwords(scenes) if x[0]["start"] > ch[0]["start"]]
             if nxt and T >= nxt[0][0]["start"] - 0.02:
                 continue
-            k = D.ease_out(min(1.0, (T - ch[0]["start"]) / 0.09))
-            size = 84
+            k = D.ease_out(min(1.0, (T - ch[0]["start"]) / 0.08))
+            size = 78 if minimal else 84
             words = [w["text"].upper().strip(",.;:") for w in ch]
             ws = [D.text_w(w, "black", size) for w in words]
             gap = size * 0.28
             tot = sum(ws) + gap * (len(ws) - 1)
-            sc = min(1.0, 1000 / tot) * (0.86 + 0.14 * k)
-            c.save(); c.translate(VW / 2, CAP_Y); c.scale(sc, sc)
+            sc = min(1.0, 960 / max(1.0, tot)) * (0.88 + 0.12 * k)
+            c.save(); c.translate(VW / 2, cap_y); c.scale(sc, sc)
             x = -tot / 2
             cur = max((i for i, w in enumerate(ch) if w["start"] - 0.02 <= T), default=0)
             for i, (w, wt, word) in enumerate(zip(ch, ws, words)):
@@ -443,6 +582,14 @@ def _vert_text(c, scenes, T, spec, dark):
                 x += wt + gap
             c.restore()
             break
+
+    # End CTA / loop pill in final 3.2s
+    cta = getattr(spec, "CTA", None)
+    if cta and T >= total_dur - 3.2:
+        kcta = D.back(D.clamp((T - (total_dur - 3.2)) / 0.35))
+        c.save(); c.translate(VW / 2, 1675); c.scale(kcta, kcta)
+        D.pill(c, 0, 0, cta.upper(), "black", 30, bar_col, D.INK if bar_col == D.GOLD else D.WHITE, 0.96, pad=26, track=2)
+        c.restore()
 
 
 def probe_events(scenes, spec):
@@ -462,9 +609,11 @@ _G = {}
 
 def _worker(folder, vertical):
     """Windows can't copy a running program (no fork), so each worker loads the video again; the voice comes from the cache."""
-    global VERT
+    global VERT, VS
     VERT = vertical
     spec = load_spec(Path(folder))
+    if getattr(spec, "NATIVE_1080", False):
+        VS = 1
     scenes, _ = build(spec)
     probe_events(scenes, spec)
     _G["scenes"], _G["spec"] = scenes, spec
@@ -566,11 +715,30 @@ def clang():
     return np.tanh((x + nz) * 1.4) * 0.7
 
 
+def shutter():
+    """Crisp mechanical camera/lab click foley."""
+    t = np.arange(A.n_(0.14)) / SR
+    click1 = A.bandpass(A.RNG.standard_normal(len(t)), 1400, 6500) * np.exp(-t * 90)
+    click2 = np.roll(click1, A.n_(0.045)) * 0.7
+    click2[: A.n_(0.045)] = 0
+    return (click1 + click2) * 0.65
+
+
+def glass_clink():
+    """Realistic petri-dish / glassware clink foley."""
+    t = np.arange(A.n_(0.55)) / SR
+    x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in
+            ((2840, 0.9, 14.0), (4190, 0.65, 18.0), (6320, 0.4, 24.0), (1920, 0.35, 11.0)))
+    imp = A.bandpass(A.RNG.standard_normal(len(t)), 2200, 8000) * np.exp(-t * 140) * 0.5
+    return (x + imp) * 0.35
+
+
 SFX = {
     "pop": (pop, 0.10), "tick2": (tick2, 0.10), "ding": (ding, 0.16), "stamp": (stamp, 0.40),
     "whoosh": (lambda: A.whoosh(0.45, True), 0.16), "swipe": (lambda: A.whoosh(0.32, True), 0.10),
     "boom": (lambda: A.boom(1.8, 52), 0.42), "riser": (lambda: A.riser(1.0), 0.20),
     "thud": (thud, 0.30), "bell": (bell, 0.20), "clang": (clang, 0.30),
+    "shutter": (shutter, 0.24), "glass": (glass_clink, 0.26), "heartbeat": (A.heartbeat, 0.28),
 }
 
 
@@ -771,9 +939,11 @@ def upload_txt(up, chaps):
 
 # ------------------------------------------------------------------ main
 def make(folder, mode="full", vertical=False):
-    global VERT
+    global VERT, VS
     VERT = vertical
     spec = load_spec(folder)
+    if getattr(spec, "NATIVE_1080", False):
+        VS = 1
     out = OUT / spec.SLUG
     out.mkdir(parents=True, exist_ok=True)
     if mode in ("full", "thumb") and hasattr(spec, "thumbnail") and not VERT:

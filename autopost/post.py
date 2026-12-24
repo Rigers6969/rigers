@@ -1,10 +1,12 @@
 """Autopost: makes the videos in autopost/queue.json and schedules them on YouTube. Runs on GitHub (.github/workflows/autopost.yml),
 so no computer has to be on.
 
-    python autopost/post.py check     # test the list: no login, no render, no upload
-    python autopost/post.py run       # render + upload everything due in the next HOURS hours
+    python autopost/post.py check            # test the list + policy gate: no login, no render, no upload
+    python autopost/post.py check --strict   # enforce policy gate even on historical entries
+    python autopost/post.py run              # render + upload everything due in the next HOURS hours
+    python autopost/post.py report           # sync private YouTube Analytics across all 3 channels
 
-queue.json: {"mode": "off" | "test" | "on", "videos": [{"channel": "what-if-lab", "at": "2026-12-24T09:00", "src": "longs_src/shorts_x"}]}
+queue.json: {"mode": "off" | "test" | "on", "videos": [{"channel": "what-if-lab", "at": "2026-12-26T09:00", "src": "longs_src/shorts_x"}]}
   off  = nothing happens
   test = the first due video of each channel is uploaded as PRIVATE with TEST in the title, nothing goes public
   on   = each video is uploaded privately with a publish time; YouTube makes it public at that minute
@@ -26,21 +28,43 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
+AUTOPOST_DIR = Path(__file__).resolve().parent
 ENGINE = ROOT / "longs_src" / "engine"
 ENGINE3D = ROOT / "shorts_src" / "engine"
+if str(AUTOPOST_DIR) not in sys.path:
+    sys.path.insert(0, str(AUTOPOST_DIR))
+
+import analytics_sync  # noqa: E402
+import policy  # noqa: E402
+
 TZ = ZoneInfo("Europe/Tirane")
 HOURS = 40          # how far ahead to upload
 LATE = 5            # a video this many hours late is still posted (publicly, right away); later than that it is skipped
-CHANNELS = {"what-if-lab": "UCBL9FpFfYCo_foO8ohgUKUQ", "how-they-profit": "UCVpRIQY8NPxzhnu3FbtvNbA",
-            "forgotten-lab": "UCpcONHy4pAkJWkAyeDa4hYg"}
-MAX_A_DAY = 5       # per channel, a safety stop against a broken list
+CHANNELS = {
+    "what-if-lab": "UCBL9FpFfYCo_foO8ohgUKUQ",
+    "how-they-profit": "UCVpRIQY8NPxzhnu3FbtvNbA",
+    "forgotten-lab": "UCpcONHy4pAkJWkAyeDa4hYg",
+}
+MAX_A_DAY = 5       # hard upper bound per channel (policy.py further caps Shorts at 2/day/channel)
 
 
 def norm(title: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", re.sub(r"#\S+", "", title.lower()))
+    return policy.norm_title(title)
 
 
-def load_queue() -> tuple[str, list[dict]]:
+def apply_chapters(description: str, chapters: list[str]) -> str:
+    """Resolve {CHAPTERS} placeholder or append a clean Chapters block for long-form videos."""
+    if not chapters or len(chapters) <= 2:
+        return description.replace("{CHAPTERS}\n\n", "").replace("{CHAPTERS}", "")
+    block = "\n".join(chapters)
+    if "{CHAPTERS}" in description:
+        return description.replace("{CHAPTERS}", block)
+    if chapters[0] not in description:
+        return description + "\n\nChapters:\n" + block
+    return description
+
+
+def load_queue(*, strict: bool = False, now: dt.datetime | None = None) -> tuple[str, list[dict]]:
     q = json.loads((ROOT / "autopost" / "queue.json").read_text(encoding="utf-8"))
     mode, out, seen, per_day = q["mode"], [], set(), {}
     if mode not in ("off", "test", "on"):
@@ -52,8 +76,10 @@ def load_queue() -> tuple[str, list[dict]]:
             raise SystemExit(f"bad line in queue.json: {it}")
         cwd = os.getcwd()
         os.chdir(ENGINE)
-        spec = runpy.run_path(str(src / "spec.py"))
-        os.chdir(cwd)
+        try:
+            spec = runpy.run_path(str(src / "spec.py"))
+        finally:
+            os.chdir(cwd)
         up, at = spec["UPLOAD"], dt.datetime.fromisoformat(it["at"]).replace(tzinfo=TZ)
         key, day = (it["channel"], norm(up["title"])), (it["channel"], at.date())
         per_day[day] = per_day.get(day, 0) + 1
@@ -64,16 +90,41 @@ def load_queue() -> tuple[str, list[dict]]:
         if len(up["title"]) > 100 or re.search(r"[<>]", up["title"] + up["description"]):
             raise SystemExit(f"YouTube would refuse this title or description: {up['title']}")
         seen.add(key)
-        out.append(dict(channel=it["channel"], at=at, src=src, long=bool(it.get("long")), slug=spec["SLUG"], up=up))
-    return mode, sorted(out, key=lambda v: v["at"])
+        out.append(
+            dict(
+                channel=it["channel"],
+                at=at,
+                src=src,
+                long=bool(it.get("long")),
+                slug=spec["SLUG"],
+                up=up,
+                synthetic_media=policy.synthetic_media_flag(spec),
+                opening_template=policy.opening_template(spec),
+                native_1080=bool(spec.get("NATIVE_1080", False)),
+            )
+        )
+    out = sorted(out, key=lambda v: v["at"])
+    check_now = now or dt.datetime.now(TZ)
+    rep = policy.validate_schedule(out, now=check_now, only_future=not strict)
+    for w in rep.warnings:
+        print(f"POLICY WARN: {w}", flush=True)
+    if not rep.ok:
+        raise SystemExit("POLICY BLOCKED:\n  - " + "\n  - ".join(rep.errors))
+    return mode, out
 
 
 def login(cid: str, info: dict):
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
-    c = Credentials(None, refresh_token=info["tokens"][cid], client_id=info["client_id"], client_secret=info["client_secret"],
-                    token_uri="https://oauth2.googleapis.com/token")
+
+    c = Credentials(
+        None,
+        refresh_token=info["tokens"][cid],
+        client_id=info["client_id"],
+        client_secret=info["client_secret"],
+        token_uri="https://oauth2.googleapis.com/token",
+    )
     c.refresh(Request())
     if os.environ.get("GITHUB_ACTIONS"):
         print(f"::add-mask::{c.token}")
@@ -100,40 +151,69 @@ def render(v: dict) -> Path:
     cmd = [sys.executable, "explainer.py", str(v["src"])] + ([] if v["long"] else ["--vertical"])
     if v["src"].parent.name == "shorts_src":
         cmd = [sys.executable, "engine.py", str(v["src"])]
-    p = subprocess.run(cmd, cwd=ENGINE3D if "engine.py" in cmd else ENGINE, capture_output=True, text=True, timeout=3 * 3600)
-    if p.returncode and "engine.py" in cmd:      # the online voice may refuse a cloud machine: use the free local one
-        p = subprocess.run(cmd, cwd=ENGINE3D, capture_output=True, text=True, timeout=3 * 3600, env={**os.environ, "SHORTS_VOICE": "kokoro"})
+    env = dict(os.environ)
+    if v.get("native_1080"):
+        env["SHORTS_SCALE"] = "1"
+    cwd = ENGINE3D if "engine.py" in cmd else ENGINE
+    p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=3 * 3600)
+    if p.returncode:
+        # Cloud runners can get throttled by online TTS; retry with local Kokoro TTS automatically
+        fallback_env = {**env, "SHORTS_VOICE": "kokoro", "LONG_VOICE": "kokoro:am_michael"}
+        p = subprocess.run(cmd, cwd=cwd, env=fallback_env, capture_output=True, text=True, timeout=3 * 3600)
     f = ROOT / "content" / v["slug"] / "final.mp4"
     if p.returncode or not f.exists() or f.stat().st_size < 300_000:
         raise RuntimeError("the video could not be made: " + (p.stderr or p.stdout).strip()[-400:])
-    info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration",
-                                               "-of", "json", str(f)]))
+    info = json.loads(
+        subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration", "-of", "json", str(f)]
+        )
+    )
     kinds, secs = {s["codec_type"] for s in info["streams"]}, float(info["format"]["duration"])
     if kinds != {"video", "audio"} or not (120 < secs < 3600 if v["long"] else 8 < secs < 175):
         raise RuntimeError(f"the finished video looks wrong ({kinds}, {secs:.0f} s), so it was not uploaded")
     meta = json.loads(f.with_name("metadata.json").read_text(encoding="utf-8"))
     ch = meta.get("chapters", [])
-    if v["long"] and len(ch) > 2 and ch[0] not in v["up"]["description"]:
-        v["up"] = {**v["up"], "description": v["up"]["description"] + "\n\nChapters:\n" + "\n".join(ch)}
+    if v["long"]:
+        v["up"] = {**v["up"], "description": apply_chapters(v["up"]["description"], ch)}
     return f
 
 
 def body(v: dict, mode: str, now: dt.datetime) -> dict:
-    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+    status = {
+        "privacyStatus": "private",
+        "selfDeclaredMadeForKids": False,
+        "containsSyntheticMedia": bool(v.get("synthetic_media", False)),
+    }
     if mode == "on":
         if v["at"] > now + dt.timedelta(minutes=10):
             status["publishAt"] = v["at"].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         else:
             status["privacyStatus"] = "public"
     up = v["up"]
-    return {"snippet": {"title": up["title"], "description": up["description"][:4900], "tags": up.get("tags", []), "defaultLanguage": "en",
-                        "defaultAudioLanguage": "en", "categoryId": "28" if v["channel"] == "what-if-lab" else "27"}, "status": status}
+    return {
+        "snippet": {
+            "title": up["title"],
+            "description": up["description"][:4900],
+            "tags": up.get("tags", []),
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
+            "categoryId": "28" if v["channel"] == "what-if-lab" else "27",
+        },
+        "status": status,
+    }
 
 
 def upload(yt, v: dict, f: Path, mode: str) -> str:
     from googleapiclient.http import MediaFileUpload
-    req = yt.videos().insert(part="snippet,status", body=body(v, mode, dt.datetime.now(TZ)),
-                             media_body=MediaFileUpload(str(f), chunksize=16 * 1024 * 1024, resumable=True))
+
+    item_rep = policy.check_item_content(v["up"]["title"], v["up"]["description"], channel=v["channel"])
+    if not item_rep.ok:
+        raise RuntimeError("Pre-upload policy gate blocked upload: " + "; ".join(item_rep.errors))
+    req = yt.videos().insert(
+        part="snippet,status",
+        body=body(v, mode, dt.datetime.now(TZ)),
+        media_body=MediaFileUpload(str(f), chunksize=16 * 1024 * 1024, resumable=True),
+    )
     r = None
     while r is None:
         _, r = req.next_chunk(num_retries=5)
@@ -147,12 +227,16 @@ def upload(yt, v: dict, f: Path, mode: str) -> str:
 
 def main() -> int:
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
-    mode, vids = load_queue()
+    if what == "report":
+        return analytics_sync.main(sys.argv[2:])
+    strict = "--strict" in sys.argv[2:]
+    mode, vids = load_queue(strict=strict)
     now = dt.datetime.now(TZ)
     due = [v for v in vids if now - dt.timedelta(hours=LATE) < v["at"] < now + dt.timedelta(hours=HOURS)]
     print(f"mode {mode}, {len(vids)} in the list, {len(due)} due")
     for v in vids if what == "check" else due:
-        print(f"  {v['at']:%a %d %b %H:%M}  {v['channel']:16} {v['up']['title']}")
+        kind = "LONG " if v["long"] else "SHORT"
+        print(f"  {v['at']:%a %d %b %H:%M}  {kind} {v['channel']:16} [{v['opening_template']:14}] {v['up']['title']}")
     if what == "check" or mode == "off" or not due:
         return 0
     if not os.environ.get("YOUTUBE_LOGIN"):
@@ -184,7 +268,10 @@ def main() -> int:
             try:
                 vid = upload(yt, v, render(v), mode)
                 have.add(norm(v["up"]["title"]))
-                print(f"{name}: {'PRIVATE TEST' if mode == 'test' else 'scheduled'} https://youtu.be/{vid}  {v['up']['title']}", flush=True)
+                print(
+                    f"{name}: {'PRIVATE TEST' if mode == 'test' else 'scheduled'} https://youtu.be/{vid}  {v['up']['title']}",
+                    flush=True,
+                )
             except Exception as exc:
                 print(f"{name}: FAILED {v['up']['title']} ({type(exc).__name__}: {str(exc)[:900]})", flush=True); bad += 1
     return 1 if bad else 0

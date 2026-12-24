@@ -57,3 +57,7 @@ shorts_src/engine/models/
 # dashboard pictures: rebuilt by analytics_bot.py, some belong to other channels
 plans/analytics/dashboard/*/t/
 plans/analytics/dashboard/*/pics.json
+
+# private autopost analytics & auth
+reports/youtube_analytics_report.*
+autopost_login.json

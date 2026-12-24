@@ -1,11 +1,11 @@
-# Makes the videos in autopost/queue.json and schedules them on YouTube. See autopost/post.py.
+# Makes the videos in autopost/queue.json and schedules them on YouTube, then syncs private analytics.
 name: Autopost
 on:
   push:
     branches: [claude/sweet-dijkstra-lyzrb5]
     paths: [autopost/**, .github/workflows/autopost.yml]
   schedule:
-    - cron: "37 9,17 * * *"      # second chances if a run failed
+    - cron: "37 9,17 * * *"      # daily posting + second chances if a run failed
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +27,23 @@ jobs:
       - uses: actions/cache@v4
         with: {path: shorts_src/engine/models, key: kokoro-v1.0}
       - run: python shorts_src/engine/download_models.py
+      - name: Policy check
+        run: python autopost/post.py check
       - name: Make and schedule the videos
         run: python autopost/post.py run
         env:
           YOUTUBE_LOGIN: ${{ secrets.YOUTUBE_LOGIN }}
+      - name: Sync private YouTube Analytics
+        if: always()
+        continue-on-error: true
+        run: python autopost/post.py report --out-dir reports
+        env:
+          YOUTUBE_LOGIN: ${{ secrets.YOUTUBE_LOGIN }}
+      - name: Upload YouTube Analytics Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-analytics-report
+          path: reports/youtube_analytics_report.*
+          retention-days: 30
+          if-no-files-found: ignore

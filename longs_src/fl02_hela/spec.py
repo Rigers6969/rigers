@@ -12,7 +12,7 @@ from draw import RED, GREEN, GOLD, INK, WHITE
 
 SLUG = "the-forgotten-lab-002-henrietta-lacks"
 TITLE = "The Woman Whose Cells Never Died"
-CHANNEL = "THE FORGOTTEN LAB"
+CHANNEL = "THE ARCHIVE"
 VOICE, RATE, PITCH = "en-GB-RyanNeural", "-4%", "-2Hz"
 THEME = "archive"
 FONT_MAP = {"anton": "serif", "xb": "serif_i"}
@@ -58,7 +58,7 @@ SCENES = [
         dict(text="FOR MORE THAN 20 YEARS", at="twenty", size=110),
         dict(text="HER FAMILY DIDN'T KNOW", at="idea", size=110, hl={"didnt": RED})],
          lines=["And for more than twenty years, her own family had no idea."]),
-    dict(kind="title", dark=True, kicker="THE FORGOTTEN LAB", heads=["THE WOMAN WHOSE", "CELLS NEVER DIED"],
+    dict(kind="title", dark=True, kicker="THE ARCHIVE", heads=["THE WOMAN WHOSE", "CELLS NEVER DIED"],
          hl={"never": RED}, size=120, icon="dish", hold=1.2,
          lines=["This is her story. Her name was Henrietta Lacks."]),
 
@@ -425,6 +425,6 @@ UPLOAD = {
     ),
     "tags": ["henrietta lacks", "hela cells", "hela", "immortal cells", "the immortal life of henrietta lacks",
              "medical history", "history of medicine", "medical ethics", "informed consent", "polio vaccine",
-             "black history", "science history", "history documentary", "the forgotten lab"],
+             "black history", "science history", "history documentary", "the archive"],
     "pinned": "If a doctor removed some of your cells, should anyone be allowed to use them for research without asking you first? 👇",
 }
