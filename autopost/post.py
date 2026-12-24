@@ -32,7 +32,8 @@ TZ = ZoneInfo("Europe/Tirane")
 HOURS = 40          # how far ahead to upload
 LATE = 5            # a video this many hours late is still posted (publicly, right away); later than that it is skipped
 CHANNELS = {"what-if-lab": "UCBL9FpFfYCo_foO8ohgUKUQ", "how-they-profit": "UCVpRIQY8NPxzhnu3FbtvNbA",
-            "forgotten-lab": "UCpcONHy4pAkJWkAyeDa4hYg"}
+            "forgotten-lab": "UCpcONHy4pAkJWkAyeDa4hYg", "inside-you-lab": "UC_WChbrNSn36HDcUqn3Ndpw",
+            "maps-gone-wrong": "UCmIfhST62h_zfAqZfdo9vWA", "how-big-really": "UCLpAgOk3LpfScAMwhVuxJmA"}
 MAX_A_DAY = 5       # per channel, a safety stop against a broken list
 
 
