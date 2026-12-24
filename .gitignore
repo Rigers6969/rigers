@@ -60,4 +60,6 @@ plans/analytics/dashboard/*/pics.json
 
 # private autopost analytics & auth
 reports/youtube_analytics_report.*
+reports/daily_dashboard.html
+reports/daily_brief.txt
 autopost_login.json

@@ -33,17 +33,20 @@ jobs:
         run: python autopost/post.py run
         env:
           YOUTUBE_LOGIN: ${{ secrets.YOUTUBE_LOGIN }}
-      - name: Sync private YouTube Analytics
+      - name: Sync private YouTube Analytics & Dashboard
         if: always()
         continue-on-error: true
-        run: python autopost/post.py report --out-dir reports
+        run: python autopost/post.py dashboard --out-dir reports
         env:
           YOUTUBE_LOGIN: ${{ secrets.YOUTUBE_LOGIN }}
-      - name: Upload YouTube Analytics Report
+      - name: Upload YouTube Analytics & Dashboard
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: youtube-analytics-report
-          path: reports/youtube_analytics_report.*
+          path: |
+            reports/youtube_analytics_report.*
+            reports/daily_dashboard.html
+            reports/daily_brief.txt
           retention-days: 30
           if-no-files-found: ignore
