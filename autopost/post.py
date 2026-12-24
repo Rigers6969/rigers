@@ -36,6 +36,7 @@ if str(AUTOPOST_DIR) not in sys.path:
 
 import analytics_sync  # noqa: E402
 import dashboard  # noqa: E402
+import dashboard_server  # noqa: E402
 import policy  # noqa: E402
 
 TZ = ZoneInfo("Europe/Tirane")
@@ -232,6 +233,8 @@ def main() -> int:
         return analytics_sync.main(sys.argv[2:])
     if what == "dashboard":
         return dashboard.main(sys.argv[2:])
+    if what == "serve":
+        return dashboard_server.main(sys.argv[2:])
     strict = "--strict" in sys.argv[2:]
     mode, vids = load_queue(strict=strict)
     now = dt.datetime.now(TZ)

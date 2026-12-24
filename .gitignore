@@ -62,4 +62,5 @@ plans/analytics/dashboard/*/pics.json
 reports/youtube_analytics_report.*
 reports/daily_dashboard.html
 reports/daily_brief.txt
+reports/checklist_state.json
 autopost_login.json
