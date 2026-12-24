@@ -2,13 +2,13 @@
  "name": "How They Profit",
  "videos": [
   {
-   "id": "0jcNQK41gAE",
-   "title": "Who Makes $1 Million the FASTEST? 💰 #shorts",
-   "at": "2026-12-23T08:00:09Z",
+   "id": "rMgxAPoOmqQ",
+   "title": "Your Glasses, the Shop and the Insurance: Same Owner 🕶️ #shorts",
+   "at": "2026-12-24T08:00:09Z",
    "views": 0,
    "likes": 0,
    "comments": 0,
-   "len": 22,
+   "len": 27,
    "hours": 0.5,
    "x": 0.0,
    "gain": null,
@@ -16,16 +16,58 @@
    "pic": true
   },
   {
+   "id": "9OkSR2rIFVM",
+   "title": "Your Printer Was Cheap for a Reason 🖨️ #shorts",
+   "at": "2026-12-23T20:00:26Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "len": 28,
+   "hours": 12.3,
+   "x": 0.0,
+   "gain": null,
+   "tag": "flop",
+   "pic": true
+  },
+  {
+   "id": "VuF3Vz1xo14",
+   "title": "Why Is Cinema Popcorn So Expensive? 🍿 #shorts",
+   "at": "2026-12-23T14:00:40Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "len": 27,
+   "hours": 18.3,
+   "x": 0.0,
+   "gain": null,
+   "tag": "flop",
+   "pic": true
+  },
+  {
+   "id": "0jcNQK41gAE",
+   "title": "Who Makes $1 Million the FASTEST? 💰 #shorts",
+   "at": "2026-12-23T08:00:09Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "len": 22,
+   "hours": 24.3,
+   "x": 0.0,
+   "gain": 0,
+   "tag": "flop",
+   "pic": true
+  },
+  {
    "id": "mF7Hf4Mo0nc",
    "title": "Same Medicine. Two Prices. Why? 💊 #shorts",
    "at": "2026-12-22T11:04:05Z",
-   "views": 36,
+   "views": 37,
    "likes": 1,
    "comments": 0,
    "len": 33,
-   "hours": 21.3,
-   "x": 3.9,
-   "gain": null,
+   "hours": 45.3,
+   "x": 6.7,
+   "gain": 1,
    "tag": "winner",
    "pic": true
   },
@@ -37,9 +79,9 @@
    "likes": 0,
    "comments": 0,
    "len": 50,
-   "hours": 42.1,
+   "hours": 66.1,
    "x": 0.0,
-   "gain": null,
+   "gain": 0,
    "tag": "flop",
    "pic": true
   },
@@ -51,9 +93,9 @@
    "likes": 0,
    "comments": 0,
    "len": 36,
-   "hours": 48.9,
-   "x": 0.1,
-   "gain": null,
+   "hours": 72.9,
+   "x": 0.3,
+   "gain": 0,
    "tag": "flop",
    "pic": true
   }
@@ -62,55 +104,55 @@
   {
    "id": "OgwxuYBFMb8",
    "title": "How Do All-You-Can-Eat Buffets Make Money? 🍽️",
-   "views": 47552,
+   "views": 47586,
    "subs": 146,
    "ch": "Business Math",
-   "days": 14,
+   "days": 15,
    "pic": true
   },
   {
    "id": "i_vRp5SLNtQ",
    "title": "HOW MUCH DOES A TRUCK OWNER EARN IN INDIA?? #business",
-   "views": 332684,
+   "views": 333614,
    "subs": 3910,
    "ch": "Nitin Yadav",
-   "days": 13,
+   "days": 14,
    "pic": true
   },
   {
    "id": "ytyMR2TcbUw",
    "title": "How Does Costco Make Money?!",
-   "views": 22069,
+   "views": 22122,
    "subs": 93,
    "ch": "QuirkTales",
-   "days": 4,
+   "days": 5,
    "pic": true
   },
   {
    "id": "OFndN-6bNJ0",
    "title": "Unlimited Wedding Buffet: How Does the Caterer Still Make Money? 🍛",
-   "views": 184723,
-   "subs": 6730,
+   "views": 244401,
+   "subs": 6850,
    "ch": "Anidoc Team ",
-   "days": 5,
+   "days": 6,
    "pic": true
   },
   {
    "id": "tgLbFiwZNlk",
    "title": "Unlimited Pani Puri ₹50 : How Does the Vendor Still Make Money? 🥟 #shorts",
-   "views": 160017,
-   "subs": 6730,
+   "views": 160183,
+   "subs": 6850,
    "ch": "Anidoc Team ",
-   "days": 7,
+   "days": 8,
    "pic": true
   },
   {
    "id": "gjSVRd6AFNw",
    "title": "Poultry Farm Business: Big Income or Big Loss? (Full Breakdown) #shorts",
-   "views": 120479,
-   "subs": 6730,
+   "views": 120854,
+   "subs": 6850,
    "ch": "Anidoc Team ",
-   "days": 9,
+   "days": 10,
    "pic": true
   }
  ],
@@ -122,34 +164,38 @@
   [
    "2026-12-23",
    38
+  ],
+  [
+   "2026-12-24",
+   39
   ]
  ],
  "subs": 19,
- "views": 38,
- "count": 4,
+ "views": 39,
+ "count": 7,
  "yt": "How do they profit",
  "id": "UCVpRIQY8NPxzhnu3FbtvNbA",
- "dviews": null,
- "dsubs": null,
+ "dviews": 1,
+ "dsubs": 0,
  "next": [
   {
-   "day": "Thu 24 Dec",
+   "day": "Fri 25 Dec",
    "time": "09:00",
-   "title": "Your Glasses, the Shop and the Insurance: Same Owner",
-   "why": "Same idea as your best Short, Same Medicine."
+   "title": "4 Boxes. 4 Pains. The SAME Pill",
+   "why": "Same idea as Same Medicine, your only Short with real views."
   },
   {
-   "day": "Thu 24 Dec",
+   "day": "Fri 25 Dec",
    "time": "15:00",
-   "title": "You Spend $100. Apple Keeps $27. Costco Keeps...?",
-   "why": "Answers the question that ends today's $1 Million Short."
+   "title": "It's Not You. It's in the Claw Machine's Manual",
+   "why": "Test: a moving scene from the first second, no cards at the start."
   },
   {
-   "day": "Thu 24 Dec",
+   "day": "Fri 25 Dec",
    "time": "21:00",
-   "title": "Toyota Sells More in 5 Hours Than Rolls-Royce in a YEAR",
-   "why": "A rival's Rolls-Royce Short got 66K views. New angle."
+   "title": "Your Yearly Salary = 14 Seconds for Apple",
+   "why": "Test: about the viewer's own money. No other channel used this title."
   }
  ],
- "at": "2026-12-23T08:20+00:00"
+ "at": "2026-12-24T08:19+00:00"
 }

@@ -16,7 +16,7 @@ _IMG = {}
 WORLDS = {
     "earth": ("#4C8FE0", "#0E2A55", "tex:earth_atmos_2048.jpg"), "moon": ("#C9C9C9", "#4E4E52", "tex:moon_1024.jpg"),
     "mars": ("#E07A4A", "#6B2514", "spots"), "jupiter": ("#E9C9A0", "#7A4B2C", "bands"), "sun": ("#FFF1A8", "#FF7A12", "glow"),
-    "pluto": ("#E8D8C4", "#6D5848", "spots"), "phobos": ("#9C8B7C", "#3B322B", "spots"), "neutron": ("#FFFFFF", "#6FB4FF", "glow"),
+    "pluto": ("#E8D8C4", "#6D5848", "spots"), "phobos": ("#9C8B7C", "#3B322B", "spots"), "neutron": ("#FFFFFF", "#6FB4FF", "glow"), "hole": ("#000000", "#FF9A3C", "glow"),
 }
 
 
@@ -92,10 +92,10 @@ def big(c, s, y, size=150, col=GOLD, a=1.0):
     text(c, s, VW / 2, y, "anton", size * f, col, a, shadow=10)
 
 
-def ground(c, name, y, T):
+def ground(c, name, y, T, r=1500):
     ca, cb, st = WORLDS[name]
     c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, VW, VH))
-    ball(c, VW / 2, y + 1500, 1500, name, 0.0 if st == "glow" else T * 0.05)
+    ball(c, VW / 2, y + r, r, name, 0.0 if st == "glow" else T * 0.05)
     c.restore()
 
 
@@ -159,7 +159,9 @@ def world(c, S, T):
         if sp != 1:
             pill(c, 940, 612, f"{sp:g}x SPEED", "black", 26, "#2B3A57", WHITE)
     else:
-        sky(c, S, T); ground(c, p["world"], gy + 40, T)
+        sky(c, S, T)
+        ra, rb = p.get("r", (1500, 1500))          # the planet visibly shrinks from ra to rb
+        ground(c, p["world"], gy + 40, T, mix(ra, rb, ease_out(clamp((t - .1) / 1.1))))
         v = p["kg"]; k = ease_out(clamp((t - .25) / p.get("count", 1.0)))
         sq = mix(1.0, p.get("squash", 1.0), k); j = (1 - sq) * 8 * math.sin(T * 50)
         rrect(c, 330 + j, gy, 420, 46, 16, "#D9E0EC"); rrect(c, 330 + j, gy + 34, 420, 22, 10, "#8D98AC")
@@ -211,7 +213,7 @@ def money(c, S, T):
     for i, r in enumerate(rows):
         y = 690 + i * 134; f = min(1.0, sec / r["sec"]); hit = f >= 1
         text(c, r["name"], 60, y, "black", 40, WHITE, 1, "l", track=1)
-        text(c, f"${1e6 * f:,.0f}", 1020, y, "anton", 50, GREEN if hit else WHITE, 1, "r")
+        text(c, f"${S.p.get('goal', 1e6) * f:,.0f}", 1020, y, "anton", 50, GREEN if hit else WHITE, 1, "r")
         rrect(c, 60, y + 34, 960, 50, 25, "#1D3329")
         rrect(c, 60, y + 34, max(50, 960 * f), 50, 25, r["col"])
         if hit:
@@ -236,7 +238,89 @@ def heights(c, S, T):
         text(c, r["name"], x, gy + 40, "black", 32, WHITE, clamp(k * 2))
 
 
-KINDS = {"world": world, "drop": drop, "money": money, "heights": heights}
+def plush(c, x, y, s, col, a=1.0):
+    """A small teddy bear, centre (x, y)."""
+    for sg in (-1, 1):
+        circle(c, x + sg * 26 * s, y - 62 * s, 14 * s, col, a); circle(c, x + sg * 40 * s, y + 4 * s, 15 * s, col, a); circle(c, x + sg * 22 * s, y + 46 * s, 18 * s, col, a)
+    circle(c, x, y + 14 * s, 40 * s, col, a); circle(c, x, y - 38 * s, 34 * s, col, a)
+    circle(c, x, y + 18 * s, 23 * s, "#FFF1D6", .75 * a); circle(c, x, y - 29 * s, 14 * s, "#FFF1D6", .9 * a)
+    for sg in (-1, 1):
+        circle(c, x + sg * 12 * s, y - 46 * s, 4.5 * s, "#1B1B22", a)
+    circle(c, x, y - 34 * s, 5 * s, "#1B1B22", a)
+
+
+def claw(c, S, T):
+    """A claw machine that grabs a bear and lets go (win=True: keeps it). p: win, tries (text), big, sub."""
+    p = S.p; grad(c, 0, VH, "#1B0B2E", "#3A1152")
+    x0, x1, y0, y1 = 130, 950, 545, 1375
+    rrect(c, x0 - 34, y0 - 34, x1 - x0 + 68, y1 - y0 + 68, 40, "#E8304F"); rrect(c, x0, y0, x1 - x0, y1 - y0, 18, "#10172E")
+    for i in range(12):
+        on = (int(T * 5) + i) % 2
+        circle(c, x0 + 35 + i * 68, y0 - 17, 9, "#FFE27A" if on else "#A8203A")
+    per = p.get("per", 2.6); u = (S.t + p.get("lead_in", .5)) % per / per; n = int((S.t + p.get("lead_in", .5)) / per)
+    win = p.get("win", False)
+    down = ease_out(clamp(u / .28)) - ease_out(clamp((u - .40) / .30))
+    grip = clamp((u - .28) / .08)
+    slip = 0.0 if win else clamp((u - .60) / .22)
+    cx = VW / 2 + 60 * math.sin(n * 2.1); hy = 700 + 385 * down
+    cols = ["#F2B632", "#58A6FF", "#FF7AA8", "#3DDC84", "#C79BFF"]
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(x0, y0, x1, y1))
+    for i in range(9):
+        plush(c, x0 + 30 + i * 97, y1 - 62 + 14 * math.sin(i * 2.3), 1.25, cols[i % 5])
+    held = u > .34
+    by = hy + 118 if held else 1203
+    if slip:
+        by = (hy + 118) + (1203 - hy - 118) * slip ** 2
+    plush(c, cx, by, 1.35, cols[n % 5])
+    line(c, x0, 590, x1, 590, "#5A668A", 14); rrect(c, cx - 48, 572, 96, 40, 10, "#C7D0E2"); line(c, cx, 610, cx, hy, "#8D98AC", 9)
+    rrect(c, cx - 40, hy - 14, 80, 44, 14, "#DDE4F0")
+    op = 1 - grip + (0 if win else .75 * clamp((u - .58) / .08))
+    for sg in (-1, 1):
+        q = skia.Path(); q.moveTo(cx + sg * 26, hy + 24); q.lineTo(cx + sg * (62 + 34 * op), hy + 80); q.lineTo(cx + sg * (40 + 46 * op), hy + 150)
+        st = paint("#DDE4F0", 1, 15); st.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(q, st)
+    c.drawRect(skia.Rect.MakeXYWH(x0 + 40, y0, 70, y1 - y0), paint(WHITE, .05))
+    c.restore()
+    if p.get("big"):
+        k = back(clamp((S.t - S.at(p.get("at", .1))) / .35))
+        if k > 0:
+            c.save(); c.translate(VW / 2, 1555); c.scale(k, k); text(c, p["big"], 0, 0, "anton", p.get("size", 110), p.get("col", GOLD), shadow=8)
+            if p.get("sub"):
+                text(c, p["sub"], 0, 82, "bold", 34, "#E3D3F2", shadow=4)
+            c.restore()
+
+
+def surgery(c, S, T):
+    """A candle-lit room: one person lying on a table, others standing around. p: people, big, sub, at, patient, tremble."""
+    p = S.p; grad(c, 0, VH, "#0F0A07", "#2B1B10")
+    fl = .85 + .1 * math.sin(T * 9) + .05 * math.sin(T * 23)
+    for x in (190, 890):
+        g = skia.GradientShader.MakeRadial((x, 800), 430, [C("#FFB45A", .55 * fl), C("#FFB45A", .15 * fl), C("#FFB45A", 0)], [0, .4, 1])
+        c.drawRect(skia.Rect.MakeWH(VW, VH), skia.Paint(Shader=g))
+    c.drawRect(skia.Rect.MakeLTRB(0, 1290, VW, VH), paint("#1A100A"))
+    n = p.get("people", 3)
+    for i in range(n):
+        x = 540 + (i - (n - 1) / 2) * 235; sw = 5 * math.sin(T * 1.4 + i * 2)
+        figure(c, x + sw, 1290, 500, "#0A0705" if i != n // 2 else "#3B2718", arms=.25 if i == n // 2 else 0.0)
+    rrect(c, 170, 1120, 740, 34, 8, "#7A5230"); rrect(c, 210, 1154, 30, 150, 4, "#5C3D22"); rrect(c, 840, 1154, 30, 150, 4, "#5C3D22")
+    c.save(); j = p.get("tremble", 0) * math.sin(T * 40); c.translate(775 + j, 1092 + j * .4); c.rotate(-90); figure(c, 0, 0, 470, p.get("patient", "#F0DFC0")); c.restore()
+    c.drawPath(_cloth(430, 760, 1062, 1150, T), paint("#C9B48E", .96))
+    for x in (190, 890):
+        rrect(c, x - 13, 830, 26, 92, 5, "#EFE3C8"); rrect(c, x - 42, 918, 84, 14, 6, "#8A6A35")
+        f = skia.Path(); h = 46 + 8 * math.sin(T * 11 + x); f.moveTo(x, 828 - h); f.quadTo(x + 19, 812, x, 832); f.quadTo(x - 19, 812, x, 828 - h); c.drawPath(f, paint("#FFD67A"))
+    k = back(clamp((S.t - S.at(p.get("at", .1))) / .35))
+    if p.get("big") and k > 0:
+        c.save(); c.translate(VW / 2, 640); c.scale(k, k); text(c, p["big"], 0, 0, "anton", min(p.get("size", 110), 110 * 960 / max(1, D.text_w(p["big"], "anton", 110))), p.get("col", GOLD), shadow=8)
+        if p.get("sub"):
+            text(c, p["sub"], 0, 80, "bold", 34, "#E8D3A8", shadow=4)
+        c.restore()
+
+
+def _cloth(xa, xb, ya, yb, T):
+    p = skia.Path(); p.moveTo(xa, yb); p.lineTo(xa, ya + 22); p.quadTo((xa + xb) / 2, ya - 24 + 4 * math.sin(T * 2.2), xb, ya + 22); p.lineTo(xb, yb); p.close()
+    return p
+
+
+KINDS = {"claw": claw, "surgery": surgery, "world": world, "drop": drop, "money": money, "heights": heights}
 
 
 def probe(c, S):
@@ -249,6 +333,9 @@ def probe(c, S):
                 S.k(.45 + V0 / p["g"] / p.get("speed", 1), .3, ease_out, "ding")
         else:
             S.k(.25 + p.get("count", 1.0), .3, ease_out, "stamp" if p.get("squash", 1) < .8 else "ding")
+    elif S.kind in ("claw", "surgery"):
+        if p.get("big"):
+            S.k(S.at(p.get("at", .1)), .3, ease_out, "stamp")
     elif S.kind == "drop":
         for r in p["rows"]:
             S.k(S.at(p["at"]) + math.sqrt(200 / r["g"]), .3, ease_out, "stamp")

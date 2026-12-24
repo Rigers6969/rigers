@@ -3,7 +3,8 @@
 The owner set this plan on Dec 20 2026. A new session starts every morning at 08:13 UTC (09:13 Albania),
 reads this file, makes **tomorrow's** videos, sends them to the owner, updates the log below and pushes.
 
-**The owner posts every video by hand.** Do not post, schedule or publish anything anywhere. Only make the videos and send them.
+**Autopilot is ON since Dec 23 (owner: "turn autopilot now").** Videos go out only through `autopost/` for these 3 channels. If the owner says "stop autopilot", set mode "off".
+Send video files in the chat only for a video the robot failed to make.
 
 ## The plan (Albania time, UTC+1), the same for every channel
 
@@ -72,7 +73,7 @@ So each day: 9 Shorts. Each Wednesday and Sunday: 3 long videos (start them 2 da
    drop lines older than 2 days, run `python autopost/post.py check`, and push to `claude/sweet-dijkstra-lyzrb5`: the push starts it.
    Then read the result: `gh api repos/rigers6969/rigers/actions/runs?per_page=1` and, if it failed, that run's jobs and logs.
    **ON since Dec 23, the owner said "turn autopilot now".** Tell the owner each day what was scheduled and what they must post themselves.
-   `mode`: "test" = private copies, "on" = real scheduling. Only `longs_src` specs work there; `shorts_src/dayNN` videos are still sent by hand.
+   `mode`: "test" = private copies, "on" = real scheduling. Both `longs_src` specs and `shorts_src/dayNN` folders work there.
    While the mode is not "on", the owner posts by hand and still gets the files. Never list a video the owner has already posted.
 7. Commit the specs (not the mp4s, `content/` is not in git) and push to `claude/dreamy-einstein-imeyk4`
    and `claude/sweet-dijkstra-lyzrb5`. Add a line to the log.
@@ -173,3 +174,13 @@ YouTube refuses to monetize "inauthentic content": mass-produced videos that loo
   FL Laennec 9:00 (rival 28K/223 subs), Alexis St. Martin 15:00 (theme of Irish Giant + rival 66K/230), Vivien Thomas 21:00 (rivals 690K, 322K).
   Title check found these titles used by 12-24 channels this month, so avoid the plain wording: How Old on Every Planet, Earth Spun 17x Faster,
   $20 Shrimp / Red Lobster, Man With a Hole in His Stomach, Why the Stethoscope Was Invented.
+- Dec 24 morning: WIL +3,080 views in a day (11 subs). Lightning Plane x3.1 (1,191 in 13 h), Drop a Ball x1.6 (1,171), Earth Spin 174 in its first minutes.
+  FL: Irish Giant x4.4 (682), Alice Ball x1.6 (76 in 12 h), pump handle flop (31), long Semmelweis 0 in 15 h. HTP: Same Medicine 37, the 5 others 0-2.
+  HTP check: all public, processed, not made for kids, no region block; YouTube just isn't showing them. Card videos and the money race both got 0.
+  New moving scenes in templates_vert.py: `claw` (claw machine), `surgery` (candle-lit table), `world` now takes `r=(from, to)` so a planet shrinks; `money` takes `goal`.
+  Made for Dec 25: WIL shrinking Earth 9:00, Day 9 space no suit 15:00, Day 10 knuckles 21:00; HTP four boxes same pill 9:00 (shape of Same Medicine),
+  claw machine 15:00 and salary in seconds 21:00 (tests, moving from second 1); FL James Barry 9:00 (rival 884K), Crawford's Christmas surgery 15:00
+  (rival 542K / 555 subs), Julia Pastrana 21:00 (theme of Irish Giant).
+  Saturated: claw machines "programmed to lose", What If Earth Kept Shrinking (3), Julia Pastrana "exhibited after death" (3).
+  Day 11 is for Dec 26. Draft, NOT scheduled: shorts_src/day16_awake_3_days (owner said no for now; use only if they ask).
+  Dec 25 is Friday: also make the 3 long videos for Sunday Dec 27 (FL Hela is ready to finish; HTP and WIL need one each).
