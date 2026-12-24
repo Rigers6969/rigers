@@ -527,18 +527,21 @@ def draw_vertical(c, scenes, T, spec):
 
 def _vert_text(c, scenes, T, spec, dark, minimal=False):
     archive = getattr(spec, "THEME", "") == "archive"
+    cap_style = getattr(spec, "CAPTION_STYLE", "default")
+    is_zelva = cap_style == "zelva"
     fgc = D.WHITE if dark else D.INK
     total_dur = max(0.1, scenes[-1].start + scenes[-1].dur)
 
     # Top progress bar (keeps forward momentum without cluttering artwork)
     prog = D.clamp(T / total_dur)
-    bar_col = getattr(spec, "PILL", None) or (D.GOLD if (archive or minimal) else D.RED)
-    c.drawRect(skia.Rect.MakeXYWH(0, 0, VW, 8), D.paint("#000000", 0.35))
-    c.drawRect(skia.Rect.MakeXYWH(0, 0, VW * prog, 8), D.paint(bar_col, 0.95))
+    bar_col = getattr(spec, "PILL", None) or (D.GOLD if (archive or minimal or is_zelva) else D.RED)
+    bar_h = 5 if is_zelva else 8
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, VW, bar_h), D.paint("#000000", 0.30))
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, VW * prog, bar_h), D.paint(bar_col, 0.95))
 
-    # Pop-in hook banner (in minimal/cinematic mode, fades out cleanly after 2.7s so artwork shines)
-    hook_alpha = 1.0
-    if minimal:
+    # Pop-in hook banner (disabled in 'zelva' mode for pure full-bleed art; fades out at 2.7s in minimal mode)
+    hook_alpha = 0.0 if is_zelva else 1.0
+    if minimal and not is_zelva:
         if T > 2.8:
             hook_alpha = 0.0
         elif T > 2.3:
@@ -559,33 +562,36 @@ def _vert_text(c, scenes, T, spec, dark, minimal=False):
             D.text(c, ln, VW / 2, y0 + i * (92 if minimal else 104), "anton", 82 if minimal else 92, fgc, hook_alpha, shadow=10)
         c.restore()
 
-    # Clean minimal word-by-word captions
-    cap_y = 1495 if minimal else CAP_Y
+    # Clean minimal word-by-word captions (Zelva mode: bold uniform bright yellow 1-3 word chunks above YouTube UI)
+    cap_y = 1410 if is_zelva else (1495 if minimal else CAP_Y)
     for ch in _vwords(scenes):
         if ch[0]["start"] - 0.02 <= T < (ch[-1]["end"] + 0.25):
             nxt = [x for x in _vwords(scenes) if x[0]["start"] > ch[0]["start"]]
             if nxt and T >= nxt[0][0]["start"] - 0.02:
                 continue
-            k = D.ease_out(min(1.0, (T - ch[0]["start"]) / 0.08))
-            size = 78 if minimal else 84
-            words = [w["text"].upper().strip(",.;:") for w in ch]
+            k = D.ease_out(min(1.0, (T - ch[0]["start"]) / 0.07))
+            size = 90 if is_zelva else (78 if minimal else 84)
+            words = [w["text"].strip(",;:") if is_zelva else w["text"].upper().strip(",.;:") for w in ch]
             ws = [D.text_w(w, "black", size) for w in words]
-            gap = size * 0.28
+            gap = size * 0.26
             tot = sum(ws) + gap * (len(ws) - 1)
-            sc = min(1.0, 960 / max(1.0, tot)) * (0.88 + 0.12 * k)
+            sc = min(1.0, 940 / max(1.0, tot)) * ((0.90 + 0.10 * k) if is_zelva else (0.88 + 0.12 * k))
             c.save(); c.translate(VW / 2, cap_y); c.scale(sc, sc)
             x = -tot / 2
             cur = max((i for i, w in enumerate(ch) if w["start"] - 0.02 <= T), default=0)
             for i, (w, wt, word) in enumerate(zip(ch, ws, words)):
-                active = i == cur
-                _cap_text(c, word, x, 0, size, D.GOLD if active else D.WHITE)
+                if is_zelva:
+                    col = "#FFE02E"
+                else:
+                    col = D.GOLD if i == cur else D.WHITE
+                _cap_text(c, word, x, 0, size, col)
                 x += wt + gap
             c.restore()
             break
 
-    # End CTA / loop pill in final 3.2s
+    # End CTA / loop pill in final 3.2s (skipped in zelva mode to keep frame clean)
     cta = getattr(spec, "CTA", None)
-    if cta and T >= total_dur - 3.2:
+    if cta and not is_zelva and T >= total_dur - 3.2:
         kcta = D.back(D.clamp((T - (total_dur - 3.2)) / 0.35))
         c.save(); c.translate(VW / 2, 1675); c.scale(kcta, kcta)
         D.pill(c, 0, 0, cta.upper(), "black", 30, bar_col, D.INK if bar_col == D.GOLD else D.WHITE, 0.96, pad=26, track=2)

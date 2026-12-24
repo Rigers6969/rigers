@@ -1,51 +1,102 @@
-"""How Do They Profit — Short 16: Why Starbucks Holds More Cash Than Most US Banks."""
+"""How Do They Profit — Pilot #1 (Editorial Graphic-Novel / Zelva Style).
+
+Why Starbucks Holds More Cash Than Most US Banks.
+Native 1080x1920, 30 fps, fast illustrated cuts, bold bright-yellow 1-3 word
+outlined captions, zero top banner, smooth 2.5D Ken Burns camera motion & foley SFX.
+"""
 from draw import BLUE, GOLD, GREEN, RED, WHITE
 
 SLUG = "how-they-profit-short-16-starbucks-bank"
 TITLE = "Why Starbucks Holds More Cash Than Most US Banks"
-HOOK = "STARBUCKS IS SECRETLY A BANK"
 CHANNEL = "HOW DO THEY PROFIT"
-PILL = "#1E7F5C"
-CTA = "HOW MUCH IS ON YOUR APP?"
-VOICE, RATE, PITCH = "en-GB-RyanNeural", "+6%", "+0Hz"
+PILL = "#FFE02E"
+VOICE, RATE, PITCH = "en-GB-RyanNeural", "+8%", "+0Hz"
+BPM = 104
+NATIVE_1080 = True
+CAPTION_STYLE = "zelva"
 CONTAINS_SYNTHETIC_MEDIA = False
 
 SCENES = [
     dict(
-        kind="price_split",
-        tag="STARBUCKS APP BALANCE",
-        price="$1.8 BILLION",
-        sub="loaded by customers before a single cup is poured",
-        rows=[
-            dict(label="PREPAID APP & GIFT CARD CASH", v=1.8, show="$1.8B", col=GREEN, at="billion"),
-            dict(label="INTEREST STARBUCKS PAYS YOU", v=0.05, show="0.0%", col=RED, at="zero"),
-        ],
-        verdict="A $1.8B ZERO-INTEREST LOAN",
-        verdict_at="loan",
-        verdict_col=GREEN,
-        lines=[
-            "Starbucks holds around one point eight billion dollars on its app and gift cards.",
-            "That is more deposits than most small American banks — and Starbucks pays you zero percent interest.",
-            "Customers hand them a massive zero-interest loan.",
-        ],
+        kind="cinematic",
+        image="frames/01_hook_coffee_vault.jpg",
+        motion="zoom_in",
+        sfx="boom",
+        lead=0.04,
+        gap=0.07,
+        hold=0.06,
+        lines=["You think Starbucks sells coffee. Really, they run a billion-dollar bank."],
+    ),
+    dict(
+        kind="cinematic",
+        image="frames/02_customer_loading_app.jpg",
+        motion="pan_right",
+        sfx="pop",
+        lead=0.04,
+        gap=0.07,
+        hold=0.06,
+        lines=["Every morning, millions of customers load cash onto the Starbucks app before buying a single cup."],
+    ),
+    dict(
+        kind="cinematic",
+        image="frames/03_giant_coin_pile.jpg",
+        motion="zoom_in",
+        sfx="whoosh",
+        impact_at="billion",
+        impact_sfx="stamp",
+        lead=0.04,
+        gap=0.07,
+        hold=0.06,
+        callout="$1.8 BILLION",
+        callout_sub="MORE THAN MOST US BANKS",
+        callout_at="billion",
+        callout_col=GOLD,
+        callout_y=250,
+        lines=["Add it up, and Starbucks sits on roughly one point eight billion dollars — more deposits than most small American banks."],
+    ),
+    dict(
+        kind="cinematic",
+        image="frames/04_zero_interest.jpg",
+        motion="zoom_out",
+        sfx="pop",
+        callout="0.0% INTEREST",
+        callout_at="zero",
+        callout_col=RED,
+        callout_y=250,
+        lead=0.04,
+        gap=0.07,
+        hold=0.06,
+        lines=["The catch? A real bank pays you interest. Starbucks pays you zero."],
+    ),
+    dict(
+        kind="cinematic",
+        image="frames/05_rocket_expansion.jpg",
+        motion="tilt_up",
+        sfx="riser",
+        lead=0.04,
+        gap=0.07,
+        hold=0.06,
+        lines=["They use that free zero-interest loan to expand stores globally — and over two hundred million dollars a year sits on forgotten cards forever."],
     ),
     dict(
         kind="price_split",
-        tag="BREAKAGE · UNSPENT CARDS",
+        tag="UNSPENT GIFT CARD BREAKAGE",
         price="$200M+ / YR",
-        sub="gift card money that is NEVER redeemed",
-        glow="#F2B632",
+        sub="pure profit — zero coffee beans roasted",
+        glow="#FFE02E",
         rows=[
-            dict(label="CASH KEPT WHEN CARDS ARE LOST", v=100, show="100% PROFIT", col=GOLD, at="profit"),
+            dict(label="CASH KEPT FROM LOST CARDS", v=100, show="100% PROFIT", col=GOLD, at="profit"),
             dict(label="COFFEE BEANS ACTUALLY USED", v=1, show="$0 COST", col=BLUE, at="zero"),
         ],
-        verdict="FREE MONEY WITHOUT A SINGLE CUP",
+        verdict="YOU'RE FUNDING THEIR BANK",
         verdict_at="bank",
-        verdict_col=RED,
+        verdict_col=GREEN,
+        lead=0.04,
+        gap=0.07,
+        hold=0.18,
         lines=[
-            "Even better: over two hundred million dollars a year sits on forgotten gift cards that never get spent.",
-            "That turns straight into pure profit — with zero coffee beans used.",
-            "No wonder they push the app so hard. You aren't just buying a latte, you're funding their bank.",
+            "That turns straight into pure profit, with zero coffee beans roasted.",
+            "Next time you reload the app, remember — you're not just buying a latte, you're funding a bank.",
         ],
     ),
 ]
