@@ -146,8 +146,25 @@ def upload(yt, v: dict, f: Path, mode: str) -> str:
     return r["id"]
 
 
+def check_logins() -> int:
+    """Read-only: does the saved login open each channel? Posts nothing."""
+    info, bad = json.loads(os.environ["YOUTUBE_LOGIN"]), 0
+    for s in [info["client_id"], info["client_secret"], *info["tokens"].values()]:
+        print(f"::add-mask::{s}")
+    for name, cid in CHANNELS.items():
+        if cid not in info["tokens"]:
+            print(f"{name}: not connected"); continue
+        try:
+            login(cid, info); print(f"{name}: OK")
+        except Exception as exc:
+            print(f"{name}: login failed ({type(exc).__name__}: {str(exc)[:200]})"); bad += 1
+    return 1 if bad else 0
+
+
 def main() -> int:
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
+    if what == "logins":
+        return check_logins()
     mode, vids = load_queue()
     now = dt.datetime.now(TZ)
     due = [v for v in vids if now - dt.timedelta(hours=LATE) < v["at"] < now + dt.timedelta(hours=HOURS)]
