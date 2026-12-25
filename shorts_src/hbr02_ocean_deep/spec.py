@@ -12,10 +12,10 @@ LINES = [
     dict(text="At 200 meters, the sunlight is almost gone.", shots=[2]),
     dict(text="At 332, the deepest scuba dive ever.", shots=[3]),
     dict(text="At 3800, the Titanic.", shots=[4]),
-    dict(text="And at almost 11,000 meters, the bottom. Everest would still be 2 kilometers under water.", shots=[5]),
+    dict(text="And at almost 11 kilometers, the bottom. Everest would still be 2 kilometers under water.", shots=[5]),
     dict(text="Would you go down there?", shots=[6]),
 ]
-KEYS = ["everest", "deepest", "disappears", "200", "sunlight", "332", "scuba", "3800", "titanic", "11,000", "bottom", "2", "under"]
+KEYS = ["everest", "deepest", "disappears", "200", "sunlight", "332", "scuba", "3800", "titanic", "11", "kilometers", "bottom", "2", "under"]
 PUNCH = ["disappears", "titanic", "bottom", "still"]
 GRN, CYA, RED, WHITE = (198, 255, 61), (110, 225, 255), (255, 84, 60), (255, 255, 255)
 DEPTH = {2: (0, 200, "SUNLIGHT ENDS"), 3: (200, 332, "SCUBA RECORD"), 4: (332, 3800, "THE TITANIC"), 5: (3800, 10935, "THE DEEPEST POINT"), 6: (10935, 10935, "CHALLENGER DEEP")}
