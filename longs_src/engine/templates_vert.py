@@ -320,7 +320,152 @@ def _cloth(xa, xb, ya, yb, T):
     return p
 
 
-KINDS = {"claw": claw, "surgery": surgery, "world": world, "drop": drop, "money": money, "heights": heights}
+def price_split(c, S, T):
+    """Full-screen profit-math breakdown: headline price -> animated cost vs. profit bars -> verdict pill."""
+    p = S.p
+    grad(c, 0, VH, p.get("bg0", "#071310"), p.get("bg1", "#10241D"))
+    # subtle radial glow behind hero price
+    g = skia.GradientShader.MakeRadial((VW / 2, 690), 460, [C(p.get("glow", "#1E7F5C"), 0.35), C("#000000", 0.0)])
+    c.drawRect(skia.Rect.MakeWH(VW, VH), skia.Paint(Shader=g))
+    # Hero item + price
+    k0 = back(clamp(S.t / 0.35))
+    c.save(); c.translate(VW / 2, 620); c.scale(k0, k0)
+    if p.get("tag"):
+        pill(c, 0, -45, p["tag"], "black", 28, p.get("tag_col", "#1D352B"), GOLD, pad=22, track=3)
+    text(c, p.get("price", "$0"), 0, 42, "anton", 142, p.get("price_col", WHITE), shadow=10)
+    if p.get("sub"):
+        text(c, p["sub"], 0, 126, "bold", 32, "#A6C2B5", shadow=4)
+    c.restore()
+
+    rows = p.get("rows", [])
+    max_v = max((r.get("v", 1.0) for r in rows), default=1.0)
+    for i, r in enumerate(rows):
+        y = 830 + i * 145
+        t0 = S.at(r.get("at", 0.2 + i * 0.5))
+        k = ease_out(clamp((S.t - t0) / 0.55))
+        if k <= 0:
+            continue
+        frac = clamp(r.get("v", 0.0) / max_v) * k
+        text(c, r["label"], 74, y, "black", 34, WHITE, clamp(k * 2), "l", track=1)
+        text(c, r["show"], 1006, y, "anton", 48, r.get("col", GOLD), clamp(k * 2), "r", shadow=5)
+        rrect(c, 74, y + 30, 932, 48, 24, "#162B23", 0.95)
+        rrect(c, 74, y + 30, max(48, 932 * frac), 48, 24, r.get("col", GREEN), 0.98)
+
+    if p.get("verdict"):
+        kv = back(clamp((S.t - S.at(p.get("verdict_at", "end-2.0"))) / 0.38))
+        if kv > 0:
+            c.save(); c.translate(VW / 2, 1300); c.scale(kv, kv)
+            pill(c, 0, 0, p["verdict"], "anton", 54, p.get("verdict_col", RED), WHITE, pad=36, track=2)
+            c.restore()
+
+
+def archive_reveal(c, S, T):
+    """Full-screen atmospheric historical spotlight: year stamp, glowing emblem, timed fact reveals."""
+    p = S.p
+    grad(c, 0, VH, p.get("bg0", "#140E09"), p.get("bg1", "#261A10"))
+    fl = 0.88 + 0.08 * math.sin(T * 5.2) + 0.04 * math.sin(T * 13.7)
+    g = skia.GradientShader.MakeRadial((VW / 2, 790), 540, [C(p.get("glow", "#D49A45"), 0.34 * fl), C("#000000", 0.0)])
+    c.drawRect(skia.Rect.MakeWH(VW, VH), skia.Paint(Shader=g))
+    # drifting archival dust motes
+    rnd = random.Random(p.get("seed", 19))
+    for _ in range(38):
+        x = (rnd.random() * VW + T * (6 + rnd.random() * 14)) % VW
+        y = (rnd.random() * VH - T * (8 + rnd.random() * 16)) % VH
+        circle(c, x, y, 1.5 + rnd.random() * 2.5, "#F2DFB6", 0.18 + 0.14 * math.sin(T * 2 + x))
+
+    k0 = back(clamp(S.t / 0.38))
+    c.save(); c.translate(VW / 2, 600); c.scale(k0, k0)
+    if p.get("year"):
+        pill(c, 0, -24, p["year"], "black", 30, "#6E3B1D", "#FBE8C2", pad=26, track=4)
+    if p.get("name"):
+        big_size = min(96, 96 * 960 / max(1, D.text_w(p["name"], "anton", 96)))
+        text(c, p["name"], 0, 62, "anton", big_size, "#FFF4DD", shadow=10)
+    c.restore()
+
+    # center glowing emblem or icon
+    cy = 855
+    circle(c, VW / 2, cy, 138, "#2C1E12", 0.92)
+    circle(c, VW / 2, cy, 138, GOLD, 0.75, 5)
+    if p.get("icon") and p["icon"] in D.ICONS:
+        c.save(); c.translate(VW / 2, cy)
+        scale_pulse = 1.0 + 0.03 * math.sin(T * 2.5)
+        c.scale(scale_pulse, scale_pulse)
+        D.icon(c, p["icon"], 0, 0, 175)
+        c.restore()
+    elif p.get("badge"):
+        text(c, p["badge"], VW / 2, cy, "anton", 92, GOLD, shadow=8)
+
+    facts = p.get("facts", [])
+    for i, f in enumerate(facts):
+        fy = 1070 + i * 98
+        kf = back(clamp((S.t - S.at(f.get("at", 0.3 + i * 0.7))) / 0.35))
+        if kf <= 0:
+            continue
+        c.save(); c.translate(VW / 2, fy); c.scale(kf, kf)
+        rrect(c, -455, -36, 910, 72, 16, "#241910", 0.92)
+        rrect(c, -455, -36, 910, 72, 16, f.get("col", GOLD), 0.75, 3)
+        fsize = min(40, 40 * 840 / max(1, D.text_w(f["text"], "black", 40)))
+        text(c, f["text"], 0, 0, "black", fsize, f.get("text_col", WHITE), track=1)
+        c.restore()
+
+
+def versus_scale(c, S, T):
+    """Full-screen dramatic side-by-side scale/ratio showdown with animated circles & multiplier badge."""
+    p = S.p
+    grad(c, 0, VH, p.get("bg0", "#060916"), p.get("bg1", "#121D38"))
+    if p.get("stars", True):
+        stars(c, T, seed=11, n=90)
+    line(c, VW / 2, 570, VW / 2, 1280, WHITE, 2, 0.14)
+
+    left, right = p["left"], p["right"]
+    kl = back(clamp((S.t - S.at(left.get("at", 0.1))) / 0.42))
+    kr = back(clamp((S.t - S.at(right.get("at", 0.6))) / 0.42))
+
+    for side, cx, k in ((left, 275, kl), (right, 805, kr)):
+        if k <= 0:
+            continue
+        col = side.get("col", GOLD)
+        rad = side.get("r", 120) * k
+        cy = 890
+        g = skia.GradientShader.MakeRadial((cx, cy), max(10, rad * 1.65), [C(col, 0.42), C(col, 0.0)])
+        c.drawCircle(cx, cy, max(10, rad * 1.65), skia.Paint(Shader=g, AntiAlias=True))
+        if side.get("world") in WORLDS:
+            ball(c, cx, cy, max(6, rad), side["world"], T)
+        else:
+            circle(c, cx, cy, max(6, rad), col, 0.95)
+            circle(c, cx, cy, max(6, rad), WHITE, 0.28, 4)
+        text(c, side["name"], cx, 635, "black", 36, WHITE, clamp(k * 2), track=2)
+        val_sz = min(84, 84 * 450 / max(1, D.text_w(side["show"], "anton", 84)))
+        text(c, side["show"], cx, 1135, "anton", val_sz, col, clamp(k * 2), shadow=8)
+        if side.get("sub"):
+            text(c, side["sub"], cx, 1205, "bold", 26, "#A9B9D8", clamp(k * 2))
+
+    km = back(clamp((S.t - S.at(p.get("mid_at", right.get("at", 0.6)))) / 0.32))
+    if km > 0:
+        c.save(); c.translate(VW / 2, 890); c.scale(km, km)
+        circle(c, 0, 0, 52, "#0B1122", 0.96); circle(c, 0, 0, 52, GOLD, 0.9, 4)
+        text(c, p.get("mid", "VS"), 0, 0, "anton", 48, GOLD)
+        c.restore()
+
+    if p.get("ratio"):
+        krat = back(clamp((S.t - S.at(p.get("ratio_at", "end-2.0"))) / 0.38))
+        if krat > 0:
+            c.save(); c.translate(VW / 2, 1300); c.scale(krat, krat)
+            pill(c, 0, 0, p["ratio"], "anton", 54, p.get("ratio_col", RED), WHITE, pad=36, track=2)
+            c.restore()
+
+
+KINDS = {
+    "claw": claw,
+    "surgery": surgery,
+    "world": world,
+    "drop": drop,
+    "money": money,
+    "heights": heights,
+    "price_split": price_split,
+    "archive_reveal": archive_reveal,
+    "versus_scale": versus_scale,
+}
 
 
 def probe(c, S):
@@ -339,6 +484,19 @@ def probe(c, S):
     elif S.kind == "drop":
         for r in p["rows"]:
             S.k(S.at(p["at"]) + math.sqrt(200 / r["g"]), .3, ease_out, "stamp")
+    elif S.kind == "price_split":
+        for i, r in enumerate(p.get("rows", [])):
+            S.k(S.at(r.get("at", 0.2 + i * 0.5)), .3, ease_out, "ding")
+        if p.get("verdict"):
+            S.k(S.at(p.get("verdict_at", "end-2.0")), .3, ease_out, "stamp")
+    elif S.kind == "archive_reveal":
+        for i, f in enumerate(p.get("facts", [])):
+            S.k(S.at(f.get("at", 0.3 + i * 0.7)), .3, ease_out, "pop")
+    elif S.kind == "versus_scale":
+        S.k(S.at(p["left"].get("at", 0.1)), .3, ease_out, "pop")
+        S.k(S.at(p["right"].get("at", 0.6)), .3, ease_out, "boom")
+        if p.get("ratio"):
+            S.k(S.at(p.get("ratio_at", "end-2.0")), .3, ease_out, "stamp")
     else:
         for r in p["rows"]:
             S.k(S.at(r["at"]), .3, ease_out, "ding" if S.kind == "money" else "pop")
