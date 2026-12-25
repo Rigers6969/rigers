@@ -1,0 +1,23 @@
+# Read-only: checks that the saved YouTube login opens each channel. It posts nothing.
+name: Check logins
+on:
+  push:
+    branches: [claude/sweet-dijkstra-lyzrb5]
+    paths: [.github/workflows/check-logins.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'Rigers6969/rigers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q google-api-python-client google-auth
+      - run: python autopost/post.py logins
+        env:
+          YOUTUBE_LOGIN: ${{ secrets.YOUTUBE_LOGIN }}
