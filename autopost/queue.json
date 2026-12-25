@@ -4,6 +4,9 @@
   {"channel": "inside-you-lab",  "at": "2026-12-25T18:00", "src": "shorts_src/iyl01_noise_3am"},
   {"channel": "maps-gone-wrong", "at": "2026-12-25T18:45", "src": "shorts_src/mgw01_wrong_place"},
   {"channel": "how-big-really",  "at": "2026-12-25T19:30", "src": "shorts_src/hbr01_marble_star"},
+  {"channel": "what-if-lab",     "at": "2026-12-25T22:30", "src": "shorts_src/day17_hold_sneeze"},
+  {"channel": "how-they-profit", "at": "2026-12-25T23:05", "src": "longs_src/shorts_htp19_ikea_maze"},
+  {"channel": "forgotten-lab",   "at": "2026-12-25T23:40", "src": "longs_src/shorts_fl19_postit_glue"},
 
   {"channel": "what-if-lab",     "at": "2026-12-26T09:00", "src": "longs_src/shorts_wil24_mariana_phone"},
   {"channel": "how-they-profit", "at": "2026-12-26T10:00", "src": "longs_src/shorts_htp17_delta_miles"},
@@ -21,9 +24,7 @@
   {"channel": "what-if-lab",     "at": "2026-12-27T17:00", "src": "shorts_src/day16_awake_3_days"},
   {"channel": "forgotten-lab",   "at": "2026-12-27T18:00", "src": "longs_src/fl02_hela", "long": true},
 
-  {"channel": "what-if-lab",     "at": "2026-12-28T09:00", "src": "shorts_src/day17_hold_sneeze"},
-  {"channel": "how-they-profit", "at": "2026-12-28T10:00", "src": "longs_src/shorts_htp19_ikea_maze"},
-  {"channel": "forgotten-lab",   "at": "2026-12-28T11:00", "src": "longs_src/shorts_fl19_postit_glue"},
+  {"channel": "what-if-lab",     "at": "2026-12-28T09:00", "src": "shorts_src/day03_no_tilt"},
   {"channel": "what-if-lab",     "at": "2026-12-28T16:30", "src": "longs_src/wil01_earth_stops", "long": true},
   {"channel": "what-if-lab",     "at": "2026-12-28T18:30", "src": "longs_src/shorts_wil26_speed_of_light"},
 
