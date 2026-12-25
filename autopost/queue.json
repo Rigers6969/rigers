@@ -1,23 +1,8 @@
 {
- "mode": "off",
+ "mode": "on",
  "videos": [
-  {"channel": "what-if-lab", "at": "2026-12-24T09:00", "src": "longs_src/shorts_wil20_spin"},
-  {"channel": "what-if-lab", "at": "2026-12-24T15:00", "src": "shorts_src/day14_wake_sleepwalker"},
-  {"channel": "what-if-lab", "at": "2026-12-24T21:00", "src": "shorts_src/day15_sun_black_hole"},
-  {"channel": "how-they-profit", "at": "2026-12-24T09:00", "src": "longs_src/shorts_htp11_glasses"},
-  {"channel": "how-they-profit", "at": "2026-12-24T15:00", "src": "longs_src/shorts_htp10_keep100"},
-  {"channel": "how-they-profit", "at": "2026-12-24T21:00", "src": "longs_src/shorts_htp12_rolls"},
-  {"channel": "forgotten-lab", "at": "2026-12-24T09:00", "src": "longs_src/shorts_fl11_laennec"},
-  {"channel": "forgotten-lab", "at": "2026-12-24T15:00", "src": "longs_src/shorts_fl10_stmartin"},
-  {"channel": "forgotten-lab", "at": "2026-12-24T21:00", "src": "longs_src/shorts_fl12_thomas"},
-  {"channel": "what-if-lab", "at": "2026-12-25T09:00", "src": "longs_src/shorts_wil21_shrink"},
-  {"channel": "what-if-lab", "at": "2026-12-25T15:00", "src": "shorts_src/day09_space_no_suit"},
-  {"channel": "what-if-lab", "at": "2026-12-25T21:00", "src": "shorts_src/day10_crack_knuckles"},
-  {"channel": "how-they-profit", "at": "2026-12-25T09:00", "src": "longs_src/shorts_htp13_fourpills"},
-  {"channel": "how-they-profit", "at": "2026-12-25T15:00", "src": "longs_src/shorts_htp15_claw"},
-  {"channel": "how-they-profit", "at": "2026-12-25T21:00", "src": "longs_src/shorts_htp14_salary"},
-  {"channel": "forgotten-lab", "at": "2026-12-25T09:00", "src": "longs_src/shorts_fl15_barry"},
-  {"channel": "forgotten-lab", "at": "2026-12-25T15:00", "src": "longs_src/shorts_fl13_crawford"},
-  {"channel": "forgotten-lab", "at": "2026-12-25T21:00", "src": "longs_src/shorts_fl14_pastrana"}
+  {"channel": "inside-you-lab", "at": "2026-12-25T18:00", "src": "shorts_src/iyl01_noise_3am"},
+  {"channel": "maps-gone-wrong", "at": "2026-12-25T18:00", "src": "shorts_src/mgw01_wrong_place"},
+  {"channel": "how-big-really", "at": "2026-12-25T18:00", "src": "shorts_src/hbr01_marble_star"}
  ]
 }
