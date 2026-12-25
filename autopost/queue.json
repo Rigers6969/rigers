@@ -10,6 +10,9 @@
   {"channel": "forgotten-lab",   "at": "2026-12-26T11:00", "src": "longs_src/shorts_fl17_pacemaker"},
   {"channel": "what-if-lab",     "at": "2026-12-26T17:00", "src": "longs_src/shorts_wil23_no_oxygen_5s"},
   {"channel": "forgotten-lab",   "at": "2026-12-26T18:00", "src": "longs_src/shorts_fl22_newton_bubble"},
+  {"channel": "maps-gone-wrong", "at": "2026-12-26T18:37", "src": "shorts_src/mgw02_moon_lands"},
+  {"channel": "inside-you-lab",  "at": "2026-12-26T19:08", "src": "shorts_src/iyl02_stand_up"},
+  {"channel": "how-big-really",  "at": "2026-12-26T19:43", "src": "shorts_src/hbr02_ocean_deep"},
 
   {"channel": "what-if-lab",     "at": "2026-12-27T09:30", "src": "longs_src/shorts_wil25_earth_tunnel"},
   {"channel": "how-they-profit", "at": "2026-12-27T10:30", "src": "longs_src/shorts_htp18_buffet_math"},
