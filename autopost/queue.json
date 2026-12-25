@@ -1,16 +1,35 @@
 {
  "mode": "on",
  "videos": [
-  {"channel": "what-if-lab", "at": "2026-12-26T09:00", "src": "longs_src/shorts_wil22_neutron_spoon"},
-  {"channel": "how-they-profit", "at": "2026-12-26T09:45", "src": "longs_src/shorts_htp16_starbucks_bank"},
-  {"channel": "forgotten-lab", "at": "2026-12-26T10:30", "src": "longs_src/shorts_fl16_penicillin"},
-  {"channel": "what-if-lab", "at": "2026-12-26T17:00", "src": "longs_src/shorts_wil23_no_oxygen_5s"},
-  {"channel": "how-they-profit", "at": "2026-12-26T17:45", "src": "longs_src/shorts_htp17_delta_miles"},
-  {"channel": "forgotten-lab", "at": "2026-12-26T18:30", "src": "longs_src/shorts_fl17_pacemaker"},
-  {"channel": "what-if-lab", "at": "2026-12-27T10:00", "src": "shorts_src/day16_awake_3_days"},
-  {"channel": "how-they-profit", "at": "2026-12-27T11:00", "src": "longs_src/shorts_htp18_buffet_math"},
-  {"channel": "forgotten-lab", "at": "2026-12-27T12:00", "src": "longs_src/shorts_fl18_microwave"},
+  {"channel": "what-if-lab",     "at": "2026-12-26T09:00", "src": "longs_src/shorts_wil24_mariana_phone"},
+  {"channel": "how-they-profit", "at": "2026-12-26T10:00", "src": "longs_src/shorts_htp17_delta_miles"},
+  {"channel": "forgotten-lab",   "at": "2026-12-26T11:00", "src": "longs_src/shorts_fl17_pacemaker"},
+  {"channel": "what-if-lab",     "at": "2026-12-26T17:00", "src": "longs_src/shorts_wil23_no_oxygen_5s"},
+  {"channel": "forgotten-lab",   "at": "2026-12-26T18:00", "src": "longs_src/shorts_fl22_newton_bubble"},
+
+  {"channel": "what-if-lab",     "at": "2026-12-27T09:30", "src": "longs_src/shorts_wil25_earth_tunnel"},
+  {"channel": "how-they-profit", "at": "2026-12-27T10:30", "src": "longs_src/shorts_htp18_buffet_math"},
+  {"channel": "forgotten-lab",   "at": "2026-12-27T11:30", "src": "longs_src/shorts_fl18_microwave"},
   {"channel": "how-they-profit", "at": "2026-12-27T16:00", "src": "longs_src/htp02_mcdonalds", "long": true},
-  {"channel": "forgotten-lab", "at": "2026-12-27T17:30", "src": "longs_src/fl02_hela", "long": true}
+  {"channel": "what-if-lab",     "at": "2026-12-27T17:00", "src": "shorts_src/day16_awake_3_days"},
+  {"channel": "forgotten-lab",   "at": "2026-12-27T18:00", "src": "longs_src/fl02_hela", "long": true},
+
+  {"channel": "what-if-lab",     "at": "2026-12-28T09:00", "src": "longs_src/shorts_wil26_speed_of_light"},
+  {"channel": "how-they-profit", "at": "2026-12-28T10:00", "src": "longs_src/shorts_htp19_ikea_maze"},
+  {"channel": "forgotten-lab",   "at": "2026-12-28T11:00", "src": "longs_src/shorts_fl19_postit_glue"},
+  {"channel": "what-if-lab",     "at": "2026-12-28T17:30", "src": "longs_src/shorts_wil27_atoms_empty"},
+
+  {"channel": "what-if-lab",     "at": "2026-12-29T09:00", "src": "longs_src/shorts_wil28_sun_size"},
+  {"channel": "how-they-profit", "at": "2026-12-29T10:00", "src": "longs_src/shorts_htp20_razor_trap"},
+  {"channel": "forgotten-lab",   "at": "2026-12-29T11:00", "src": "longs_src/shorts_fl20_velcro_dog"},
+  {"channel": "what-if-lab",     "at": "2026-12-29T17:30", "src": "shorts_src/day13_chase_midnight"},
+
+  {"channel": "how-they-profit", "at": "2026-12-30T10:00", "src": "longs_src/shorts_htp21_luxury_margin"},
+  {"channel": "forgotten-lab",   "at": "2026-12-30T11:00", "src": "longs_src/shorts_fl21_potato_chips"},
+  {"channel": "what-if-lab",     "at": "2026-12-30T12:00", "src": "shorts_src/day11_earth_stops"},
+  {"channel": "how-they-profit", "at": "2026-12-30T16:30", "src": "longs_src/htp01_costco", "long": true},
+
+  {"channel": "what-if-lab",     "at": "2026-12-31T09:30", "src": "shorts_src/day03_no_tilt"},
+  {"channel": "how-they-profit", "at": "2026-12-31T10:30", "src": "longs_src/shorts_htp22_amazon_float"}
  ]
 }
