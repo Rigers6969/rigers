@@ -533,6 +533,8 @@ class Look:
     def overlay(self, img, shot, k, t, T):
         lay = Image.new("RGBA", (OW, OH), (0, 0, 0, 0))
         d = ScaledDraw(ImageDraw.Draw(lay), SCALE)
+        if hasattr(self.spec, "draw_under"):      # pictures that belong below the title, numbers and captions
+            self.spec.draw_under(d, k, shot, t, T, self.ctx)
         if T < self.title_end:
             draw_title(d, self.spec, T, 1 - ease((T - self.title_end + 0.15) / 0.15))
         elif self.loop_at is not None and T >= self.loop_at:

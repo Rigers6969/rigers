@@ -101,9 +101,8 @@ def render(v: dict) -> Path:
     cmd = [sys.executable, "explainer.py", str(v["src"])] + ([] if v["long"] else ["--vertical"])
     if v["src"].parent.name == "shorts_src":
         cmd = [sys.executable, "engine.py", str(v["src"])]
-    p = subprocess.run(cmd, cwd=ENGINE3D if "engine.py" in cmd else ENGINE, capture_output=True, text=True, timeout=3 * 3600)
-    if p.returncode and "engine.py" in cmd:      # the online voice may refuse a cloud machine: use the free local one
-        p = subprocess.run(cmd, cwd=ENGINE3D, capture_output=True, text=True, timeout=3 * 3600, env={**os.environ, "SHORTS_VOICE": "kokoro"})
+    p = subprocess.run(cmd, cwd=ENGINE3D if "engine.py" in cmd else ENGINE, capture_output=True, text=True, timeout=3 * 3600,
+                       env={**os.environ, "SHORTS_VOICE": "kokoro"})      # the free local voice, the same one as in the previews
     f = ROOT / "content" / v["slug"] / "final.mp4"
     if p.returncode or not f.exists() or f.stat().st_size < 300_000:
         raise RuntimeError("the video could not be made: " + (p.stderr or p.stdout).strip()[-400:])
