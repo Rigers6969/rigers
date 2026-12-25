@@ -1,8 +1,8 @@
 {
  "mode": "on",
  "videos": [
-  {"channel": "inside-you-lab", "at": "2026-12-25T18:00", "src": "shorts_src/iyl01_noise_3am"},
-  {"channel": "maps-gone-wrong", "at": "2026-12-25T18:00", "src": "shorts_src/mgw01_wrong_place"},
-  {"channel": "how-big-really", "at": "2026-12-25T18:00", "src": "shorts_src/hbr01_marble_star"}
+  {"channel": "maps-gone-wrong", "at": "2026-12-26T17:52", "src": "shorts_src/mgw02_moon_lands"},
+  {"channel": "inside-you-lab", "at": "2026-12-26T18:07", "src": "shorts_src/iyl02_stand_up"},
+  {"channel": "how-big-really", "at": "2026-12-26T18:24", "src": "shorts_src/hbr02_ocean_deep"}
  ]
 }
