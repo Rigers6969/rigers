@@ -3,7 +3,7 @@
 The owner set this plan on Dec 20 2026. A new session starts every morning at 08:13 UTC (09:13 Albania),
 reads this file, makes **tomorrow's** videos, sends them to the owner, updates the log below and pushes.
 
-**Autopilot is ON since Dec 23 (owner: "turn autopilot now").** Videos go out only through `autopost/` for these 3 channels. If the owner says "stop autopilot", set mode "off".
+**STOPPED Dec 24: the owner said "dont post anything or run anything". Make, schedule and post nothing until they ask again.** (Autopilot was on from Dec 23.) Videos go out only through `autopost/` for these 3 channels. If the owner says "stop autopilot", set mode "off".
 Send video files in the chat only for a video the robot failed to make.
 
 ## The plan (Albania time, UTC+1), the same for every channel

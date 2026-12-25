@@ -13,8 +13,8 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "autopost_login.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly",
           "https://www.googleapis.com/auth/yt-analytics.readonly"]
-CHANNELS = {"UCBL9FpFfYCo_foO8ohgUKUQ": "What If Lab (Deep Field44)", "UCVpRIQY8NPxzhnu3FbtvNbA": "How They Profit (How do they profit)",
-            "UCpcONHy4pAkJWkAyeDa4hYg": "The Forgotten Lab (THE Archive)"}
+CHANNELS = {"UC_WChbrNSn36HDcUqn3Ndpw": "Inside You Lab", "UCmIfhST62h_zfAqZfdo9vWA": "Maps Gone Wrong",
+            "UCLpAgOk3LpfScAMwhVuxJmA": "How Big Really"}
 
 
 def explain(exc: Exception) -> str:
@@ -54,7 +54,7 @@ def main() -> int:
     if OUT.exists():
         old = json.loads(OUT.read_text(encoding="utf-8"))
         if old.get("client_id") == data["client_id"]:
-            data["tokens"] = old["tokens"]
+            data["tokens"] = old["tokens"]      # logins of older channels stay in the file
     while True:
         left = [n for c, n in CHANNELS.items() if c not in data["tokens"]]
         print(f"\nConnected: {3 - len(left)} of 3")

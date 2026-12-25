@@ -1,6 +1,10 @@
 {
  "mode": "on",
  "videos": [
+  {"channel": "inside-you-lab",  "at": "2026-12-25T18:00", "src": "shorts_src/iyl01_noise_3am"},
+  {"channel": "maps-gone-wrong", "at": "2026-12-25T18:45", "src": "shorts_src/mgw01_wrong_place"},
+  {"channel": "how-big-really",  "at": "2026-12-25T19:30", "src": "shorts_src/hbr01_marble_star"},
+
   {"channel": "what-if-lab",     "at": "2026-12-26T09:00", "src": "longs_src/shorts_wil24_mariana_phone"},
   {"channel": "how-they-profit", "at": "2026-12-26T10:00", "src": "longs_src/shorts_htp17_delta_miles"},
   {"channel": "forgotten-lab",   "at": "2026-12-26T11:00", "src": "longs_src/shorts_fl17_pacemaker"},

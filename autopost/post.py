@@ -3,14 +3,17 @@ so no computer has to be on.
 
     python autopost/post.py check            # test the list + policy gate: no login, no render, no upload
     python autopost/post.py check --strict   # enforce policy gate even on historical entries
+    python autopost/post.py logins           # read-only check of saved channel logins
     python autopost/post.py run              # render + upload everything due in the next HOURS hours
-    python autopost/post.py report           # sync private YouTube Analytics across all 3 channels
+    python autopost/post.py report           # sync private YouTube Analytics across channels
+    python autopost/post.py dashboard        # build daily pre-production HTML dashboard
+    python autopost/post.py serve            # run luxury local Command Suite server (port 8744)
 
 queue.json: {"mode": "off" | "test" | "on", "videos": [{"channel": "what-if-lab", "at": "2026-12-26T09:00", "src": "longs_src/shorts_x"}]}
   off  = nothing happens
   test = the first due video of each channel is uploaded as PRIVATE with TEST in the title, nothing goes public
   on   = each video is uploaded privately with a publish time; YouTube makes it public at that minute
-"at" is Albania time. src is a folder with spec.py: longs_src/* (explainer.py) or shorts_src/day* (engine.py, 3D scenes); long videos add "long": true.
+"at" is Albania time. src is a folder with spec.py: longs_src/* (explainer.py) or shorts_src/* (engine.py, 3D scenes); long videos add "long": true.
 
 Login: the YOUTUBE_LOGIN secret (made by connect_autopost.ps1). It is never printed. A video whose title is already on the
 channel (public, private or scheduled) is never uploaded again, so running this twice is safe.
@@ -46,6 +49,9 @@ CHANNELS = {
     "what-if-lab": "UCBL9FpFfYCo_foO8ohgUKUQ",
     "how-they-profit": "UCVpRIQY8NPxzhnu3FbtvNbA",
     "forgotten-lab": "UCpcONHy4pAkJWkAyeDa4hYg",
+    "inside-you-lab": "UC_WChbrNSn36HDcUqn3Ndpw",
+    "maps-gone-wrong": "UCmIfhST62h_zfAqZfdo9vWA",
+    "how-big-really": "UCLpAgOk3LpfScAMwhVuxJmA",
 }
 MAX_A_DAY = 5       # hard upper bound per channel (policy.py further caps Shorts at 2/day/channel)
 
@@ -153,7 +159,7 @@ def render(v: dict) -> Path:
     cmd = [sys.executable, "explainer.py", str(v["src"])] + ([] if v["long"] else ["--vertical"])
     if v["src"].parent.name == "shorts_src":
         cmd = [sys.executable, "engine.py", str(v["src"])]
-    env = dict(os.environ)
+    env = {**os.environ, "SHORTS_VOICE": "kokoro"}
     if v.get("native_1080"):
         env["SHORTS_SCALE"] = "1"
     cwd = ENGINE3D if "engine.py" in cmd else ENGINE
@@ -199,7 +205,7 @@ def body(v: dict, mode: str, now: dt.datetime) -> dict:
             "tags": up.get("tags", []),
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
-            "categoryId": "28" if v["channel"] == "what-if-lab" else "27",
+            "categoryId": "28" if v["channel"] in ("what-if-lab", "inside-you-lab", "how-big-really") else "27",
         },
         "status": status,
     }
@@ -227,8 +233,28 @@ def upload(yt, v: dict, f: Path, mode: str) -> str:
     return r["id"]
 
 
+def check_logins() -> int:
+    """Read-only: does the saved login open each channel? Posts nothing."""
+    info, bad = json.loads(os.environ["YOUTUBE_LOGIN"]), 0
+    for s in [info["client_id"], info["client_secret"], *info["tokens"].values()]:
+        print(f"::add-mask::{s}")
+    for name, cid in CHANNELS.items():
+        if cid not in info["tokens"]:
+            print(f"{name}: not connected")
+            continue
+        try:
+            login(cid, info)
+            print(f"{name}: OK")
+        except Exception as exc:
+            print(f"{name}: login failed ({type(exc).__name__}: {str(exc)[:200]})")
+            bad += 1
+    return 1 if bad else 0
+
+
 def main() -> int:
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
+    if what == "logins":
+        return check_logins()
     if what == "report":
         return analytics_sync.main(sys.argv[2:])
     if what == "dashboard":
