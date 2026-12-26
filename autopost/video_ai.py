@@ -88,6 +88,52 @@ def _image_to_data_uri(image_path: pathlib.Path) -> str:
     return f"data:{mime};base64,{b64}"
 
 
+def generate_fal_image(
+    prompt: str,
+    out_path: pathlib.Path,
+    *,
+    endpoint: str = "fal-ai/flux-pro/v1.1",
+    image_size: str = "portrait_16_9",
+    force: bool = False,
+) -> pathlib.Path:
+    """Generate a crisp 9:16 keyframe image via fal.ai and cache it to disk."""
+    out_path = pathlib.Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.exists() and out_path.stat().st_size > 10_000 and not force:
+        print(f"  [cache] Reusing {out_path.name}")
+        return out_path
+
+    fal_key = load_fal_key()
+    headers = {
+        "Authorization": f"Key {fal_key}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "prompt": prompt,
+        "image_size": image_size,
+        "output_format": "jpeg",
+        "safety_tolerance": "2",
+    }
+    url = f"https://fal.run/{endpoint}"
+    print(f"  [fal-img] Generating {out_path.name} -> {endpoint} ...")
+    resp = requests.post(url, headers=headers, json=payload, timeout=120)
+    if resp.status_code >= 400:
+        raise FalError(f"fal.ai image failed (HTTP {resp.status_code}): {resp.text[:300]}")
+    data = resp.json()
+    imgs = data.get("images") or []
+    img_url = imgs[0].get("url") if imgs else (data.get("image") or {}).get("url")
+    if not img_url:
+        raise FalError(f"fal.ai image missing url: {str(data)[:300]}")
+    with requests.get(img_url, stream=True, timeout=60) as dl:
+        dl.raise_for_status()
+        with open(out_path, "wb") as f:
+            for chunk in dl.iter_content(chunk_size=65536):
+                if chunk:
+                    f.write(chunk)
+    print(f"  [fal-img] Saved {out_path.name} ({out_path.stat().st_size / 1024:.0f} KB)")
+    return out_path
+
+
 def generate_fal_clip(
     prompt: str,
     out_path: pathlib.Path,
