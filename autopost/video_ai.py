@@ -217,7 +217,10 @@ async def _tts_with_words(text: str, mp3_path: pathlib.Path, voice: str = "en-US
     for attempt in range(4):
         v = voices_to_try[min(attempt, len(voices_to_try) - 1)]
         try:
-            comm = edge_tts.Communicate(text, voice=v, rate=rate)
+            try:
+                comm = edge_tts.Communicate(text, voice=v, rate=rate, boundary="WordBoundary")
+            except TypeError:
+                comm = edge_tts.Communicate(text, voice=v, rate=rate)
             words: list[dict[str, Any]] = []
             with open(mp3_path, "wb") as f:
                 async for chunk in comm.stream():
@@ -356,6 +359,17 @@ def build_ai_short(
         words = asyncio.run(_tts_with_words(sc.narration, mp3_path, voice=voice, rate=rate))
         aud_dur = _ffprobe_duration(mp3_path)
         seg_dur = aud_dur + 0.14  # tight viral pacing
+
+        # Fallback word timing if TTS engine omitted WordBoundary events
+        if not words:
+            tokens = [tok for tok in sc.narration.split() if tok.strip()]
+            total_w = sum(max(2, len(t)) for t in tokens) or 1
+            t_pos = 0.04
+            usable = max(0.3, aud_dur - 0.08)
+            for tok in tokens:
+                wdur = usable * (max(2, len(tok)) / total_w)
+                words.append({"text": tok, "start": t_pos, "dur": wdur})
+                t_pos += wdur
 
         # Pad audio slightly to match seg_dur
         wav_path = audio_dir / f"{idx:02d}_{sc.id}.wav"
