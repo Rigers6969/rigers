@@ -212,21 +212,31 @@ class SceneSpec:
 async def _tts_with_words(text: str, mp3_path: pathlib.Path, voice: str = "en-US-AndrewMultilingualNeural", rate: str = "+12%") -> list[dict[str, Any]]:
     import edge_tts
 
-    comm = edge_tts.Communicate(text, voice=voice, rate=rate)
-    words: list[dict[str, Any]] = []
-    with open(mp3_path, "wb") as f:
-        async for chunk in comm.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                words.append(
-                    {
-                        "text": chunk["text"],
-                        "start": chunk["offset"] / 1e7,
-                        "dur": chunk["duration"] / 1e7,
-                    }
-                )
-    return words
+    voices_to_try = [voice, "en-US-GuyNeural", "en-GB-RyanNeural"]
+    last_err: Exception | None = None
+    for attempt in range(4):
+        v = voices_to_try[min(attempt, len(voices_to_try) - 1)]
+        try:
+            comm = edge_tts.Communicate(text, voice=v, rate=rate)
+            words: list[dict[str, Any]] = []
+            with open(mp3_path, "wb") as f:
+                async for chunk in comm.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        words.append(
+                            {
+                                "text": chunk["text"],
+                                "start": chunk["offset"] / 1e7,
+                                "dur": chunk["duration"] / 1e7,
+                            }
+                        )
+            if mp3_path.exists() and mp3_path.stat().st_size > 500:
+                return words
+        except Exception as e:
+            last_err = e
+            await asyncio.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"Edge-TTS failed after retries: {last_err}")
 
 
 def _ffprobe_duration(path: pathlib.Path) -> float:
@@ -322,7 +332,25 @@ def build_ai_short(
     audio_parts: list[pathlib.Path] = []
     cursor = 0.0
 
-    for idx, sc in enumerate(scenes, 1):
+    # Generate all missing fal.ai clips in parallel (saves 4x wall-clock time!)
+    from concurrent.futures import ThreadPoolExecutor
+
+    raw_paths = [clips_dir / f"{idx:02d}_{sc.id}_raw.mp4" for idx, sc in enumerate(scenes, 1)]
+    with ThreadPoolExecutor(max_workers=min(5, len(scenes))) as pool:
+        futs = [
+            pool.submit(
+                generate_fal_clip,
+                sc.video_prompt,
+                raw_path,
+                preset=sc.preset,
+                image_path=sc.image_path,
+            )
+            for sc, raw_path in zip(scenes, raw_paths)
+        ]
+        for fut in futs:
+            fut.result()
+
+    for idx, (sc, raw_clip) in enumerate(zip(scenes, raw_paths), 1):
         print(f"\n=== Scene {idx}/{len(scenes)}: {sc.id} ===")
         mp3_path = audio_dir / f"{idx:02d}_{sc.id}.mp3"
         words = asyncio.run(_tts_with_words(sc.narration, mp3_path, voice=voice, rate=rate))
@@ -360,14 +388,6 @@ def build_ai_short(
                 }
             )
         cursor += seg_dur
-
-        raw_clip = clips_dir / f"{idx:02d}_{sc.id}_raw.mp4"
-        generate_fal_clip(
-            sc.video_prompt,
-            raw_clip,
-            preset=sc.preset,
-            image_path=sc.image_path,
-        )
 
         # Normalize clip to 1080x1920 30fps, exact seg_dur (speed-fit smoothly if needed)
         clip_dur = _ffprobe_duration(raw_clip)
