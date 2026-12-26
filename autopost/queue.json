@@ -22,6 +22,9 @@
   {"channel": "how-they-profit", "at": "2026-12-27T16:00", "src": "longs_src/htp02_mcdonalds", "long": true},
   {"channel": "what-if-lab",     "at": "2026-12-27T17:00", "src": "shorts_src/day21_hold_breath"},
   {"channel": "forgotten-lab",   "at": "2026-12-27T18:00", "src": "longs_src/fl02_hela", "long": true},
+  {"channel": "inside-you-lab",  "at": "2026-12-27T19:04", "src": "shorts_src/iyl03_hot_chili"},
+  {"channel": "maps-gone-wrong", "at": "2026-12-27T19:46", "src": "shorts_src/mgw03_bigger_than"},
+  {"channel": "how-big-really",  "at": "2026-12-27T20:23", "src": "shorts_src/hbr03_megalodon"},
 
   {"channel": "what-if-lab",     "at": "2026-12-28T09:00", "src": "shorts_src/day22_drink_saltwater"},
   {"channel": "forgotten-lab",   "at": "2026-12-28T11:00", "src": "longs_src/shorts_fl24_slinky_spring"},
