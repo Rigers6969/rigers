@@ -72,6 +72,10 @@ def apply_chapters(description: str, chapters: list[str]) -> str:
     return description
 
 
+# The owner stopped these on 2026-12-27: their lines are ignored, whoever adds them, until the owner asks again.
+STOPPED = {"what-if-lab", "how-they-profit", "forgotten-lab"}
+
+
 def load_queue(*, strict: bool = False, now: dt.datetime | None = None) -> tuple[str, list[dict]]:
     q = json.loads((ROOT / "autopost" / "queue.json").read_text(encoding="utf-8"))
     mode, out, seen, per_day = q["mode"], [], set(), {}
@@ -79,6 +83,8 @@ def load_queue(*, strict: bool = False, now: dt.datetime | None = None) -> tuple
         raise SystemExit(f"mode must be off, test or on, not {mode!r}")
     sys.path[:0] = [str(ENGINE), str(ENGINE3D)]
     for it in q["videos"]:
+        if it["channel"] in STOPPED:
+            continue
         src = (ROOT / it["src"]).resolve()
         if it["channel"] not in CHANNELS or ROOT not in src.parents or not (src / "spec.py").exists():
             raise SystemExit(f"bad line in queue.json: {it}")

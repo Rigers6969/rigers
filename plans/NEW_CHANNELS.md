@@ -30,3 +30,7 @@ Every day, for tomorrow:
 - Refresh: run the "Private numbers" workflow, unlock its log with the private key, run `private_numbers/build.py numbers.json say.json`, publish to the same private artifact.
 - The private key lives only in the session's scratchpad. If it is gone, make a new pair and commit only the new `key.pub`.
 - The rules for ad money double on Feb 1, 2027 (1,000 subs + 20M Shorts views in 90 days, or 8,000 long-video hours).
+
+## STOPPED on Dec 27, 2026 by the owner
+- The 3 old channels (Deep Field44, How do they profit, THE Archive): never post there again unless the owner asks.
+- The whole autopilot is paused "for some days": queue mode is off, the Autopost workflow is disabled on GitHub, and the daily task is off. Turn all three back on only when the owner says so, for the 3 new channels only.
