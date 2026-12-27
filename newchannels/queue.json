@@ -1,0 +1,14 @@
+{
+ "mode": "on",
+ "max_shorts_per_day": 3,
+ "stopped": ["what-if-lab", "how-they-profit", "forgotten-lab"],
+ "videos": [
+  {"channel": "maps-gone-wrong", "at": "2026-12-27T20:26", "src": "shorts_src/mgw05_on_the_moon"},
+  {"channel": "how-big-really",  "at": "2026-12-27T20:59", "src": "shorts_src/hbr05_sun_size"},
+  {"channel": "inside-you-lab",  "at": "2026-12-27T21:33", "src": "shorts_src/iyl05_brain_freeze"},
+
+  {"channel": "maps-gone-wrong", "at": "2026-12-28T19:17", "src": "shorts_src/mgw04_russia_africa"},
+  {"channel": "how-big-really",  "at": "2026-12-28T19:58", "src": "shorts_src/hbr04_moon_distance"},
+  {"channel": "inside-you-lab",  "at": "2026-12-28T20:41", "src": "shorts_src/iyl04_foot_asleep"}
+ ]
+}

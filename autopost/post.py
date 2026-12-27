@@ -77,13 +77,15 @@ STOPPED = {"how-they-profit", "forgotten-lab", "inside-you-lab", "maps-gone-wron
 
 
 def load_queue(*, strict: bool = False, now: dt.datetime | None = None) -> tuple[str, list[dict]]:
-    q = json.loads((ROOT / "autopost" / "queue.json").read_text(encoding="utf-8"))
+    # AUTOPOST_QUEUE: another list with its own rules (newchannels/queue.json: the owner's 3 new channels, 3 Shorts a day each)
+    q = json.loads((ROOT / (os.environ.get("AUTOPOST_QUEUE") or "autopost/queue.json")).read_text(encoding="utf-8"))
+    stopped = set(q.get("stopped", STOPPED))
     mode, out, seen, per_day = q["mode"], [], set(), {}
     if mode not in ("off", "test", "on"):
         raise SystemExit(f"mode must be off, test or on, not {mode!r}")
     sys.path[:0] = [str(ENGINE), str(ENGINE3D)]
     for it in q["videos"]:
-        if it["channel"] in STOPPED:
+        if it["channel"] in stopped:
             continue
         src = (ROOT / it["src"]).resolve()
         if it["channel"] not in CHANNELS or ROOT not in src.parents or not (src / "spec.py").exists():
@@ -120,7 +122,8 @@ def load_queue(*, strict: bool = False, now: dt.datetime | None = None) -> tuple
     out = sorted(out, key=lambda v: v["at"])
     check_now = now or dt.datetime.now(TZ)
     focus_channel = q.get("focus_channel")
-    rep = policy.validate_schedule(out, now=check_now, only_future=not strict, focus_channel=focus_channel)
+    rep = policy.validate_schedule(out, now=check_now, only_future=not strict, focus_channel=focus_channel,
+                                   max_shorts_per_day=int(q.get("max_shorts_per_day", policy.MAX_SHORTS_PER_DAY)))
     for w in rep.warnings:
         print(f"POLICY WARN: {w}", flush=True)
     if not rep.ok:
