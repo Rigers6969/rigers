@@ -77,7 +77,7 @@ async function refresh(){
     else if(/blocked|referer|restrict/i.test(e.message))m="The key has a restriction that blocks this page. In Google, edit the key, set Application restrictions to None and allow YouTube Data API v3.";
     else m="YouTube answered with error "+c+".";
     $("st").textContent=quota?"Daily limit reached, back tomorrow morning":"Not live";
-    if(m){$("key").hidden=false;$("msg").textContent=m+(c?" ("+c+" "+String(e.message).slice(0,80)+")":"")}
+    $("msg").textContent="";if(m){$("key").hidden=false;$("msg").textContent=m+(c?" ("+c+" "+String(e.message).slice(0,80)+")":"")}
   }
   busy=false;left=EVERY;draw()}
 async function getPlan(){try{
