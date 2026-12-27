@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My YouTube Channels</title>
-<meta name="claude:search" content="Private YouTube analytics dashboard for six channels. Pick a channel to see only its own page: views, subscribers, a chart of views, where people stop watching, every video as a poster, how viewers find it, and progress to ad money. White, editorial, like a fashion magazine.">
+<meta name="claude:search" content="Private YouTube analytics dashboard for Maps Gone Wrong, Inside You Lab and How Big Really. Pick a channel to see only its own page: views, subscribers, a chart of views, where people stop watching, every video as a poster, how viewers find it, and progress to ad money. White, editorial, like a fashion magazine.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--ink:#0c0c0c;--dim:#6a6a6a;--line:#e4e4e4;--soft:#f5f5f5;--gold:#94712a}
@@ -56,7 +56,7 @@ footer{padding-block:32px 56px;color:var(--dim);font-size:14px}[hidden]{display:
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),F=n=>Math.round(n).toLocaleString('en'),S=n=>n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e4?+(n/1e3).toFixed(1)+'K':F(n);
 const T=t=>E(String(t).replace(/#\S*/g,'').replace(/\p{Extended_Pictographic}|\p{Regional_Indicator}|\uFE0F|\u200D|\p{Emoji_Modifier}/gu,'').replace(/\s+/g,' ').trim()||'Untitled'),L=v=>'https://www.youtube.com/'+(v.kind=='SHORT'?'shorts/':'watch?v=')+encodeURIComponent(v.id);
 const day=a=>new Date(a).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),ago=h=>h<1.5?'1 hour ago':h<48?Math.round(h)+' hours ago':h<1440?Math.round(h/24)+' days ago':Math.round(h/730)+' months ago';
-const CH=[['maps-gone-wrong','Maps Gone Wrong'],['inside-you-lab','Inside You Lab'],['how-big-really','How Big Really'],['what-if-lab','Deep Field44'],['how-they-profit','How do they profit'],['forgotten-lab','THE Archive']];
+const CH=[['maps-gone-wrong','Maps Gone Wrong'],['inside-you-lab','Inside You Lab'],['how-big-really','How Big Really']];
 const TR={SHORTS:'Shorts feed',YT_SEARCH:'YouTube search',YT_OTHER_PAGE:'Other YouTube pages',YT_CHANNEL:'Your channel page',SUBSCRIBER:'Subscriptions and home',RELATED_VIDEO:'Suggested videos',EXT_URL:'Links outside YouTube',NO_LINK_OTHER:'Direct link',NOTIFICATION:'Notifications',PLAYLIST:'Playlists',HASHTAGS:'Hashtags',SOUND_PAGE:'Sound pages'};
 const land=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)}catch{return c}},img=v=>`<img src="${E(PIC[v.id]||'')}" alt="">`;
 let D,PIC={},cur='',mode='video',srt='views',all=false,pick='',P=[];
@@ -88,7 +88,7 @@ const draw=()=>{const c=CH.find(c=>c[0]==cur),V=D.videos,top=[...V].sort((a,b)=>
  const left=Math.ceil((new Date(2027,1,1)-new Date())/864e5);$('dl').textContent=left>0?left+' days until the rules get harder':'';
  $('road').innerHTML=[['Subscribers',D.subs,1000],['Shorts views in 90 days',D.shorts90,2e7],['Hours on long videos',D.longHours,8000]].map(r=>`<div><p class="n">${r[1]<10?+r[1].toFixed(1):F(r[1])}</p><i><u style="width:${Math.min(100,100*r[1]/r[2])}%"></u></i><p><b style="font-weight:600">${r[0]}</b><br><span class="dim">of ${r[2]>=1e6?r[2]/1e6+' million':F(r[2])}</span></p></div>`).join('');
  const N=D.next.filter(n=>new Date(n.at)>new Date());$('next').hidden=!N.length;$('nx').innerHTML=N.map(n=>`<div class="nx"><p class="n">${new Date(n.at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</p><b>${T(n.title)}</b><span class="dim k">${n.kind=='SHORT'?'Short':'Long video'}</span></div>`).join('');
- const last=D.days.length?day(D.days[D.days.length-1][0]):'';$('ft').textContent='Views and subscribers: '+new Date(D.at).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.'+(C.length?' Watch time, sources and countries: the last 90 days, up to '+(cur=='how-they-profit'?'Dec 24':last)+', because YouTube shares them late.':'');
+ const last=D.days.length?day(D.days[D.days.length-1][0]):'';$('ft').textContent='Views and subscribers: '+new Date(D.at).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.'+(C.length?' Watch time, sources and countries: the last 90 days, up to '+last+', because YouTube shares them late.':'');
  chart();curve();grid()};
 const go=()=>{const c=(CH.find(c=>'#'+c[0]==location.hash)||CH[0])[0];if(c==cur)return;cur=c;for(const b of $('tb').children){const on=b.dataset.c==c;b.setAttribute('aria-pressed',on);if(on)$('tb').scrollTo({left:b.offsetLeft-$('tb').offsetLeft-20})}
  Promise.all([fetch('data/'+c+'.json').then(r=>r.json()),fetch('pics/'+c+'.json').then(r=>r.json()).catch(()=>({}))]).then(([d,p])=>{if(cur!=c)return;D=d;PIC=p;scrollTo(0,0);draw()}).catch(()=>{if(cur!=c)return;cur='';$('who').textContent='The numbers did not load. Reload the page.'})};

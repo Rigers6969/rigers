@@ -1,4 +1,4 @@
-"""Read-only: the private YouTube numbers of all 6 channels, printed locked (encrypted for private_numbers/key.pub),
+"""Read-only: the private YouTube numbers of the 3 new channels, printed locked (encrypted for private_numbers/key.pub),
 because this repository's logs are public. It changes nothing on YouTube."""
 import base64
 import datetime as dt
@@ -15,8 +15,7 @@ from cryptography.hazmat.primitives.asymmetric import padding
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "autopost"))
 from analytics_sync import _build_clients, _fetch_uploads, _load_login_info
 
-CHANNELS = {"inside-you-lab": "UC_WChbrNSn36HDcUqn3Ndpw", "maps-gone-wrong": "UCmIfhST62h_zfAqZfdo9vWA", "how-big-really": "UCLpAgOk3LpfScAMwhVuxJmA",
-            "what-if-lab": "UCBL9FpFfYCo_foO8ohgUKUQ", "how-they-profit": "UCVpRIQY8NPxzhnu3FbtvNbA", "forgotten-lab": "UCpcONHy4pAkJWkAyeDa4hYg"}
+CHANNELS = {"inside-you-lab": "UC_WChbrNSn36HDcUqn3Ndpw", "maps-gone-wrong": "UCmIfhST62h_zfAqZfdo9vWA", "how-big-really": "UCLpAgOk3LpfScAMwhVuxJmA"}
 
 
 def main():
