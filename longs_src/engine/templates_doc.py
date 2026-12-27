@@ -434,7 +434,14 @@ def compare(c, S):
             continue
         c.save(); pop_scale(c, cx, 560, k)
         card(c, cx - 330, 250, 660, 610, clamp(k * 2), 22)
-        icon(c, d["icon"], cx, 450, d.get("size", 260), **d.get("kw", {}))
+        if d.get("icon"):
+            icon(c, d["icon"], cx, 450, d.get("size", 260), **d.get("kw", {}))
+        else:
+            badge_col = d.get("col", INK)
+            circle(c, cx, 445, 118, badge_col, 0.16)
+            circle(c, cx, 445, 118, badge_col, 0.85, 6)
+            badge_txt = (d.get("badge") or d.get("verdict") or d["title"]).split()[0][:10]
+            text(c, badge_txt, cx, 445, "anton", 58, badge_col, 1.0)
         c.restore()
         a = clamp((S.t - t0 - 0.15) / 0.3)
         lines_ = wrap(d["title"], "black", 40, 560)

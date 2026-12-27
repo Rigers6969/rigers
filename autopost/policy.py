@@ -22,7 +22,7 @@ MAX_LONGS_PER_DAY = 1
 MIN_CROSS_CHANNEL_STAGGER_MINUTES = 30
 MAX_TITLE_LEN = 100
 
-BANNED_EMOJIS = ("🔪", "🩸", "☠", "☠️", "⚰", "⚰️", "🪦")
+BANNED_EMOJIS = ("🔪", "🩸", "☠", "☠️", "⚰", "⚰️", "🪦", "💀")
 
 # Macabre / distressing / shock patterns that trigger limited ads or Shorts suppression
 MACABRE_PATTERNS = (
@@ -80,16 +80,44 @@ def synthetic_media_flag(spec: dict[str, Any] | Any) -> bool:
 
 
 def opening_template(spec: dict[str, Any] | Any) -> str:
-    """Extract the opening visual template identifier for diversity checks."""
+    """Extract a concrete opening visual template identifier for diversity checks."""
     scenes = spec.get("SCENES") if isinstance(spec, dict) else getattr(spec, "SCENES", None)
     if isinstance(scenes, (list, tuple)) and scenes:
         first = scenes[0]
         if isinstance(first, dict) and first.get("kind"):
-            return str(first["kind"])
-    # 3D GLSL shorts or custom engines may declare TEMPLATE / ENGINE / MODE
-    if isinstance(spec, dict):
-        return str(spec.get("OPENING_TEMPLATE") or spec.get("TEMPLATE") or spec.get("MODE") or "custom")
-    return str(getattr(spec, "OPENING_TEMPLATE", None) or getattr(spec, "TEMPLATE", None) or "custom")
+            kind = str(first["kind"])
+            if kind == "cinematic" and first.get("image"):
+                return f"cinematic:{first['image']}"
+            if kind == "footage" and first.get("src"):
+                return f"footage:{first['src']}"
+            return kind
+    # 3D GLSL / HUD simulation engines may declare HUD, OPENING_TEMPLATE, TEMPLATE, ENGINE, or MODE
+    getter = spec.get if isinstance(spec, dict) else lambda k, d=None: getattr(spec, k, d)
+    explicit = getter("OPENING_TEMPLATE") or getter("TEMPLATE") or getter("MODE")
+    if explicit:
+        return str(explicit)
+    hud = getter("HUD")
+    if hud:
+        return f"sim:{str(hud).strip().lower()}"
+    return "custom"
+
+
+def check_spec_visual_pacing(spec: dict[str, Any] | Any, *, is_long: bool = False) -> PolicyReport:
+    """Flag static text-card Shorts or specs missing visual motion."""
+    rep = PolicyReport()
+    if is_long:
+        return rep
+    scenes = spec.get("SCENES") if isinstance(spec, dict) else getattr(spec, "SCENES", None)
+    if not isinstance(scenes, (list, tuple)) or not scenes:
+        return rep
+    static_kinds = {"statement", "card", "quote", "list", "facts"}
+    kinds = [str(s.get("kind", "")).lower() for s in scenes if isinstance(s, dict)]
+    if kinds and all(k in static_kinds for k in kinds):
+        rep.errors.append(
+            "All Short scenes use static text-card templates (inauthentic/repetitive YPP risk); "
+            "use cinematic/simulation visuals."
+        )
+    return rep
 
 
 def check_item_content(
@@ -98,14 +126,21 @@ def check_item_content(
     *,
     channel: str = "",
     allow_chapters_placeholder: bool = False,
+    tags: list[str] | None = None,
 ) -> PolicyReport:
-    """Validate a single video's title & description against 2026-2027 compliance rules."""
+    """Validate a single video's title, description, and tags against 2026-2027 compliance rules."""
     rep = PolicyReport()
     prefix = f"[{channel}] " if channel else ""
 
     if not title or not title.strip():
         rep.errors.append(f"{prefix}Title is empty.")
         return rep
+
+    if not description or not description.strip():
+        rep.errors.append(f"{prefix}Description is empty (required for YPP metadata completeness): {title!r}")
+
+    if tags is not None and len(tags) == 0:
+        rep.warnings.append(f"{prefix}Tags list is empty: {title!r}")
 
     if len(title) > MAX_TITLE_LEN:
         rep.errors.append(f"{prefix}Title exceeds {MAX_TITLE_LEN} chars ({len(title)}): {title!r}")
@@ -133,11 +168,8 @@ def check_item_content(
         if m:
             rep.errors.append(f"{prefix}Actionable medical advice phrase {m.group(0)!r} in: {title!r}")
 
-    if "💀" in title:
-        rep.warnings.append(f"{prefix}Skull emoji '💀' in title may dampen family-friendly reach: {title!r}")
-
     if not allow_chapters_placeholder and "{CHAPTERS}" in (description or ""):
-        rep.warnings.append(f"{prefix}Unresolved '{{CHAPTERS}}' placeholder still in description: {title!r}")
+        rep.errors.append(f"{prefix}Unresolved '{{CHAPTERS}}' placeholder still in description: {title!r}")
 
     return rep
 
@@ -150,6 +182,7 @@ def validate_schedule(
     max_shorts_per_day: int = MAX_SHORTS_PER_DAY,
     max_longs_per_day: int = MAX_LONGS_PER_DAY,
     min_stagger_minutes: int = MIN_CROSS_CHANNEL_STAGGER_MINUTES,
+    focus_channel: str | None = None,
 ) -> PolicyReport:
     """Validate an entire scheduled queue for compliance, caps, stagger, and template diversity.
 
@@ -180,7 +213,18 @@ def validate_schedule(
             continue
         active.append(v)
 
-        item_rep = check_item_content(title, desc, channel=ch, allow_chapters_placeholder=True)
+        if focus_channel and ch != focus_channel:
+            rep.errors.append(
+                f"[{ch}] Channel is frozen during 90-day {focus_channel!r} focus sprint: {title!r}"
+            )
+
+        item_rep = check_item_content(
+            title,
+            desc,
+            channel=ch,
+            allow_chapters_placeholder=True,
+            tags=up.get("tags"),
+        )
         rep.errors.extend(item_rep.errors)
         rep.warnings.extend(item_rep.warnings)
 
@@ -204,7 +248,7 @@ def validate_schedule(
                 rep.errors.append(f"[{ch}] Exceeds {max_shorts_per_day} Shorts/day on {day} ({shorts_per_day[k]} scheduled)")
 
             tmpl = v.get("opening_template")
-            if tmpl and tmpl not in ("custom", "footage", "cinematic"):
+            if tmpl:
                 day_tmpls = templates_per_day.setdefault(k, {})
                 if tmpl in day_tmpls:
                     rep.errors.append(

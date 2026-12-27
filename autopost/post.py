@@ -113,7 +113,8 @@ def load_queue(*, strict: bool = False, now: dt.datetime | None = None) -> tuple
         )
     out = sorted(out, key=lambda v: v["at"])
     check_now = now or dt.datetime.now(TZ)
-    rep = policy.validate_schedule(out, now=check_now, only_future=not strict)
+    focus_channel = q.get("focus_channel")
+    rep = policy.validate_schedule(out, now=check_now, only_future=not strict, focus_channel=focus_channel)
     for w in rep.warnings:
         print(f"POLICY WARN: {w}", flush=True)
     if not rep.ok:
@@ -183,7 +184,49 @@ def render(v: dict) -> Path:
     ch = meta.get("chapters", [])
     if v["long"]:
         v["up"] = {**v["up"], "description": apply_chapters(v["up"]["description"], ch)}
+    _build_qa_contact_sheet(f, secs)
     return f
+
+
+def _build_qa_contact_sheet(video_path: Path, duration_sec: float) -> Path | None:
+    """Save a 5-frame QA strip (0s, 2s, 30s/25%, 50%, 95%) next to final.mp4 for fast visual review."""
+    try:
+        marks = sorted({
+            0.0,
+            min(2.0, max(0.0, duration_sec - 0.5)),
+            min(30.0, duration_sec * 0.25),
+            duration_sec * 0.50,
+            max(0.0, duration_sec * 0.95),
+        })
+        tmp_frames = []
+        for idx, ts in enumerate(marks):
+            frame_p = video_path.with_name(f"_qa_f{idx}.jpg")
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-ss", f"{ts:.2f}", "-i", str(video_path),
+                    "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", str(frame_p),
+                ],
+                capture_output=True,
+                timeout=30,
+            )
+            if frame_p.exists():
+                tmp_frames.append(frame_p)
+        if not tmp_frames:
+            return None
+        out_sheet = video_path.with_name("qa_contact_sheet.jpg")
+        cmd = ["ffmpeg", "-y"]
+        for fp in tmp_frames:
+            cmd.extend(["-i", str(fp)])
+        cmd.extend([
+            "-filter_complex", f"hstack=inputs={len(tmp_frames)}",
+            "-frames:v", "1", "-q:v", "3", str(out_sheet),
+        ])
+        subprocess.run(cmd, capture_output=True, timeout=30)
+        for fp in tmp_frames:
+            fp.unlink(missing_ok=True)
+        return out_sheet if out_sheet.exists() else None
+    except Exception:
+        return None
 
 
 def body(v: dict, mode: str, now: dt.datetime) -> dict:
@@ -214,7 +257,13 @@ def body(v: dict, mode: str, now: dt.datetime) -> dict:
 def upload(yt, v: dict, f: Path, mode: str) -> str:
     from googleapiclient.http import MediaFileUpload
 
-    item_rep = policy.check_item_content(v["up"]["title"], v["up"]["description"], channel=v["channel"])
+    item_rep = policy.check_item_content(
+        v["up"]["title"],
+        v["up"]["description"],
+        channel=v["channel"],
+        allow_chapters_placeholder=False,
+        tags=v["up"].get("tags"),
+    )
     if not item_rep.ok:
         raise RuntimeError("Pre-upload policy gate blocked upload: " + "; ".join(item_rep.errors))
     req = yt.videos().insert(

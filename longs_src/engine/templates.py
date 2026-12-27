@@ -285,7 +285,11 @@ def chapter(c, S):
     rrect(c, W / 2 - 700, 470, 26 * k, 190, 0, RED)
     kt = S.k(0.25, 0.5, ease_out, None)
     text(c, p.get("label", f"PART {p['num']}"), W / 2 - 640, 420 - 20 * (1 - kt), "black", 40, RED, kt, "l", track=8)
-    text(c, p["title"], W / 2 - 640 + 60 * (1 - kt), 568, "anton", p.get("size", 120), ink, kt, "l", track=2)
+    base_sz = p.get("size", 120)
+    max_w = 1260
+    measured = text_w(p["title"], "anton", base_sz, track=2)
+    fit_sz = min(base_sz, base_sz * max_w / max(1.0, measured))
+    text(c, p["title"], W / 2 - 640 + 60 * (1 - kt), 568, "anton", fit_sz, ink, kt, "l", track=2)
 
 
 # ---------------------------------------------------------------- cards2: membership cards side by side
@@ -679,10 +683,14 @@ def checklist(c, S):
     p = S.p
     if p.get("title"):
         title_top(c, S, p["title"], p.get("title_at", 0.0), 170, 64, p.get("hl"))
-    ki = S.k(0.0, 0.5, back, "pop")
-    c.save(); pop_scale(c, 520, 560, ki)
-    icon(c, p["icon"], 520, 560, 520, a=clamp(ki * 2))
-    c.restore()
+    has_icon = bool(p.get("icon"))
+    if has_icon:
+        ki = S.k(0.0, 0.5, back, "pop")
+        c.save(); pop_scale(c, 520, 560, ki)
+        icon(c, p["icon"], 520, 560, 520, a=clamp(ki * 2))
+        c.restore()
+    cx_mark = 960 if has_icon else 300
+    tx_base = 1030 if has_icon else 375
     items = p["items"]
     y0 = 560 - (len(items) - 1) * 62
     for i, it in enumerate(items):
@@ -692,18 +700,18 @@ def checklist(c, S):
         k = S.k(t0, 0.4, back, "stamp" if it.get("mark") == "x" and "q_at" in it else "tick2")
         y = y0 + i * 124
         if kq > 0:
-            text(c, it["text"], 1030 + 30 * (1 - kq), y, "black", it.get("size", 52), fg(S), clamp(kq * 2), "l", track=1)
+            text(c, it["text"], tx_base + 30 * (1 - kq), y, "black", it.get("size", 52), fg(S), clamp(kq * 2), "l", track=1)
         if k <= 0:
             continue
         mark = it.get("mark", "check")
         col = GREEN if mark == "check" else RED
-        c.save(); pop_scale(c, 960, y, k)
-        circle(c, 960, y, 38, col)
+        c.save(); pop_scale(c, cx_mark, y, k)
+        circle(c, cx_mark, y, 38, col)
         if mark == "check":
-            pth = skia.Path(); pth.moveTo(942, y + 2); pth.lineTo(955, y + 15); pth.lineTo(980, y - 12)
+            pth = skia.Path(); pth.moveTo(cx_mark - 18, y + 2); pth.lineTo(cx_mark - 5, y + 15); pth.lineTo(cx_mark + 20, y - 12)
             c.drawPath(pth, paint(WHITE, 1, 8))
         else:
-            line(c, 946, y - 14, 974, y + 14, WHITE, 8); line(c, 974, y - 14, 946, y + 14, WHITE, 8)
+            line(c, cx_mark - 14, y - 14, cx_mark + 14, y + 14, WHITE, 8); line(c, cx_mark + 14, y - 14, cx_mark - 14, y + 14, WHITE, 8)
         c.restore()
 
 

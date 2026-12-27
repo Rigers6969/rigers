@@ -144,13 +144,40 @@ class TestAutopostPolicy(unittest.TestCase):
         self.assertIn("0:00 Intro\n1:10 Part 1\n3:45 Part 2", out)
         self.assertEqual(out.count("0:00 Intro"), 1)
 
+    def test_blocks_skull_emoji_and_empty_description_and_chapters(self):
+        rep_skull = policy.check_item_content("Mystery of the Deep 💀", "Clean science breakdown.")
+        self.assertFalse(rep_skull.ok)
+        rep_empty = policy.check_item_content("Clean Science Title", "   ")
+        self.assertFalse(rep_empty.ok)
+        rep_ch = policy.check_item_content("Clean Long Title", "Intro\n\n{CHAPTERS}", allow_chapters_placeholder=False)
+        self.assertFalse(rep_ch.ok)
+
+    def test_blocks_duplicate_custom_or_cinematic_template_same_day(self):
+        vids = [
+            _vid("what-if-lab", "2026-12-29T09:00", "Short A", tmpl="custom"),
+            _vid("what-if-lab", "2026-12-29T17:00", "Short B", tmpl="custom"),
+        ]
+        rep = policy.validate_schedule(vids)
+        self.assertFalse(rep.ok)
+        self.assertTrue(any("Duplicate opening template" in e for e in rep.errors))
+
+    def test_enforces_focus_channel_freeze(self):
+        vids = [
+            _vid("what-if-lab", "2026-12-29T09:00", "Focused Science", tmpl="sim:a"),
+            _vid("how-they-profit", "2026-12-29T12:00", "Frozen Channel Video", tmpl="sim:b"),
+        ]
+        rep = policy.validate_schedule(vids, focus_channel="what-if-lab")
+        self.assertFalse(rep.ok)
+        self.assertTrue(any("frozen" in e.lower() for e in rep.errors))
+
     def test_live_queue_passes_policy_for_dec26_onward(self):
         dec26_start = dt.datetime(2026, 12, 26, 0, 0, tzinfo=TZ)
         mode, vids = post.load_queue(strict=False, now=dec26_start)
         self.assertEqual(mode, "on")
         future = [v for v in vids if v["at"] >= dec26_start]
-        self.assertGreaterEqual(len(future), 10)
-        rep = policy.validate_schedule(future)
+        self.assertGreaterEqual(len(future), 5)
+        self.assertTrue(all(v["channel"] == "what-if-lab" for v in future))
+        rep = policy.validate_schedule(future, focus_channel="what-if-lab")
         self.assertTrue(rep.ok, rep.errors)
 
 

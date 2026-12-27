@@ -288,12 +288,108 @@ def scene_at(scenes, T):
     return scenes[-1]
 
 
+def draw_footage_16x9(c, s, T, spec):
+    """Full-bleed 1920x1080 real moving video B-roll (supports multi-cut montages + kinetic overlay)."""
+    p = s.p
+    t = s.t
+    # Support multi-cut B-roll montages inside one scene so visuals reset every 2.5-4.0s
+    cuts = p.get("cuts")
+    cut_t = t
+    cut_dur = max(s.dur, 0.1)
+    cut_cfg = p
+    if cuts:
+        acc = 0.0
+        for idx, ct in enumerate(cuts):
+            cd = float(ct.get("dur", s.dur / len(cuts)))
+            if t < acc + cd or idx == len(cuts) - 1:
+                cut_cfg = ct
+                cut_t = max(0.0, t - acc)
+                cut_dur = max(cd, 0.1)
+                break
+            acc += cd
+
+    folder = Path(cut_cfg["src"])
+    if not folder.is_absolute():
+        folder = (Path(spec.__file__).resolve().parent / folder).resolve()
+    fps_src = float(cut_cfg.get("fps", 30.0))
+    speed = float(cut_cfg.get("speed", 1.0))
+    t0 = float(cut_cfg.get("t0", 0.0))
+    im = _foot_img(str(folder), int((t0 + cut_t * speed) * fps_src))
+
+    # Smooth cinematic slow push-in (no glitchy snap-zoom)
+    zoom = float(cut_cfg.get("zoom", 1.04)) * (1.0 + 0.035 * min(1.0, cut_t / cut_dur))
+    fx, fy = cut_cfg.get("focus", (0.5, 0.5))
+    z = max(W / im.width(), H / im.height()) * zoom
+    w, h = im.width() * z, im.height() * z
+    x = min(0.0, max(W - w, W / 2 - w * fx))
+    y = min(0.0, max(H - h, H / 2 - h * fy))
+    c.drawImageRect(
+        im,
+        skia.Rect.MakeXYWH(x, y, w, h),
+        skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear),
+    )
+
+    # Cinematic darkening gradient + subtle edge vignette for crisp text legibility
+    dim = float(p.get("dim", 0.36))
+    c.drawRect(skia.Rect.MakeWH(W, H), D.paint("#050811", dim))
+    for y0, y1, a0, a1 in ((0, 260, 0.55, 0.0), (H - 360, H, 0.0, 0.82)):
+        g = skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [D.C("#04060B", a0), D.C("#04060B", a1)])
+        c.drawRect(skia.Rect.MakeLTRB(0, y0, W, y1), skia.Paint(Shader=g))
+
+    # Crisp subtle cut flash on each B-roll switch (0.10s)
+    if cut_t < 0.10:
+        c.drawRect(skia.Rect.MakeWH(W, H), D.paint("#FFFFFF", 0.18 * (1.0 - cut_t / 0.10)))
+
+    # Optional kinetic stat counter or headline overlay
+    if p.get("stat_value") is not None:
+        st0 = s.at(p.get("stat_at", 0.25))
+        sc = float(p.get("stat_count", 1.5))
+        u = D.clamp((t - st0) / max(sc, 0.1))
+        if u > 0:
+            val = p["stat_value"] * D.ease_out(u)
+            shown = f"{int(round(val)):,}{p.get('stat_suffix', '')}"
+            pop = D.back(D.clamp((t - st0) / 0.35))
+            c.save(); c.translate(W / 2, H * 0.44); c.scale(pop, pop)
+            D.text(c, shown, 0, 0, "anton", p.get("stat_size", 190), p.get("stat_col", D.GOLD), 1.0, shadow=14)
+            if p.get("stat_label"):
+                D.text(c, p["stat_label"], 0, 118, "black", 42, D.WHITE, 0.96, shadow=8, track=3)
+            if p.get("stat_sub"):
+                D.text(c, p["stat_sub"], 0, 174, "semi", 30, "#D8E1F0", 0.92, shadow=6)
+            c.restore()
+    elif p.get("headline"):
+        ht0 = s.at(p.get("headline_at", 0.15))
+        hk = D.ease_out(D.clamp((t - ht0) / 0.35))
+        if hk > 0:
+            lines_ = p["headline"] if isinstance(p["headline"], (list, tuple)) else [p["headline"]]
+            y_base = p.get("headline_y", H * 0.48) - (len(lines_) - 1) * 56
+            for idx, ln in enumerate(lines_):
+                sz = p.get("headline_size", 112)
+                fit = min(sz, sz * 1640 / max(1.0, D.text_w(ln, "anton", sz)))
+                col = p.get("headline_col", D.WHITE) if idx == 0 else p.get("headline_col2", D.GOLD)
+                D.text(c, ln, W / 2, y_base + idx * 118 + 20 * (1.0 - hk), "anton", fit, col, hk, shadow=14)
+            if p.get("subline"):
+                D.text(c, p["subline"], W / 2, y_base + len(lines_) * 118 + 8, "black", 34, D.WHITE, 0.92 * hk, shadow=8, track=2)
+
+    # Optional clean lower-third credit / HUD tag
+    if cut_cfg.get("tag") or p.get("tag"):
+        tag = cut_cfg.get("tag") or p.get("tag")
+        D.pill(c, 70, H - 78, tag, "black", 22, "#0B1222", D.GOLD, 0.88, pad=20, track=3, align="l")
+
+
 # ------------------------------------------------------------------ frames
 def draw_frame(c, scenes, T, spec):
     s = scene_at(scenes, T)
     t = T - s.start
     s.t = t
     s.probe = False
+    if s.kind == "footage":
+        draw_footage_16x9(c, s, T, spec)
+        if s.chapter and not s.p.get("clean") and not VERT:
+            D.pill(c, 70, 66, s.chapter, "black", 22, "#121A2B", D.WHITE, 0.92, pad=20, track=2, align="l")
+        mark = getattr(spec, "CHANNEL", "")
+        if mark and not VERT:
+            D.text(c, mark, W - 60, H - 46, "black", 20, D.WHITE, 0.45, "r", track=4)
+        return
     archive = getattr(spec, "THEME", "") == "archive"
     if archive:
         D.bg_archive(c, T, s.dark)
@@ -301,7 +397,7 @@ def draw_frame(c, scenes, T, spec):
         D.bg_dark(c, T)
     else:
         D.bg_light(c, T)
-    z = (1.0 + 0.035 * (t / max(s.dur, 0.1))) * (1.0 + 0.05 * (1 - D.ease_out(t / 0.55)))
+    z = 1.0 + 0.025 * (t / max(s.dur, 0.1))
     c.save()
     c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
     TEMPLATES[s.kind](c, s)
@@ -636,6 +732,9 @@ def draw_cinematic(c, s, T, spec):
         ck = D.back(D.clamp((s.t - ct0) / 0.32))
         if ck > 0:
             cy = p.get("callout_y", 340)
+            # Prevent collision with the minimal top hook banner (visible T <= 2.8s around y=140..385)
+            if T <= 2.9 and getattr(spec, "CAPTION_STYLE", "default") != "zelva":
+                cy = max(cy, 460)
             c.save(); c.translate(VW / 2, cy); c.scale(ck, ck)
             csz = min(116, 116 * 940 / max(1, D.text_w(p["callout"], "anton", 116)))
             D.text(c, p["callout"], 0, 0, "anton", csz, p.get("callout_col", D.GOLD), shadow=12)
@@ -774,6 +873,8 @@ def probe_events(scenes, spec):
     c = surf.getCanvas()
     for s in scenes:
         s.events = []
+        if s.kind not in TEMPLATES:
+            continue
         s.probe = True
         s.t = s.dur + 5.0
         TEMPLATES[s.kind](c, s)

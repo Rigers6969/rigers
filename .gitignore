@@ -64,3 +64,14 @@ reports/daily_dashboard.html
 reports/daily_brief.txt
 reports/checklist_state.json
 autopost_login.json
+
+# heavy local studio media & renders (keep scripts and code clean in git)
+longs_src/*/clips/
+studio_assets/clips/
+studio_assets/sfx/
+studio_assets/music/
+studio_assets/overlays/
+studio_demos/
+studio_episodes/*/_build/
+studio_episodes/*/*.mp4
+studio_episodes/*/*.log

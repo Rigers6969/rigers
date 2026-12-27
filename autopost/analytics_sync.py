@@ -188,6 +188,7 @@ def fetch_channel_report(slug: str, meta: dict[str, str], info: dict[str, Any], 
     analytics_error = None
     daily_28: list[dict[str, Any]] = []
     videos_28: list[dict[str, Any]] = []
+    traffic_sources_28: list[dict[str, Any]] = []
     retention_curves: list[dict[str, Any]] = []
     ypp_long_watch_hours_365 = 0.0
     ypp_shorts_views_90 = 0
@@ -226,6 +227,12 @@ def fetch_channel_report(slug: str, meta: dict[str, str], info: dict[str, Any], 
         for r in vid_rows:
             vid, views, engaged, mins, avg_s, pct, subs_g, likes, comments, shares = r
             u = uploads_by_id.get(vid, {})
+            v_int = int(views)
+            e_int = int(engaged)
+            s_int = int(subs_g)
+            engaged_pct = round(100.0 * e_int / v_int, 1) if v_int > 0 else 0.0
+            subs_per_1k = round(1000.0 * s_int / v_int, 2) if v_int > 0 else 0.0
+            eng_rate_pct = round(100.0 * (int(likes) + int(comments) + int(shares)) / v_int, 2) if v_int > 0 else 0.0
             videos_28.append({
                 "id": vid,
                 "url": f"https://youtu.be/{vid}",
@@ -234,16 +241,40 @@ def fetch_channel_report(slug: str, meta: dict[str, str], info: dict[str, Any], 
                 "privacy": u.get("privacy", ""),
                 "kind": u.get("kind", "SHORT"),
                 "duration_sec": u.get("duration_sec", 0),
-                "views": int(views),
-                "engaged_views": int(engaged),
+                "views": v_int,
+                "engaged_views": e_int,
+                "engaged_pct": engaged_pct,
                 "watch_minutes": round(float(mins), 2),
                 "avg_view_duration_sec": round(float(avg_s), 1),
                 "avg_view_pct": round(float(pct), 1),
-                "subs_gained": int(subs_g),
+                "subs_gained": s_int,
+                "subs_per_1k": subs_per_1k,
+                "engagement_rate_pct": eng_rate_pct,
                 "likes": int(likes),
                 "comments": int(comments),
                 "shares": int(shares),
             })
+
+        # Traffic source breakdown (Browse / Suggested / Shorts Feed / Search)
+        try:
+            ts_rows = ya.reports().query(
+                ids="channel==MINE",
+                startDate=str(start_28),
+                endDate=str(today),
+                metrics="views,estimatedMinutesWatched",
+                dimensions="insightTrafficSourceType",
+                sort="-views",
+            ).execute().get("rows") or []
+            total_ts_views = sum(int(r[1]) for r in ts_rows) or 1
+            for src_type, src_views, src_mins in ts_rows:
+                traffic_sources_28.append({
+                    "source": str(src_type),
+                    "views": int(src_views),
+                    "share_pct": round(100.0 * int(src_views) / total_ts_views, 1),
+                    "watch_hours": round(float(src_mins) / 60.0, 2),
+                })
+        except Exception:
+            pass
 
         # YPP 90-day Shorts views & 365-day Long-form watch hours (computed via per-video breakdown)
         rows_90 = ya.reports().query(
@@ -295,12 +326,20 @@ def fetch_channel_report(slug: str, meta: dict[str, str], info: dict[str, Any], 
                 if curve:
                     pts = {round(float(x[0]) * 100): round(float(x[1]) * 100, 1) for x in curve}
                     marks = {str(p): pts.get(p) for p in (1, 5, 10, 25, 50, 75, 95) if p in pts}
+                    ret_30s = None
+                    dur_s = v.get("duration_sec") or 0
+                    if dur_s >= 30:
+                        pct_30 = max(1, min(99, round(30.0 * 100.0 / dur_s)))
+                        closest_k = min(pts.keys(), key=lambda k: abs(k - pct_30))
+                        ret_30s = pts.get(closest_k)
                     retention_curves.append({
                         "id": v["id"],
                         "title": v["title"],
                         "kind": v["kind"],
+                        "duration_sec": dur_s,
                         "views": v["views"],
                         "avg_view_pct": v["avg_view_pct"],
+                        "retention_30s_pct": ret_30s,
                         "marks": marks,
                     })
             except Exception:
@@ -339,6 +378,7 @@ def fetch_channel_report(slug: str, meta: dict[str, str], info: dict[str, Any], 
         },
         "daily_28d": daily_28,
         "videos_28d": videos_28,
+        "traffic_sources_28d": traffic_sources_28,
         "retention_curves": retention_curves,
         "scheduled_uploads": scheduled,
         "recent_public": recent_public,
@@ -396,17 +436,27 @@ def render_markdown(payload: dict[str, Any]) -> str:
             tail = ", ".join(f"{d['date'][5:]}={d['views']}" for d in ch["daily_28d"][-14:])
             lines.append(f"- **Daily views (last 14d):** {tail}")
 
+        if ch.get("traffic_sources_28d"):
+            ts_str = ", ".join(
+                f"{t['source']}={t['share_pct']}% ({t['views']:,}v / {t['watch_hours']}h)"
+                for t in ch["traffic_sources_28d"][:6]
+            )
+            lines.append(f"- **Traffic sources (28d):** {ts_str}")
+        lines.append(
+            "- **Sunday Studio Manual Check:** Log Long-Form **Impressions CTR %** and exact Shorts **Viewed vs. Swiped Away %** from YouTube Studio (not exposed by YouTube Analytics API v2)."
+        )
+
         if ch["videos_28d"]:
             lines.append("")
             lines.append("### Top Videos (Last 28 Days — Private YouTube Analytics)")
             lines.append("")
-            lines.append("| Kind | Dur | Pub | Views | Engaged | Avg Dur | APV% | Subs | Likes | Comments | Shares | Title |")
-            lines.append("| :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |")
+            lines.append("| Kind | Dur | Pub | Views | Engaged | Eng% | Avg Dur | APV% | Subs | Subs/1K | Likes | Cmt | Shr | Title |")
+            lines.append("| :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |")
             for v in ch["videos_28d"][:20]:
                 lines.append(
                     f"| {v['kind']} | {v['duration_sec']}s | {v['published_at']} | {v['views']:,} | "
-                    f"{v['engaged_views']:,} | {v['avg_view_duration_sec']}s | {v['avg_view_pct']:.0f}% | "
-                    f"+{v['subs_gained']} | {v['likes']} | {v['comments']} | {v['shares']} | {v['title']} |"
+                    f"{v['engaged_views']:,} | {v.get('engaged_pct', 0):.1f}% | {v['avg_view_duration_sec']}s | {v['avg_view_pct']:.0f}% | "
+                    f"+{v['subs_gained']} | {v.get('subs_per_1k', 0):.1f} | {v['likes']} | {v['comments']} | {v['shares']} | {v['title']} |"
                 )
         else:
             lines.append("")
@@ -428,7 +478,8 @@ def render_markdown(payload: dict[str, Any]) -> str:
             lines.append("### Audience Retention Curves (Still Watching %)")
             for rc in ch["retention_curves"]:
                 marks_str = ", ".join(f"{k}%:{v}%" for k, v in rc["marks"].items())
-                lines.append(f"- **{rc['title']}** ({rc['views']:,} views, APV {rc['avg_view_pct']}%): {marks_str}")
+                r30 = f", 30s: {rc['retention_30s_pct']}%" if rc.get("retention_30s_pct") is not None else ""
+                lines.append(f"- **{rc['title']}** ({rc['views']:,} views, APV {rc['avg_view_pct']}%{r30}): {marks_str}")
 
         if ch["scheduled_uploads"]:
             lines.append("")
