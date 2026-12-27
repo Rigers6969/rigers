@@ -1,19 +1,20 @@
 # Daily run for the 3 new channels (since Dec 26 2026)
 
-Channels: Inside You Lab (`iyl`), Maps Gone Wrong (`mgw`), How Big Really (`hbr`). The owner's PC tool runs the 3 old channels
-(What If Lab, How They Profit, The Forgotten Lab) in the same `autopost/queue.json`: never touch its lines or files.
-Goal: 1,000 subscribers and 10M Shorts views in 90 days on each channel. Owner's rules: no use of their PC, no vidIQ, no helper agents, low usage.
+Channels: Inside You Lab (`iyl`), Maps Gone Wrong (`mgw`), How Big Really (`hbr`). Since Dec 27, evening: **3 Shorts a day on each channel (9 a day)**, owner's order.
+Their list is `newchannels/queue.json`, posted by the "New channels" workflow. `autopost/queue.json` belongs to the owner's PC tool, which marks these channels frozen and
+focuses on an old one: the owner's own words here win. Never touch that file, never copy its freeze, never add an old channel.
+Goal: 1,000 subscribers and 20M Shorts views in 90 days on each channel (the rule from Feb 1, 2027). Owner's rules: no use of their PC, no vidIQ, no helper agents, low usage.
 
 Every day, for tomorrow:
 1. `git fetch origin claude/dreamy-einstein-imeyk4 claude/sweet-dijkstra-lyzrb5`, check out `claude/dreamy-einstein-imeyk4`, merge both.
 2. `python channel_numbers.py`. More of what beats that channel's normal, never a format that flopped twice, never a used topic.
-3. One Short per channel: `shorts_src/<iyl|mgw|hbr>NN_topic/` (`spec.py`, `scenes.glsl`). Start from that channel's newest folder.
+3. Three Shorts per channel, each with its own topic and its own unique `OPENING_TEMPLATE` (the check refuses two alike on one day): `shorts_src/<iyl|mgw|hbr>NN_topic/` (`spec.py`, `scenes.glsl`). Start from that channel's newest folder.
    15-20 s, 5-6 lines, one surprise every 3 s, the title question in the first second, last line leads back to the start. Check every fact.
    Maps: `make_map.js` (needs `npm i world-atlas topojson-client d3-geo` in a scratch folder), always equal-area.
 4. In the folder: `SHORTS_SCALE=1 SHORTS_VOICE=kokoro python ../engine/engine.py . --stills`, look at `content/<slug>/sheet.jpg`, fix, then a full
    preview without `--stills` (background). Fresh machine first: `pip install -q kokoro-onnx soundfile skia-python moderngl` and `python shorts_src/engine/download_models.py`.
-5. Add 3 lines to `autopost/queue.json`: different, uneven minutes, changed every day, and 30 minutes or more from every other line that day.
-   `python autopost/post.py check --strict` must pass. Commit, push to both branches (the push starts the robot), then read the run's result.
+5. Add 9 lines to `newchannels/queue.json` (drop lines whose day has passed), morning, afternoon and evening for each channel: different, uneven minutes, changed every day, and 30 minutes or more from every other line that day.
+   `AUTOPOST_QUEUE=newchannels/queue.json python autopost/post.py check --strict` must pass. Commit, push to both branches (the push starts the robot), then read the run's result.
 6. Log below. Tell the owner in a few short lines: numbers, what is scheduled and when, anything they must do.
 
 ## Log
@@ -24,6 +25,9 @@ Every day, for tomorrow:
   (148/h, best), Chili 1,188 (127/h), Megalodon 1,038 (111/h). Older: Moon on America 1,786, Stand up 1,506, Ocean 1,335. Subscribers 2 / 2 / 0.
   Dec 28 therefore: Russia on Africa (country drop with a "what if" title), foot falls asleep (everyday feeling), distance to the Moon (space beats animals).
   Already dropped on maps: Australia, Chile, Japan, Indonesia, Moon, Pluto, Olympus Mons, asteroid, Alaska, Brazil, Madagascar, Kazakhstan, Russia, Greenland, India, Antarctica.
+- Dec 27, evening (public numbers 16:10): Maps 5,313 views, Big 3,866, Inside 3,159; subscribers 2 / 0 / 2. True sizes (1,915) leads.
+  Made: Australia on the Moon, Sun size, brain freeze (tonight); Texas on Europe, countries flipped, black hole sizes, Everest, knuckles, goosebumps (Dec 28).
+  Also dropped on maps now: Texas, California, Montana, Florida (on Europe); flipped: Norway, Japan, Britain, Chile.
 
 ## The private dashboard (white, one page per channel)
 - Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.
@@ -33,4 +37,4 @@ Every day, for tomorrow:
 
 ## STOPPED on Dec 27, 2026 by the owner
 - The 3 old channels (Deep Field44, How do they profit, THE Archive): never post there again unless the owner asks.
-- The whole autopilot is paused "for some days": queue mode is off, the Autopost workflow is disabled on GitHub, and the daily task is off. Turn all three back on only when the owner says so, for the 3 new channels only.
+- Dec 27, evening: the owner turned the 3 NEW channels back on, 3 Shorts a day each. The old "Autopost" workflow stays disabled.
