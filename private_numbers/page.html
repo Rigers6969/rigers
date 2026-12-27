@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My YouTube Channels</title>
+<meta name="claude:search" content="Private YouTube analytics dashboard for Maps Gone Wrong, Inside You Lab and How Big Really. Pick a channel to see only its own page: views, subscribers, a chart of views, where people stop watching, every video as a poster, how viewers find it, and progress to ad money. White, editorial, like a fashion magazine.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0c0c0c;--dim:#6a6a6a;--line:#e4e4e4;--soft:#f5f5f5;--gold:#94712a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Figtree,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0;padding:0}h1,h2,.n{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;font-weight:400;font-variant-numeric:lining-nums}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.dim{color:var(--dim)}.s{font-size:14px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+#tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+#tabs .w{display:flex;gap:clamp(16px,2.4vw,34px);overflow-x:auto;scrollbar-width:none}
+#tabs button{flex:none;display:flex;align-items:center;gap:10px;min-height:72px;color:var(--dim);border-bottom:2px solid transparent;white-space:nowrap;font-size:15px}
+#tabs img{width:34px;height:34px;border-radius:50%}#tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}#tabs button:hover{color:var(--ink)}
+section{padding-block:clamp(44px,6.5vw,88px);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.hero .who{font-weight:600;margin-bottom:14px}.hero .note{margin-top:18px;max-width:46ch;color:#3a3a3a;font-size:17px}
+.figs{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:10px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}.figs .n{font-size:clamp(34px,4.6vw,58px);line-height:1}.figs dt{color:var(--dim);font-size:14px;margin-top:8px}.figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.stage{position:relative;aspect-ratio:1/1.02}.stage a{position:absolute;display:block;width:50%;bottom:0;box-shadow:0 18px 40px #0003}.stage img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.stage a:nth-child(1){left:0;width:39%;bottom:7%}.stage a:nth-child(2){right:0;left:auto;width:39%;bottom:7%}.stage a:nth-child(3){left:23%;width:54%}
+.stage.one a{left:23%;width:54%;bottom:0}
+.cap{margin-top:16px;text-align:center;font-size:14px;color:var(--dim)}.cap b{color:var(--gold);font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px 28px;margin-bottom:clamp(24px,3vw,40px)}
+.pick{display:flex;gap:22px}.pick button{min-height:44px;color:var(--dim);border-bottom:1px solid transparent}.pick button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+svg{display:block;width:100%}svg text{font:13px Figtree,Arial,sans-serif;fill:var(--dim)}svg .hi{font:22px "Bodoni Moda",Georgia,serif;fill:var(--ink)}
+.box{position:relative}.tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--ink);padding:10px 12px;font-size:14px;line-height:1.35;width:210px;display:none}.tip .n{font-size:24px;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,4vw,64px)}
+.lst button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px;line-height:1.3}.lst img{width:34px;height:60px;object-fit:cover}.lst button[aria-pressed=true]{color:var(--ink);font-weight:600}.lst .n{font-size:22px;color:var(--ink)}
+.wait{border:1px solid var(--line);padding:clamp(24px,4vw,48px);text-align:center;max-width:720px;margin:auto}.wait .n{font-size:28px;line-height:1.2;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(14px,2vw,28px)}.grid figure img,.ph{width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--soft)}.ph{display:grid;place-items:center;padding:14px;text-align:center;color:var(--dim)}
+.grid .n{font-size:32px;line-height:1;margin-top:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.grid .n small{font:600 14px Figtree,Arial,sans-serif;color:var(--gold)}.grid h3{font-size:15px;font-weight:500;line-height:1.35;margin-top:8px}.grid a:hover h3{text-decoration:underline;text-underline-offset:3px}.grid p{font-size:14px;color:var(--dim);margin-top:4px}
+.more{display:block;margin:44px auto 0;border:1px solid var(--ink);min-height:48px;padding:0 30px}.more:hover{background:var(--ink);color:#fff}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}.half h2{margin-bottom:26px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0}.r i{grid-column:1/-1;height:3px;background:var(--line);display:block}.r i u{display:block;height:100%;background:var(--ink);min-width:2px}.r:first-of-type u{background:var(--gold)}.r b{font-weight:500;font-variant-numeric:tabular-nums}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}.road .n{font-size:clamp(34px,4.4vw,54px);line-height:1}.road i{display:block;height:3px;background:var(--line);margin:18px 0 12px}.road i u{display:block;height:100%;background:var(--gold);min-width:3px}
+.rule{margin-top:36px;max-width:74ch;color:#3a3a3a}.rule a{text-decoration:underline;text-underline-offset:3px}
+.nx{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:6px 28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}.nx .n{font-size:26px;line-height:1.1}.nx b{font-weight:500;font-size:18px}
+footer{padding-block:32px 56px;color:var(--dim);font-size:14px}[hidden]{display:none!important}
+@media(max-width:900px){.two,.half{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.stage{max-width:330px;width:100%;margin:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.road{grid-template-columns:minmax(0,1fr)}.nx{grid-template-columns:minmax(0,1fr)}.figs{gap:10px 22px}.figs .n{font-size:32px}.nx .k{display:none}#tabs button{min-height:64px}}
+</style></head><body>
+<nav id="tabs" aria-label="Channels"><div class="w" id="tb"></div></nav>
+<main id="m"><section><div class="w hero"><div><p class="who" id="who">Loading your numbers</p><h1 id="head"></h1><p class="note" id="note"></p><dl class="figs" id="figs"></dl></div><div><div class="stage" id="stage"></div><p class="cap" id="cap"></p></div></div></section>
+<section><div class="w"><div class="top"><h2>Views</h2><div class="pick" id="mode"><button data-k="video">By video</button><button data-k="day">By day</button></div></div><div class="box"><svg id="c1" height="340" role="img" aria-label="Column chart of views. Every number is also in the list of videos."></svg><div class="tip" id="tip"></div></div></div></section>
+<section id="leave"><div class="w"><div class="top"><h2>Where people stop watching</h2><p class="dim s" id="lt"></p></div><div id="lv"></div></div></section>
+<section><div class="w"><div class="top"><h2>Every video</h2><div class="pick" id="sort"><button data-k="views">Most viewed</button><button data-k="at">Newest</button><button data-k="watched">Best watched</button></div></div><div class="grid" id="grid"></div><button class="more" id="more">Show all videos</button></div></section>
+<section id="aud"><div class="w half"><div><h2>How people find you</h2><div id="tr"></div></div><div><h2>Where they live</h2><div id="co"></div></div></div></section>
+<section><div class="w"><div class="top"><h2>The road to ad money</h2><p class="dim s" id="dl"></p></div><div class="road" id="road"></div><p class="rule">You need 1,000 subscribers plus one of the other two: Shorts views in 90 days, or hours watched on long videos in a year. YouTube doubles both on February 1, 2027, from 10 million views and 4,000 hours to the numbers shown here. <a href="https://support.google.com/youtube/answer/12843009">Read YouTube's page</a></p></div></section>
+<section id="next"><div class="w"><h2 style="margin-bottom:28px">Coming next</h2><div id="nx"></div></div></section>
+<footer><div class="w" id="ft"></div></footer></main>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),F=n=>Math.round(n).toLocaleString('en'),S=n=>n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e4?+(n/1e3).toFixed(1)+'K':F(n);
+const T=t=>E(String(t).replace(/#\S*/g,'').replace(/\p{Extended_Pictographic}|\p{Regional_Indicator}|\uFE0F|\u200D|\p{Emoji_Modifier}/gu,'').replace(/\s+/g,' ').trim()||'Untitled'),L=v=>'https://www.youtube.com/'+(v.kind=='SHORT'?'shorts/':'watch?v=')+encodeURIComponent(v.id);
+const day=a=>new Date(a).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),ago=h=>h<1.5?'1 hour ago':h<48?Math.round(h)+' hours ago':h<1440?Math.round(h/24)+' days ago':Math.round(h/730)+' months ago';
+const CH=[['maps-gone-wrong','Maps Gone Wrong'],['inside-you-lab','Inside You Lab'],['how-big-really','How Big Really']];
+const TR={SHORTS:'Shorts feed',YT_SEARCH:'YouTube search',YT_OTHER_PAGE:'Other YouTube pages',YT_CHANNEL:'Your channel page',SUBSCRIBER:'Subscriptions and home',RELATED_VIDEO:'Suggested videos',EXT_URL:'Links outside YouTube',NO_LINK_OTHER:'Direct link',NOTIFICATION:'Notifications',PLAYLIST:'Playlists',HASHTAGS:'Hashtags',SOUND_PAGE:'Sound pages'};
+const land=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)}catch{return c}},img=v=>`<img src="${E(PIC[v.id]||'')}" alt="">`;
+let D,PIC={},cur='',mode='video',srt='views',all=false,pick='',P=[];
+const nice=m=>{const p=10**Math.floor(Math.log10(m));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x>=m)};
+const press=(id,k)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k==k)};
+const chart=()=>{const el=$('c1'),w=el.clientWidth,H=340,l=46,b=34,t=36;if(!w||!D)return;
+ P=mode=='day'?D.days.slice(-14).map(d=>({n:d[1],d:day(d[0]),t:'Views on '+day(d[0])})):[...D.videos].slice(0,w<600?14:30).reverse().map(v=>({n:v.views,d:day(v.at),t:T(v.title)}));
+ const mx=nice(Math.max(4,...P.map(p=>p.n))),y=n=>t+(H-t-b)*(1-n/mx),st=(w-l)/P.length,cw=Math.min(64,Math.max(6,st*.62)),hi=P.reduce((m,p,i)=>p.n>P[m].n?i:m,0),ev=Math.ceil(P.length/(w<600?4:10));let s='';
+ for(let i=0;i<=4;i++)s+=`<line x1="${l}" x2="${w}" y1="${y(mx*i/4)}" y2="${y(mx*i/4)}" stroke="${i?'#ececec':'#0c0c0c'}"/><text x="${l-10}" y="${y(mx*i/4)+4}" text-anchor="end">${S(mx*i/4)}</text>`;
+ P.forEach((p,i)=>{const x=l+st*(i+.5),lx=Math.min(w-24,Math.max(l+22,x));p.x=x;s+=`<rect x="${x-cw/2}" y="${Math.min(y(p.n),y(0)-1)}" width="${cw}" height="${Math.max(1,y(0)-y(p.n))}" fill="${i==hi?'#94712a':'#0c0c0c'}"/>`+(i==hi||P.length<6?`<text class="hi" x="${lx}" y="${y(p.n)-10}" text-anchor="middle">${F(p.n)}</text>`:'')+((P.length-1-i)%ev==0?`<text x="${lx}" y="${H-10}" text-anchor="middle">${p.d}</text>`:'')+`<rect class="h" data-i="${i}" x="${x-st/2}" y="0" width="${st}" height="${H}" fill="#0000"/>`});
+ el.setAttribute('viewBox',`0 0 ${w} ${H}`);el.innerHTML=s;press('mode',mode)};
+const curve=()=>{const v=D.videos.find(v=>v.id==pick),el=$('c2');if(!v||!el)return;const w=el.clientWidth,H=400,l=52,b=34,t=30;if(!w)return;const c=v.curve,mx=Math.max(100,Math.ceil(Math.max(...c)/50)*50),x=i=>l+(w-l-8)*i/(c.length-1),y=n=>t+(H-t-b)*(1-n/mx),pts=c.map((n,i)=>x(i).toFixed(1)+' '+y(n).toFixed(1));let s='';
+ for(let n=0;n<=mx;n+=50)s+=`<line x1="${l}" x2="${w}" y1="${y(n)}" y2="${y(n)}" stroke="${n?n==100?'#94712a':'#ececec':'#0c0c0c'}"/><text x="${l-10}" y="${y(n)+4}" text-anchor="end">${n}%</text>`;
+ s+=`<path d="M${l} ${y(0)}L${pts.join('L')}L${x(c.length-1)} ${y(0)}z" fill="#f5f5f5"/><path d="M${pts.join('L')}" fill="none" stroke="#0c0c0c" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const m=Math.round((c.length-1)*.5);s+=`<circle cx="${x(m)}" cy="${y(c[m])}" r="5" fill="#0c0c0c" stroke="#fff" stroke-width="2"/><text class="hi" x="${x(m)+4}" y="${y(c[m])-16}">${Math.round(c[m])}% halfway</text>`;
+ for(const q of [0,.5,1])s+=`<text x="${x((c.length-1)*q)}" y="${H-10}" text-anchor="${q?q==1?'end':'middle':'start'}">${q?Math.round(v.len*q)+' s':'Start'}</text>`;el.setAttribute('viewBox',`0 0 ${w} ${H}`);el.innerHTML=s;
+ for(const b2 of document.querySelectorAll('.lst button'))b2.setAttribute('aria-pressed',b2.dataset.id==pick);
+ $('cs').innerHTML=`An average view lasts <b>${F(v.secs)} of ${F(v.len)} seconds</b>, and ${F(v.stayed)} of every 100 people stay instead of swiping past.`};
+const grid=()=>{const V=[...D.videos].sort((a,b)=>srt=='at'?(a.at<b.at?1:-1):(b[srt]||0)-(a[srt]||0)),mx=Math.max(...V.map(v=>v.views)),n=all?V.length:8;press('sort',srt);$('more').hidden=V.length<=n;
+ $('grid').innerHTML=V.slice(0,n).map(v=>`<figure><a href="${L(v)}">${img(v)}<p class="n" style="color:var(--ink)">${F(v.views)}${v.views==mx&&mx>50?'<small>Best</small>':''}</p><h3>${T(v.title)}</h3><p>${v.watched?`${F(v.watched)}% watched, `:''}${F(v.likes)} like${v.likes==1?'':'s'}, ${ago(v.hours)}</p></a></figure>`).join('')};
+const rows=(a,f)=>{const s=a.reduce((x,r)=>x+r[1],0);return a.slice(0,6).map(r=>`<div class="r"><span>${E(f(r[0]))}</span><b>${F(r[1])}</b><i><u style="width:${100*r[1]/a[0][1]}%"></u></i></div>`).join('')};
+const draw=()=>{const c=CH.find(c=>c[0]==cur),V=D.videos,top=[...V].sort((a,b)=>b.views-a.views),C=top.filter(v=>v.curve&&v.curve.length>9).slice(0,6);all=false;mode='video';srt='views';pick=C[0]?.id||'';
+ $('who').textContent=c[1];$('head').textContent=D.head;$('note').textContent=D.note;
+ $('figs').innerHTML=[['Views',F(D.views)],['Subscribers',F(D.subs)],['Videos',F(V.length)]].map(f=>`<div><dt>${f[0]}</dt><dd class="n">${f[1]}</dd></div>`).join('');
+ const st=top.length>2?[top[1],top[2],top[0]]:[top[0]];$('stage').className='stage'+(st.length<3?' one':'');$('stage').innerHTML=st.map(v=>`<a href="${L(v)}" aria-label="${T(v.title)}">${img(v)}</a>`).join('');$('cap').innerHTML=`<b>Best: ${F(top[0].views)} views</b><br>${T(top[0].title)}`;
+ $('mode').hidden=D.days.length<3;$('lt').textContent=C.length?'Above 100% means people replay that moment':'';
+ $('lv').innerHTML=C.length?`<div class="two"><div class="lst">${C.map(v=>`<button data-id="${E(v.id)}">${img(v)}<span>${T(v.title)}</span><span class="n">${F(v.watched)}%</span></button>`).join('')}</div><div><svg id="c2" height="400" role="img" aria-label="Line showing how many people are still watching at each second"></svg><p id="cs" style="margin-top:14px"></p></div></div>`:'<div class="wait"><p class="n">YouTube has not shared this yet</p><p class="dim">Watch time arrives a few days after a video is posted, and this channel is only two days old. The curve appears here once it does.</p></div>';
+ $('aud').hidden=!(D.traffic.length&&D.countries.length);if(!$('aud').hidden){$('tr').innerHTML=rows(D.traffic,k=>TR[k]||k);$('co').innerHTML=rows(D.countries,land)}
+ const left=Math.ceil((new Date(2027,1,1)-new Date())/864e5);$('dl').textContent=left>0?left+' days until the rules get harder':'';
+ $('road').innerHTML=[['Subscribers',D.subs,1000],['Shorts views in 90 days',D.shorts90,2e7],['Hours on long videos',D.longHours,8000]].map(r=>`<div><p class="n">${r[1]<10?+r[1].toFixed(1):F(r[1])}</p><i><u style="width:${Math.min(100,100*r[1]/r[2])}%"></u></i><p><b style="font-weight:600">${r[0]}</b><br><span class="dim">of ${r[2]>=1e6?r[2]/1e6+' million':F(r[2])}</span></p></div>`).join('');
+ const N=D.next.filter(n=>new Date(n.at)>new Date());$('next').hidden=!N.length;$('nx').innerHTML=N.map(n=>`<div class="nx"><p class="n">${new Date(n.at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</p><b>${T(n.title)}</b><span class="dim k">${n.kind=='SHORT'?'Short':'Long video'}</span></div>`).join('');
+ const last=D.days.length?day(D.days[D.days.length-1][0]):'';$('ft').textContent='Views and subscribers: '+new Date(D.at).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.'+(C.length?' Watch time, sources and countries: the last 90 days, up to '+last+', because YouTube shares them late.':'');
+ chart();curve();grid()};
+const go=()=>{const c=(CH.find(c=>'#'+c[0]==location.hash)||CH[0])[0];if(c==cur)return;cur=c;for(const b of $('tb').children){const on=b.dataset.c==c;b.setAttribute('aria-pressed',on);if(on)$('tb').scrollTo({left:b.offsetLeft-$('tb').offsetLeft-20})}
+ Promise.all([fetch('data/'+c+'.json').then(r=>r.json()),fetch('pics/'+c+'.json').then(r=>r.json()).catch(()=>({}))]).then(([d,p])=>{if(cur!=c)return;D=d;PIC=p;scrollTo(0,0);draw()}).catch(()=>{if(cur!=c)return;cur='';$('who').textContent='The numbers did not load. Reload the page.'})};
+$('tb').innerHTML=CH.map(c=>`<button data-c="${c[0]}"><img src="logo/${c[0]}.jpg" alt="">${c[1]}</button>`).join('');
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.c});addEventListener('hashchange',go);
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){mode=b.dataset.k;chart()}});$('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){srt=b.dataset.k;grid()}});
+$('more').addEventListener('click',()=>{all=true;grid()});$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.id;curve()}});
+$('grid').addEventListener('error',e=>{if(e.target.tagName=='IMG'){const d=document.createElement('div');d.className='ph';d.textContent='No picture';e.target.replaceWith(d)}},true);
+const tip=e=>{const r=e.target.closest('.h'),t=$('tip');if(!r){t.style.display='none';return}const p=P[r.dataset.i];t.innerHTML=`<span class="n">${F(p.n)}</span>${p.t}`;t.style.display='block';t.style.left=Math.max(0,Math.min($('c1').clientWidth-210,p.x-105))+'px'};
+$('c1').addEventListener('pointermove',tip);$('c1').addEventListener('click',tip);$('c1').addEventListener('pointerleave',()=>$('tip').style.display='none');
+const ro=new ResizeObserver(()=>{if(D){chart();curve()}});ro.observe($('m'));go();
+}
+</script></body></html>

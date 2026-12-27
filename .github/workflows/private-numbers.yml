@@ -1,0 +1,23 @@
+# Read-only: reads the owner's private YouTube numbers and prints them encrypted. It posts nothing.
+name: Private numbers
+on:
+  push:
+    branches: [claude/sweet-dijkstra-lyzrb5]
+    paths: [.github/workflows/private-numbers.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read:
+    if: github.repository == 'Rigers6969/rigers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q google-api-python-client google-auth cryptography
+      - run: python private_numbers/read.py
+        env:
+          YOUTUBE_LOGIN: ${{ secrets.YOUTUBE_LOGIN }}

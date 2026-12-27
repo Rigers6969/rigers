@@ -173,7 +173,8 @@ class TestAutopostPolicy(unittest.TestCase):
     def test_live_queue_passes_policy_for_dec26_onward(self):
         dec26_start = dt.datetime(2026, 12, 26, 0, 0, tzinfo=TZ)
         mode, vids = post.load_queue(strict=False, now=dec26_start)
-        self.assertEqual(mode, "on")
+        self.assertIn(mode, ("on", "off"))  # the owner pauses and restarts it
+        self.assertFalse([v for v in vids if v["channel"] in post.STOPPED])
         future = [v for v in vids if v["at"] >= dec26_start]
         self.assertGreaterEqual(len(future), 5)
         self.assertTrue(all(v["channel"] == "what-if-lab" for v in future))

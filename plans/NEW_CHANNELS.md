@@ -20,3 +20,17 @@ Every day, for tomorrow:
 - Dec 25: noise at 3 AM, countries in the wrong place, Earth as a marble. Dec 26: stood up too fast, Moon on America, ocean depth.
 - Dec 26, 14:45: Maps 1,508 and 1,390; Big 1,222 and 1,064; Inside 189 (noise) and 1,264 (stand up). An everyday feeling beat the scary night one;
   maps lead. Dec 27 therefore: hot chili (everyday feeling), true size of Alaska and others (map drop), Megalodon (size, with an animal as a test).
+- Dec 27, 9:13: the owner published the Dec 27 videos by hand around midnight (so nothing was left for that evening). After 9 h: Maps true sizes 1,385
+  (148/h, best), Chili 1,188 (127/h), Megalodon 1,038 (111/h). Older: Moon on America 1,786, Stand up 1,506, Ocean 1,335. Subscribers 2 / 2 / 0.
+  Dec 28 therefore: Russia on Africa (country drop with a "what if" title), foot falls asleep (everyday feeling), distance to the Moon (space beats animals).
+  Already dropped on maps: Australia, Chile, Japan, Indonesia, Moon, Pluto, Olympus Mons, asteroid, Alaska, Brazil, Madagascar, Kazakhstan, Russia, Greenland, India, Antarctica.
+
+## The private dashboard (white, one page per channel)
+- Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.
+- Refresh: run the "Private numbers" workflow, unlock its log with the private key, run `private_numbers/build.py numbers.json say.json`, publish to the same private artifact.
+- The private key lives only in the session's scratchpad. If it is gone, make a new pair and commit only the new `key.pub`.
+- The rules for ad money double on Feb 1, 2027 (1,000 subs + 20M Shorts views in 90 days, or 8,000 long-video hours).
+
+## STOPPED on Dec 27, 2026 by the owner
+- The 3 old channels (Deep Field44, How do they profit, THE Archive): never post there again unless the owner asks.
+- The whole autopilot is paused "for some days": queue mode is off, the Autopost workflow is disabled on GitHub, and the daily task is off. Turn all three back on only when the owner says so, for the 3 new channels only.
