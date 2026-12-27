@@ -30,6 +30,9 @@
   {"channel": "forgotten-lab",   "at": "2026-12-28T11:00", "src": "longs_src/shorts_fl24_slinky_spring"},
   {"channel": "what-if-lab",     "at": "2026-12-28T16:30", "src": "longs_src/wil01_earth_stops", "long": true},
   {"channel": "what-if-lab",     "at": "2026-12-28T18:30", "src": "shorts_src/day23_hiccups_forever"},
+  {"channel": "maps-gone-wrong", "at": "2026-12-28T19:17", "src": "shorts_src/mgw04_russia_africa"},
+  {"channel": "how-big-really",  "at": "2026-12-28T19:58", "src": "shorts_src/hbr04_moon_distance"},
+  {"channel": "inside-you-lab",  "at": "2026-12-28T20:41", "src": "shorts_src/iyl04_foot_asleep"},
 
   {"channel": "what-if-lab",     "at": "2026-12-29T09:00", "src": "shorts_src/day24_never_sleep"},
   {"channel": "how-they-profit", "at": "2026-12-29T10:00", "src": "longs_src/shorts_htp20_razor_trap"},
