@@ -72,8 +72,8 @@ def apply_chapters(description: str, chapters: list[str]) -> str:
     return description
 
 
-# The owner stopped these on 2026-12-27: their lines are ignored, whoever adds them, until the owner asks again.
-STOPPED = {"what-if-lab", "how-they-profit", "forgotten-lab"}
+# Frozen during the 90-day Deep Field44 (what-if-lab) focus sprint (2026-12-27).
+STOPPED = {"how-they-profit", "forgotten-lab", "inside-you-lab", "maps-gone-wrong", "how-big-really"}
 
 
 def load_queue(*, strict: bool = False, now: dt.datetime | None = None) -> tuple[str, list[dict]]:
