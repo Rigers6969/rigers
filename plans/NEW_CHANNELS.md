@@ -24,3 +24,9 @@ Every day, for tomorrow:
   (148/h, best), Chili 1,188 (127/h), Megalodon 1,038 (111/h). Older: Moon on America 1,786, Stand up 1,506, Ocean 1,335. Subscribers 2 / 2 / 0.
   Dec 28 therefore: Russia on Africa (country drop with a "what if" title), foot falls asleep (everyday feeling), distance to the Moon (space beats animals).
   Already dropped on maps: Australia, Chile, Japan, Indonesia, Moon, Pluto, Olympus Mons, asteroid, Alaska, Brazil, Madagascar, Kazakhstan, Russia, Greenland, India, Antarctica.
+
+## The private dashboard (white, one page per channel)
+- Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.
+- Refresh: run the "Private numbers" workflow, unlock its log with the private key, run `private_numbers/build.py numbers.json say.json`, publish to the same private artifact.
+- The private key lives only in the session's scratchpad. If it is gone, make a new pair and commit only the new `key.pub`.
+- The rules for ad money double on Feb 1, 2027 (1,000 subs + 20M Shorts views in 90 days, or 8,000 long-video hours).
