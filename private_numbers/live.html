@@ -47,13 +47,15 @@ h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:clamp(32px,4.5vw,56px
 <script>{
 const SEED=/*SEED*/null,LOGO=/*LOGO*/{};
 const CH=[["Maps Gone Wrong","UCmIfhST62h_zfAqZfdo9vWA","maps-gone-wrong"],["Inside You Lab","UC_WChbrNSn36HDcUqn3Ndpw","inside-you-lab"],["How Big Really","UCLpAgOk3LpfScAMwhVuxJmA","how-big-really"]];
-const API="https://youtube.googleapis.com/youtube/v3/",RAW="https://raw.githubusercontent.com/rigers6969/rigers/claude/sweet-dijkstra-lyzrb5/",EVERY=60;
+const HOSTS=["https://youtube.googleapis.com/youtube/v3/","https://www.googleapis.com/youtube/v3/"],RAW="https://raw.githubusercontent.com/rigers6969/rigers/claude/sweet-dijkstra-lyzrb5/",EVERY=60;
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},f=n=>Math.round(n).toLocaleString("en-US");
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 let key=ls.get("ytkey"),D=SEED||{at:0,subs:{},vids:{}},first=null,sel="",left=0,busy=false,live=false,fullAt=0,plan=[];
 const list=()=>Object.entries(D.vids).map(([id,v])=>({id,...v})).filter(v=>!sel||v.ch===sel).sort((a,b)=>b.pub-a.pub);
 const sum=(d,c)=>Object.values(d.vids).reduce((s,v)=>s+(!c||v.ch===c?v.n:0),0);
-async function get(p,q){const r=await fetch(API+p+"?"+new URLSearchParams({...q,key})),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error?.errors?.[0]?.reason||j.error?.message||r.status);e.code=r.status;throw e}return j}
+let csp=false;addEventListener("securitypolicyviolation",()=>{csp=true});
+async function ask(u){for(let i=0;;i++)try{const r=await fetch(HOSTS[0]+u);return r}catch(e){if(i)throw e;HOSTS.reverse()}}
+async function get(p,q){const r=await ask(p+"?"+new URLSearchParams({...q,key})),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error([j.error?.errors?.[0]?.reason,j.error?.message].filter(Boolean).join(": ")||String(r.status));e.code=r.status;throw e}return j}
 async function refresh(){
   if(!key||busy)return;busy=true;$("st").textContent="Updating";
   try{
@@ -67,9 +69,15 @@ async function refresh(){
     if(full)fullAt=Date.now();
     first=first||N;D=N;live=true;ls.set("ytlast",JSON.stringify(D));$("msg").textContent="";$("key").hidden=true;$("st").textContent="Live";
   }catch(e){
-    live=false;const bad=e.code===400||e.code===403,quota=/quota|rateLimit/i.test(e.message);
-    $("st").textContent=quota?"Daily limit reached, back tomorrow morning":bad?"Key refused":"No connection, trying again";
-    if(bad&&!quota){$("key").hidden=false;$("msg").textContent="YouTube refused this key. Copy it again, and check that YouTube Data API v3 is on for it."}
+    live=false;const c=e.code,quota=/quota|rateLimit/i.test(e.message);let m;
+    if(quota)m="";
+    else if(!c)m=!navigator.onLine?"This device is offline.":csp||location.protocol!=="file:"?"This is only a preview, and it blocks YouTube. Download the file and open it in Brave from your Downloads folder.":"Something in this browser blocks YouTube. In Brave, click the lion icon next to the address bar, turn Shields off for this page, then click Go live again. A VPN or ad blocker can do this too.";
+    else if(/not been used|disabled|accessNotConfigured|SERVICE_DISABLED/i.test(e.message))m="The key is fine, but YouTube Data API v3 is off in your project. Turn it on, wait 5 minutes and click Go live again.";
+    else if(/not valid|badRequest|keyInvalid/i.test(e.message)||c===401)m="This is not a working API key. Copy it again. It is one long line, without spaces, under API keys (not the OAuth client).";
+    else if(/blocked|referer|restrict/i.test(e.message))m="The key has a restriction that blocks this page. In Google, edit the key, set Application restrictions to None and allow YouTube Data API v3.";
+    else m="YouTube answered with error "+c+".";
+    $("st").textContent=quota?"Daily limit reached, back tomorrow morning":"Not live";
+    if(m){$("key").hidden=false;$("msg").textContent=m+(c?" ("+c+" "+String(e.message).slice(0,80)+")":"")}
   }
   busy=false;left=EVERY;draw()}
 async function getPlan(){try{
@@ -95,7 +103,7 @@ function tick(){
   const have=new Set(Object.values(D.vids).map(v=>v.t.trim())),n=plan.find(p=>p.at>Date.now()&&!have.has(p.t.trim())&&(!sel||p.ch[1]===sel));
   if(n){const s=Math.floor((n.at-Date.now())/1000),z=x=>String(x).padStart(2,"0");$("nt").textContent=z(Math.floor(s/3600))+":"+z(Math.floor(s/60)%60)+":"+z(s%60);$("nn").textContent=n.ch[0]+": "+n.t}
   else{$("nt").textContent="--:--:--";$("nn").textContent=plan.length?"Nothing more planned here yet":"Loading the plan"}}
-$("kf").onsubmit=e=>{e.preventDefault();const k=$("ki").value.trim();if(!k)return;key=k;ls.set("ytkey",k);$("ki").value="";fullAt=0;refresh()};
+$("kf").onsubmit=e=>{e.preventDefault();const k=$("ki").value.replace(/[\s"']/g,"")||key;if(!k)return;key=k;ls.set("ytkey",k);$("ki").value="";$("msg").textContent="Trying";fullAt=0;refresh()};
 $("forget").onclick=()=>{key=null;live=false;ls.set("ytkey",null);$("key").hidden=false;$("st").textContent="";draw()};
 try{const o=JSON.parse(ls.get("ytlast"));if(o&&o.at>D.at)D=o}catch{}
 $("key").hidden=!!key;draw();getPlan();refresh();
