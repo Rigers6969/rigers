@@ -1,6 +1,7 @@
 # Daily run for the 3 new channels (since Dec 26 2026)
 
-Channels: Inside You Lab (`iyl`), Maps Gone Wrong (`mgw`), How Big Really (`hbr`). Since Dec 27, evening: **3 Shorts a day on each channel (9 a day)**, owner's order.
+Channels: Inside You Lab (`iyl`), Maps Gone Wrong (`mgw`), How Big Really (`hbr`). Since Dec 27, evening: **until Mar 27, 2027: 4 Shorts on each channel on Tuesday, Thursday and Saturday (12 that day), 3 on other days (9)**, owner's order.
+Topics: `plans/TOPICS_3_MONTHS.md` (tick what is queued).
 Their list is `newchannels/queue.json`, posted by the "New channels" workflow. `autopost/queue.json` belongs to the owner's PC tool, which marks these channels frozen and
 focuses on an old one: the owner's own words here win. Never touch that file, never copy its freeze, never add an old channel.
 Goal: 1,000 subscribers and 20M Shorts views in 90 days on each channel (the rule from Feb 1, 2027). Owner's rules: no use of their PC, no vidIQ, no helper agents, low usage.
@@ -8,12 +9,12 @@ Goal: 1,000 subscribers and 20M Shorts views in 90 days on each channel (the rul
 Every day, for tomorrow:
 1. `git fetch origin claude/dreamy-einstein-imeyk4 claude/sweet-dijkstra-lyzrb5`, check out `claude/dreamy-einstein-imeyk4`, merge both.
 2. `python channel_numbers.py`. More of what beats that channel's normal, never a format that flopped twice, never a used topic.
-3. Three Shorts per channel, each with its own topic and its own unique `OPENING_TEMPLATE` (the check refuses two alike on one day): `shorts_src/<iyl|mgw|hbr>NN_topic/` (`spec.py`, `scenes.glsl`). Start from that channel's newest folder.
+3. Tomorrow's count per channel (4 on Tue/Thu/Sat, else 3), each with its own topic and its own unique `OPENING_TEMPLATE` (the check refuses two alike on one day): `shorts_src/<iyl|mgw|hbr>NN_topic/` (`spec.py`, `scenes.glsl`). Start from that channel's newest folder.
    15-20 s, 5-6 lines, one surprise every 3 s, the title question in the first second, last line leads back to the start. Check every fact.
    Maps: `make_map.js` (needs `npm i world-atlas topojson-client d3-geo` in a scratch folder), always equal-area.
 4. In the folder: `SHORTS_SCALE=1 SHORTS_VOICE=kokoro python ../engine/engine.py . --stills`, look at `content/<slug>/sheet.jpg`, fix, then a full
    preview without `--stills` (background). Fresh machine first: `pip install -q kokoro-onnx soundfile skia-python moderngl` and `python shorts_src/engine/download_models.py`.
-5. Add 9 lines to `newchannels/queue.json` (drop lines whose day has passed), morning, afternoon and evening for each channel: different, uneven minutes, changed every day, and 30 minutes or more from every other line that day.
+5. Add those lines (9 or 12) to `newchannels/queue.json` (drop lines whose day has passed), morning, afternoon and evening for each channel: different, uneven minutes, changed every day, and 30 minutes or more from every other line that day.
    `AUTOPOST_QUEUE=newchannels/queue.json python autopost/post.py check --strict` must pass. Commit, push to both branches (the push starts the robot), then read the run's result.
 6. Log below. Tell the owner in a few short lines: numbers, what is scheduled and when, anything they must do.
 

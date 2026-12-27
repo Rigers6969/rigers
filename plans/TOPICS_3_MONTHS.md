@@ -1,0 +1,327 @@
+# 3 months of Shorts: Dec 28, 2026 to Mar 27, 2027 (owner's order, Dec 27)
+
+Each new channel: **4 Shorts on Tuesday, Thursday and Saturday, 3 on the other days** (about 305 per channel).
+These are ideas, not checked facts: check every claim before making one. Tick a topic (`[x]`) when it is queued. Take first what looks like that week's winners,
+drop styles that flop twice, and refill a list when under 20 are left. Never repeat one.
+
+## Inside You Lab: "Inside You When You..."
+- [ ] Hiccup
+- [ ] Sneeze
+- [ ] Yawn
+- [ ] Blush
+- [ ] Get dizzy from spinning
+- [ ] Hold in a fart
+- [ ] Hold your pee too long
+- [ ] Skip breakfast
+- [ ] Drink coffee
+- [ ] Drink water after thirst
+- [ ] Eat too fast
+- [ ] Burp
+- [ ] Cry
+- [ ] Laugh too hard
+- [ ] Get a paper cut
+- [ ] Get a bruise
+- [ ] Hit your funny bone
+- [ ] Stub your toe
+- [ ] Bite your tongue
+- [ ] Get a cramp at night
+- [ ] Get a stitch while running
+- [ ] Run up the stairs
+- [ ] Lift something heavy
+- [ ] Get sore muscles
+- [ ] Sweat
+- [ ] Shiver
+- [ ] Get a fever
+- [ ] Catch a cold
+- [ ] Get a runny nose
+- [ ] Lose your voice
+- [ ] Swallow food the wrong way
+- [ ] Swallow gum
+- [ ] Eat ice cream with a sore tooth
+- [ ] Eat something sour
+- [ ] Eat garlic
+- [ ] Smell something disgusting
+- [ ] Get butterflies in your stomach
+- [ ] Fall in love
+- [ ] Get scared
+- [ ] Get angry
+- [ ] Get embarrassed
+- [ ] Get stage fright
+- [ ] Hear your own voice recorded
+- [ ] Get a song stuck in your head
+- [ ] Get deja vu
+- [ ] Forget why you entered a room
+- [ ] Daydream
+- [ ] Fall asleep
+- [ ] Have a nightmare
+- [ ] Jerk awake while falling asleep
+- [ ] Sleepwalk
+- [ ] Snore
+- [ ] Wake up too early
+- [ ] Nap too long
+- [ ] Stare at a phone in the dark
+- [ ] Look at a bright light
+- [ ] Rub your eyes and see shapes
+- [ ] Have an eye twitch
+- [ ] See floaters
+- [ ] Walk into a dark room
+- [ ] Go underwater and your ears hurt
+- [ ] Fly and your ears pop
+- [ ] Hear a loud concert
+- [ ] Get ringing ears
+- [ ] Ride a roller coaster
+- [ ] Get car sick
+- [ ] Jump into cold water
+- [ ] Sit in a sauna
+- [ ] Stand in the snow barefoot
+- [ ] Get wrinkly fingers
+- [ ] Get sunburned
+- [ ] Get a mosquito bite
+- [ ] Itch
+- [ ] Get tickled
+- [ ] Get a blister
+- [ ] Get a scab
+- [ ] Get a pimple
+- [ ] Get a splinter
+- [ ] Peel an onion
+- [ ] Drink soda
+- [ ] Eat a lot of sugar
+- [ ] Eat salty chips
+- [ ] Eat a big dinner
+- [ ] Hear your stomach growl
+- [ ] Digest a burger
+- [ ] Eat beetroot
+- [ ] Eat asparagus
+- [ ] Drink milk
+- [ ] Get an electric shock from a door
+- [ ] Hold your phone all day
+- [ ] Sit for 8 hours
+- [ ] Crack your back
+- [ ] Grow taller at night
+- [ ] Lose a baby tooth
+- [ ] Get a haircut
+- [ ] Grow a nail
+- [ ] Take a deep breath
+- [ ] Blow up a balloon
+- [ ] Whistle
+- [ ] Clap your hands hard
+- [ ] Hear nails on a chalkboard
+- [ ] Get a hug
+- [ ] Pet a dog
+- [ ] Listen to sad music
+- [ ] Get a brain teaser right
+
+## Maps Gone Wrong: "What If..." first, true-size drops lead so far
+- [ ] China landed on Europe
+- [ ] Canada landed on Africa
+- [ ] The USA landed on Australia
+- [ ] Africa landed on Russia
+- [ ] New Zealand landed on Europe
+- [ ] Mexico landed on Europe
+- [ ] Argentina landed on Europe
+- [ ] Turkey landed on the USA
+- [ ] Ukraine landed on the USA
+- [ ] Germany landed on the USA
+- [ ] The UK landed on the USA
+- [ ] Italy landed on the USA
+- [ ] France landed on Texas
+- [ ] Spain landed on California
+- [ ] Poland landed on the USA
+- [ ] Sweden landed on the USA
+- [ ] Norway stretched over the USA
+- [ ] Vietnam landed on Europe
+- [ ] The Philippines landed on Europe
+- [ ] New York State landed on Europe
+- [ ] Hawaii landed on Europe
+- [ ] Alaska's islands stretched over the USA
+- [ ] Iran landed on Europe
+- [ ] Saudi Arabia landed on Europe
+- [ ] Egypt landed on Europe
+- [ ] Algeria landed on the USA
+- [ ] DR Congo landed on Europe
+- [ ] Nigeria landed on Europe
+- [ ] South Africa landed on the USA
+- [ ] Mongolia landed on Europe
+- [ ] Pakistan landed on the USA
+- [ ] Bangladesh landed on the USA
+- [ ] The Sahara landed on the USA
+- [ ] The Amazon forest landed on Europe
+- [ ] The Mediterranean landed on the USA
+- [ ] The Caspian Sea landed on Europe
+- [ ] The Great Lakes landed on Europe
+- [ ] The Great Barrier Reef landed on the USA
+- [ ] The Himalayas crossed the USA
+- [ ] The Nile stretched over the USA
+- [ ] The Amazon River stretched over Europe
+- [ ] The Great Wall stretched over the USA
+- [ ] The Grand Canyon landed on Europe
+- [ ] Europe landed on Mars
+- [ ] The USA landed on Mars
+- [ ] All land on Mars compared with Earth's land
+- [ ] Jupiter's red spot landed on Earth's map
+- [ ] Ceres landed on a country
+- [ ] Mars's giant canyon landed on the USA
+- [ ] A Chicxulub-size crater on Europe
+- [ ] All the ice melted: Europe
+- [ ] All the ice melted: USA
+- [ ] All the ice melted: Asia
+- [ ] All the ice melted: South America
+- [ ] The sea dropped 120 m: Europe
+- [ ] The sea dropped 120 m: Asia
+- [ ] The oceans drained
+- [ ] Land and sea swapped
+- [ ] Earth spun backwards: new deserts
+- [ ] Pangaea with today's countries
+- [ ] The world in 250 million years
+- [ ] Africa splitting in two
+- [ ] Antarctica without ice
+- [ ] Greenland without ice
+- [ ] Greenland at real size on the equator
+- [ ] Russia moved to the equator
+- [ ] Everyone lived in one city
+- [ ] Everyone lived in Texas
+- [ ] Half the world lives in this circle
+- [ ] Half of Canada lives below this line
+- [ ] Half of Australia lives in these cities
+- [ ] Most of Egypt lives in this strip
+- [ ] Countries sized by people
+- [ ] Countries sized by money
+- [ ] Countries sized by coffee
+- [ ] Countries sized by sheep
+- [ ] Countries sized by forests
+- [ ] Countries sized by lakes
+- [ ] Countries sized by islands
+- [ ] The 10 smallest countries inside one city
+- [ ] Vatican City in Central Park
+- [ ] Monaco next to an airport
+- [ ] Countries inside other countries
+- [ ] The straight line at sea with no land
+- [ ] The longest walk on Earth
+- [ ] The longest train ride
+- [ ] The farthest point from the sea
+- [ ] The loneliest place in the ocean
+- [ ] Dig through Earth: where you come out
+- [ ] Cities on the same latitude: Rome and New York
+- [ ] London is farther north than you think
+- [ ] Africa is in all four hemispheres
+- [ ] South America is east of North America
+- [ ] Maine is the US state closest to Africa
+- [ ] Alaska is the most western and eastern state
+- [ ] Russia and the USA are 4 km apart
+- [ ] A border that moves with ice
+- [ ] The island that changes country every 6 months
+- [ ] The house split by a border
+- [ ] The country with 11 time zones, and one with 12
+- [ ] China has one time zone
+- [ ] Mercator against the real map
+- [ ] The world with south on top
+- [ ] The world centred on the Pacific
+- [ ] Countries as puzzle pieces
+
+## How Big Really: "How Big Is... REALLY?"
+- [ ] Jupiter
+- [ ] Saturn's rings
+- [ ] Pluto
+- [ ] Mars
+- [ ] The Milky Way
+- [ ] The nearest star's distance
+- [ ] The biggest star
+- [ ] A neutron star
+- [ ] The International Space Station
+- [ ] A comet
+- [ ] The dinosaur asteroid
+- [ ] Saturn V rocket
+- [ ] Starship rocket
+- [ ] The Moon next to the USA
+- [ ] Olympus Mons
+- [ ] The Sun from each planet
+- [ ] The Andromeda galaxy in our sky
+- [ ] The observable universe
+- [ ] An atom
+- [ ] An atom's empty space
+- [ ] A virus
+- [ ] A bacterium
+- [ ] A red blood cell
+- [ ] DNA stretched out
+- [ ] Your blood vessels in a line
+- [ ] A dust mite
+- [ ] A grain of sand
+- [ ] A snowflake
+- [ ] A computer chip's parts
+- [ ] A human cell
+- [ ] Blue whale
+- [ ] Blue whale's heart
+- [ ] Colossal squid's eye
+- [ ] Giant squid
+- [ ] T. rex
+- [ ] Argentinosaurus
+- [ ] Titanoboa
+- [ ] Spinosaurus
+- [ ] Quetzalcoatlus
+- [ ] Woolly mammoth
+- [ ] Giant sloth
+- [ ] Dunkleosteus
+- [ ] Great white shark
+- [ ] Whale shark
+- [ ] Orca
+- [ ] Saltwater crocodile
+- [ ] Polar bear
+- [ ] Elephant
+- [ ] Giraffe
+- [ ] Gorilla
+- [ ] Ostrich egg
+- [ ] Biggest snake alive
+- [ ] Goliath birdeater
+- [ ] Giant isopod
+- [ ] Lion's mane jellyfish
+- [ ] Biggest tree
+- [ ] Tallest tree
+- [ ] Biggest flower
+- [ ] The largest living thing: a fungus
+- [ ] Baobab
+- [ ] Titanic
+- [ ] Biggest cruise ship
+- [ ] Biggest container ship
+- [ ] Aircraft carrier
+- [ ] Biggest submarine
+- [ ] Biggest plane
+- [ ] A Boeing 747's engine
+- [ ] Biggest truck
+- [ ] Biggest digger
+- [ ] Biggest crane
+- [ ] Wind turbine
+- [ ] Burj Khalifa
+- [ ] Eiffel Tower
+- [ ] Great Pyramid
+- [ ] Statue of Liberty
+- [ ] Biggest statue
+- [ ] Golden Gate Bridge
+- [ ] Longest bridge
+- [ ] Biggest dam
+- [ ] Biggest stadium
+- [ ] Biggest building by space
+- [ ] The Great Wall
+- [ ] Noah's Ark as written
+- [ ] Big Ben's bell
+- [ ] Biggest diamond
+- [ ] All the gold ever mined
+- [ ] A billion dollars in cash
+- [ ] A trillion dollars in cash
+- [ ] A million against a billion seconds
+- [ ] Hiroshima against the Tsar Bomba
+- [ ] Krakatoa's sound
+- [ ] Biggest volcano eruption
+- [ ] Yellowstone's magma
+- [ ] Biggest wave ever
+- [ ] Biggest hurricane
+- [ ] Lightning bolt
+- [ ] Biggest hailstone
+- [ ] Grand Canyon
+- [ ] Niagara against Angel Falls
+- [ ] The deepest hole
+- [ ] The biggest cave
+- [ ] The Dead Sea's depth
+- [ ] All water on Earth in one ball
+- [ ] All people in one ball
+- [ ] The internet's cables
+- [ ] Challenger Deep against buildings
