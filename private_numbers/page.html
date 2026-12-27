@@ -58,8 +58,8 @@ const T=t=>E(String(t).replace(/#\S*/g,'').replace(/\p{Extended_Pictographic}|\p
 const day=a=>new Date(a).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),ago=h=>h<1.5?'1 hour ago':h<48?Math.round(h)+' hours ago':h<1440?Math.round(h/24)+' days ago':Math.round(h/730)+' months ago';
 const CH=[['maps-gone-wrong','Maps Gone Wrong'],['inside-you-lab','Inside You Lab'],['how-big-really','How Big Really'],['what-if-lab','What If Lab'],['how-they-profit','How They Profit'],['forgotten-lab','The Forgotten Lab']];
 const TR={SHORTS:'Shorts feed',YT_SEARCH:'YouTube search',YT_OTHER_PAGE:'Other YouTube pages',YT_CHANNEL:'Your channel page',SUBSCRIBER:'Subscriptions and home',RELATED_VIDEO:'Suggested videos',EXT_URL:'Links outside YouTube',NO_LINK_OTHER:'Direct link',NOTIFICATION:'Notifications',PLAYLIST:'Playlists',HASHTAGS:'Hashtags',SOUND_PAGE:'Sound pages'};
-const land=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)}catch{return c}},img=v=>`<img src="t/${encodeURIComponent(v.id)}.jpg" alt="" loading="lazy">`;
-let D,cur='',mode='video',srt='views',all=false,pick='',P=[];
+const land=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)}catch{return c}},img=v=>`<img src="${E(PIC[v.id]||'')}" alt="">`;
+let D,PIC={},cur='',mode='video',srt='views',all=false,pick='',P=[];
 const nice=m=>{const p=10**Math.floor(Math.log10(m));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x>=m)};
 const press=(id,k)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k==k)};
 const chart=()=>{const el=$('c1'),w=el.clientWidth,H=340,l=46,b=34,t=36;if(!w||!D)return;
@@ -91,7 +91,7 @@ const draw=()=>{const c=CH.find(c=>c[0]==cur),V=D.videos,top=[...V].sort((a,b)=>
  const last=D.days.length?day(D.days[D.days.length-1][0]):'';$('ft').textContent='Views and subscribers: '+new Date(D.at).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.'+(C.length?' Watch time, sources and countries: the last 90 days, up to '+(cur=='how-they-profit'?'Dec 24':last)+', because YouTube shares them late.':'');
  chart();curve();grid()};
 const go=()=>{const c=(CH.find(c=>'#'+c[0]==location.hash)||CH[0])[0];if(c==cur)return;cur=c;for(const b of $('tb').children){const on=b.dataset.c==c;b.setAttribute('aria-pressed',on);if(on)$('tb').scrollTo({left:b.offsetLeft-$('tb').offsetLeft-20})}
- fetch('data/'+c+'.json').then(r=>r.json()).then(d=>{if(cur!=c)return;D=d;scrollTo(0,0);draw()}).catch(()=>{if(cur!=c)return;cur='';$('who').textContent='The numbers did not load. Reload the page.'})};
+ Promise.all([fetch('data/'+c+'.json').then(r=>r.json()),fetch('pics/'+c+'.json').then(r=>r.json()).catch(()=>({}))]).then(([d,p])=>{if(cur!=c)return;D=d;PIC=p;scrollTo(0,0);draw()}).catch(()=>{if(cur!=c)return;cur='';$('who').textContent='The numbers did not load. Reload the page.'})};
 $('tb').innerHTML=CH.map(c=>`<button data-c="${c[0]}"><img src="logo/${c[0]}.jpg" alt="">${c[1]}</button>`).join('');
 $('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.c});addEventListener('hashchange',go);
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){mode=b.dataset.k;chart()}});$('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D){srt=b.dataset.k;grid()}});

@@ -1,4 +1,5 @@
 """Turn the unlocked private numbers + fresh public counts into the dashboard's files: python private_numbers/build.py numbers.json"""
+import base64
 import datetime as dt
 import io
 import json
@@ -35,12 +36,14 @@ def thumb(vid):
             t = 9 / 16
             if w / h > t:
                 im = im.crop((int((w - h * t) / 2), 0, int((w + h * t) / 2), h))
-            im.resize((432, 768), Image.LANCZOS).save(f, quality=80, optimize=True)
+            im.resize((324, 576), Image.LANCZOS).save(f, quality=78, optimize=True)
             return
         except Exception:
             continue
 
 
+for d in ("t", "pics", "data", "logo"):
+    (OUT / d).mkdir(parents=True, exist_ok=True)
 D = json.loads(Path(sys.argv[1]).read_text())
 for slug, r in D.items():
     up = {u["id"]: u for u in r["uploads"]}
@@ -74,6 +77,8 @@ for slug, r in D.items():
     top = sorted(vids, key=lambda v: -v["views"])[:12] + vids[:12]
     with ThreadPoolExecutor(8) as ex:
         list(ex.map(thumb, {v["id"] for v in vids}))
+    pics = {v["id"]: "data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode() for v in vids if (f := OUT / "t" / f"{v['id']}.jpg").exists()}
+    (OUT / "pics" / f"{slug}.json").write_text(json.dumps(pics))
     lg = LOGO.get(slug) or f"plans/analytics/dashboard/{slug}/logo.jpg"
     Image.open(ROOT / lg).convert("RGB").resize((160, 160), Image.LANCZOS).save(OUT / "logo" / f"{slug}.jpg", quality=88)
     print(slug, out["subs"], "subs", out["views"], "views", len(vids), "videos", len(days), "days", shorts90, out["longHours"], [n["at"] for n in out["next"]])
