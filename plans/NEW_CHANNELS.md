@@ -29,6 +29,10 @@ Every day, for tomorrow:
 - Dec 27, evening (public numbers 16:10): Maps 5,313 views, Big 3,866, Inside 3,159; subscribers 2 / 0 / 2. True sizes (1,915) leads.
   Made: Australia on the Moon, Sun size, brain freeze (tonight); Texas on Europe, countries flipped, black hole sizes, Everest, knuckles, goosebumps (Dec 28).
   Also dropped on maps now: Texas, California, Montana, Florida (on Europe); flipped: Norway, Japan, Britain, Chile.
+- Dec 28 (9:13, public numbers): Foot asleep 1,754 (best, 30 likes), Stand up 1,527, Chili 1,431, Bigger 2,154, Australia on the Moon 1,855 (138/h, fastest). Subscribers 3 / 2 / 0.
+  Made for Dec 29 (4 each): Mexico on Europe, Europe next to America, dig through Earth, China on the USA; stomach growl, sneeze, dizzy, hiccups; Burj Khalifa, Saturn's rings, Jupiter, all the gold.
+  Also dropped on maps now: China, Algeria, New Zealand, UK (on the USA); Mexico, Argentina, Vietnam, Cuba (on Europe).
+  New helpers to make days faster: `shorts_src/kit/maps.py` + `maps_head.js` (country drops), `shorts_src/kit/plain.py` (any shader video: one INFO table).
 
 ## The private dashboard (white, one page per channel)
 - Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.

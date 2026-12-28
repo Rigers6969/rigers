@@ -5,11 +5,11 @@ These are ideas, not checked facts: check every claim before making one. Tick a 
 drop styles that flop twice, and refill a list when under 20 are left. Never repeat one.
 
 ## Inside You Lab: "Inside You When You..."
-- [ ] Hiccup
-- [ ] Sneeze
+- [x] Hiccup
+- [x] Sneeze
 - [ ] Yawn
 - [ ] Blush
-- [ ] Get dizzy from spinning
+- [x] Get dizzy from spinning
 - [ ] Hold in a fart
 - [ ] Hold your pee too long
 - [ ] Skip breakfast
@@ -88,7 +88,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Eat a lot of sugar
 - [ ] Eat salty chips
 - [ ] Eat a big dinner
-- [ ] Hear your stomach growl
+- [x] Hear your stomach growl
 - [ ] Digest a burger
 - [ ] Eat beetroot
 - [ ] Eat asparagus
@@ -117,7 +117,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The USA landed on Australia
 - [ ] Africa landed on Russia
 - [ ] New Zealand landed on Europe
-- [ ] Mexico landed on Europe
+- [x] Mexico landed on Europe
 - [ ] Argentina landed on Europe
 - [ ] Turkey landed on the USA
 - [ ] Ukraine landed on the USA
@@ -200,8 +200,8 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The longest train ride
 - [ ] The farthest point from the sea
 - [ ] The loneliest place in the ocean
-- [ ] Dig through Earth: where you come out
-- [ ] Cities on the same latitude: Rome and New York
+- [x] Dig through Earth: where you come out
+- [x] Cities on the same latitude: Rome and New York
 - [ ] London is farther north than you think
 - [ ] Africa is in all four hemispheres
 - [ ] South America is east of North America
@@ -219,8 +219,8 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Countries as puzzle pieces
 
 ## How Big Really: "How Big Is... REALLY?"
-- [ ] Jupiter
-- [ ] Saturn's rings
+- [x] Jupiter
+- [x] Saturn's rings
 - [ ] Pluto
 - [ ] Mars
 - [ ] The Milky Way
@@ -290,7 +290,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Biggest digger
 - [ ] Biggest crane
 - [ ] Wind turbine
-- [ ] Burj Khalifa
+- [x] Burj Khalifa
 - [ ] Eiffel Tower
 - [ ] Great Pyramid
 - [ ] Statue of Liberty
@@ -304,7 +304,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Noah's Ark as written
 - [ ] Big Ben's bell
 - [ ] Biggest diamond
-- [ ] All the gold ever mined
+- [x] All the gold ever mined
 - [ ] A billion dollars in cash
 - [ ] A trillion dollars in cash
 - [ ] A million against a billion seconds
