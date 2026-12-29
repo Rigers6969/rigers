@@ -7,10 +7,10 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 ## Inside You Lab: "Inside You When You..."
 - [x] Hiccup
 - [x] Sneeze
-- [ ] Yawn
+- [x] Yawn
 - [ ] Blush
 - [x] Get dizzy from spinning
-- [ ] Hold in a fart
+- [x] Hold in a fart
 - [ ] Hold your pee too long
 - [ ] Skip breakfast
 - [ ] Drink coffee
@@ -21,7 +21,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Laugh too hard
 - [ ] Get a paper cut
 - [ ] Get a bruise
-- [ ] Hit your funny bone
+- [x] Hit your funny bone
 - [ ] Stub your toe
 - [ ] Bite your tongue
 - [ ] Get a cramp at night
@@ -113,8 +113,8 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 
 ## Maps Gone Wrong: "What If..." first, true-size drops lead so far
 - [ ] China landed on Europe
-- [ ] Canada landed on Africa
-- [ ] The USA landed on Australia
+- [x] Canada landed on Africa
+- [x] The USA landed on Australia
 - [ ] Africa landed on Russia
 - [ ] New Zealand landed on Europe
 - [x] Mexico landed on Europe
@@ -156,7 +156,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The Great Wall stretched over the USA
 - [ ] The Grand Canyon landed on Europe
 - [ ] Europe landed on Mars
-- [ ] The USA landed on Mars
+- [x] The USA landed on Mars
 - [ ] All land on Mars compared with Earth's land
 - [ ] Jupiter's red spot landed on Earth's map
 - [ ] Ceres landed on a country
@@ -226,7 +226,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The Milky Way
 - [ ] The nearest star's distance
 - [ ] The biggest star
-- [ ] A neutron star
+- [x] A neutron star
 - [ ] The International Space Station
 - [ ] A comet
 - [ ] The dinosaur asteroid
@@ -255,7 +255,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Giant squid
 - [ ] T. rex
 - [ ] Argentinosaurus
-- [ ] Titanoboa
+- [x] Titanoboa
 - [ ] Spinosaurus
 - [ ] Quetzalcoatlus
 - [ ] Woolly mammoth
@@ -321,7 +321,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The deepest hole
 - [ ] The biggest cave
 - [ ] The Dead Sea's depth
-- [ ] All water on Earth in one ball
+- [x] All water on Earth in one ball
 - [ ] All people in one ball
 - [ ] The internet's cables
 - [ ] Challenger Deep against buildings

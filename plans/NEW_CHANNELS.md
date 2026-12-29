@@ -32,6 +32,10 @@ Every day, for tomorrow:
 - Dec 28 (9:13, public numbers): Foot asleep 1,754 (best, 30 likes), Stand up 1,527, Chili 1,431, Bigger 2,154, Australia on the Moon 1,855 (138/h, fastest). Subscribers 3 / 2 / 0.
   Made for Dec 29 (4 each): Mexico on Europe, Europe next to America, dig through Earth, China on the USA; stomach growl, sneeze, dizzy, hiccups; Burj Khalifa, Saturn's rings, Jupiter, all the gold.
   Also dropped on maps now: China, Algeria, New Zealand, UK (on the USA); Mexico, Argentina, Vietnam, Cuba (on Europe).
+- Dec 29 (9:13, public numbers): Australia on the Moon 3,319 (best of all), Foot asleep 2,284, true sizes 2,225; knuckles 1,548, Megalodon 1,549. Moon distance slowest (569 after 13 h), Russia on Africa and flipped about 1,300 to 1,400. Subscribers 3 / 2 / 2.
+  Made for Dec 30 (3 each): USA on Mars (another world, like the Moon one), Canada on Africa, USA on Australia; hold in a fart, yawn, funny bone; all the water in one ball, Titanoboa (an animal, like Megalodon), neutron star.
+  Also dropped on maps now: Canada, Mongolia, Sweden, Spain (on Africa); France + Spain + Germany + Italy, Bangladesh, Ireland (on Australia); all continents on Mars.
+  Reusable drawings: iyl13 `eyeS` (eye), `face`; iyl12 `bugs`, `puff`, `tube`; iyl14 `arm`, `hand`; hbr13 `snake`, `coil`, `bus`, `car`, `fish`; hbr14 `town`, `nstar`, `crowd`; hbr12 `wball`, `dryE`, `apple`.
   New helpers to make days faster: `shorts_src/kit/maps.py` + `maps_head.js` (country drops), `shorts_src/kit/plain.py` (any shader video: one INFO table).
 
 ## The private dashboard (white, one page per channel)
