@@ -21,9 +21,9 @@ LINES = [
     dict(text='Turkey? Now that one is bigger than Texas.', shots=[2]),
     dict(text='Italy is nearly as long as California.', shots=[3]),
     dict(text='And Poland is the same size as New Mexico.', shots=[4]),
-    dict(text='So which country fits your state?', shots=[5]),
+    dict(text='So which country should land here next?', shots=[5]),
 ]
-KEYS = ['germany', 'texas', 'room', 'almost', 'two', 'turkey', 'bigger', 'italy', 'nearly', 'long', 'california', 'poland', 'same', 'size', 'new', 'mexico', 'country', 'fits', 'state']
+KEYS = ['germany', 'texas', 'room', 'almost', 'two', 'turkey', 'bigger', 'italy', 'nearly', 'long', 'california', 'poland', 'same', 'size', 'new', 'mexico', 'country', 'next']
 PUNCH = ['landed', 'bigger', 'california', 'mexico']
 SHOT = {1: ("us", (-190, 780), (.40, .44), "germany", (-330, 830), RED, "landed", "GERMANY", "HALF OF TEXAS"),
         2: ("us", (-190, 780), (.38, .42), "turkey", (-150, 800), CYA, "turkey", "TURKEY", "784,000 KM²"),
