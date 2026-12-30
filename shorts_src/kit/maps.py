@@ -71,6 +71,9 @@ def drop(SHOT, M, FINALE, ASK, END=5):
             poly(d, r, f, SIDE + (255,), dy=9)
         for r in vis:
             poly(d, r, f, LAND + (255,), outline=EDGE + (255,), width=2)
+        for tag, r in M["base"][name]:                    # rings tagged "hi" are the country the video is about
+            if tag == "hi":
+                poly(d, r, f, (255, 205, 140, 255), outline=(190, 110, 50, 255), width=4)
         lt = land_t(shot, ctx) - shot.start
         u = min(max((t - lt + 0.42) / 0.42, 0), 1)
         if u <= 0:
@@ -94,6 +97,8 @@ def drop(SHOT, M, FINALE, ASK, END=5):
                 poly(d, r, g, dark + (255,), dy=i)
         for r in R:
             poly(d, r, g, col + (255,), outline=WHITE + (255,), width=5)
+        for c_, r in M.get("decor", {}).get(pc, []):         # extra shapes painted on the piece (craters, cloud bands)
+            poly(d, r, g, tuple(c_) + (255,))
 
     def finale(d, t, shot):
         for i, (pc, col, x, y, s, a) in enumerate(FINALE):
@@ -110,6 +115,8 @@ def drop(SHOT, M, FINALE, ASK, END=5):
                 poly(d, r, f, tuple(int(q * .55) for q in col) + (255,), dy=9)
             for r in M["piece"][pc]:
                 poly(d, r, f, col + (255,), outline=WHITE + (255,), width=4)
+            for c_, r in M.get("decor", {}).get(pc, []):
+                poly(d, r, f, tuple(c_) + (255,))
 
     def hud(k, shot, t, T, ctx):
         if shot.id == END:

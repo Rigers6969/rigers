@@ -11,7 +11,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Blush
 - [x] Get dizzy from spinning
 - [x] Hold in a fart
-- [ ] Hold your pee too long
+- [x] Hold your pee too long
 - [ ] Skip breakfast
 - [ ] Drink coffee
 - [ ] Drink water after thirst
@@ -35,7 +35,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Catch a cold
 - [ ] Get a runny nose
 - [ ] Lose your voice
-- [ ] Swallow food the wrong way
+- [x] Swallow food the wrong way
 - [ ] Swallow gum
 - [ ] Eat ice cream with a sore tooth
 - [ ] Eat something sour
@@ -61,7 +61,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Nap too long
 - [ ] Stare at a phone in the dark
 - [ ] Look at a bright light
-- [ ] Rub your eyes and see shapes
+- [x] Rub your eyes and see shapes
 - [ ] Have an eye twitch
 - [ ] See floaters
 - [ ] Walk into a dark room
@@ -74,7 +74,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Jump into cold water
 - [ ] Sit in a sauna
 - [ ] Stand in the snow barefoot
-- [ ] Get wrinkly fingers
+- [x] Get wrinkly fingers
 - [ ] Get sunburned
 - [ ] Get a mosquito bite
 - [ ] Itch
@@ -115,13 +115,13 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] China landed on Europe
 - [x] Canada landed on Africa
 - [x] The USA landed on Australia
-- [ ] Africa landed on Russia
+- [x] Africa landed on Russia
 - [ ] New Zealand landed on Europe
 - [x] Mexico landed on Europe
 - [ ] Argentina landed on Europe
 - [ ] Turkey landed on the USA
 - [ ] Ukraine landed on the USA
-- [ ] Germany landed on the USA
+- [x] Germany landed on the USA
 - [ ] The UK landed on the USA
 - [ ] Italy landed on the USA
 - [ ] France landed on Texas
@@ -158,7 +158,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Europe landed on Mars
 - [x] The USA landed on Mars
 - [ ] All land on Mars compared with Earth's land
-- [ ] Jupiter's red spot landed on Earth's map
+- [x] Jupiter's red spot landed on Earth's map
 - [ ] Ceres landed on a country
 - [ ] Mars's giant canyon landed on the USA
 - [ ] A Chicxulub-size crater on Europe
@@ -229,13 +229,13 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [x] A neutron star
 - [ ] The International Space Station
 - [ ] A comet
-- [ ] The dinosaur asteroid
+- [x] The dinosaur asteroid
 - [ ] Saturn V rocket
 - [ ] Starship rocket
 - [ ] The Moon next to the USA
 - [ ] Olympus Mons
 - [ ] The Sun from each planet
-- [ ] The Andromeda galaxy in our sky
+- [x] The Andromeda galaxy in our sky
 - [ ] The observable universe
 - [ ] An atom
 - [ ] An atom's empty space
@@ -249,7 +249,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] A snowflake
 - [ ] A computer chip's parts
 - [ ] A human cell
-- [ ] Blue whale
+- [x] Blue whale
 - [ ] Blue whale's heart
 - [ ] Colossal squid's eye
 - [ ] Giant squid
@@ -306,7 +306,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Biggest diamond
 - [x] All the gold ever mined
 - [ ] A billion dollars in cash
-- [ ] A trillion dollars in cash
+- [x] A trillion dollars in cash
 - [ ] A million against a billion seconds
 - [ ] Hiroshima against the Tsar Bomba
 - [ ] Krakatoa's sound

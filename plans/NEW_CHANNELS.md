@@ -37,6 +37,11 @@ Every day, for tomorrow:
   Also dropped on maps now: Canada, Mongolia, Sweden, Spain (on Africa); France + Spain + Germany + Italy, Bangladesh, Ireland (on Australia); all continents on Mars.
   Reusable drawings: iyl13 `eyeS` (eye), `face`; iyl12 `bugs`, `puff`, `tube`; iyl14 `arm`, `hand`; hbr13 `snake`, `coil`, `bus`, `car`, `fish`; hbr14 `town`, `nstar`, `crowd`; hbr12 `wball`, `dryE`, `apple`.
   New helpers to make days faster: `shorts_src/kit/maps.py` + `maps_head.js` (country drops), `shorts_src/kit/plain.py` (any shader video: one INFO table).
+- Dec 30 (9:13, public numbers): Maps 19,742 views, Inside 12,472, Big 8,288; subscribers 3 / 3 / 5. Best: Australia on the Moon 3,402, flipped 2,672, Foot asleep 2,373, true sizes 2,257; China on the USA fastest (137/h), gold cube 104/h. Weakest: Hiccups, Saturn's rings, Mexico on Europe.
+  Made for Dec 31 (4 each): Jupiter's storm on the USA, more flipped countries, Africa on Russia, Germany on Texas (one state each); wrinkly fingers, wrong pipe, hold your pee, rub your eyes; blue whale, dino asteroid, a trillion dollars, Andromeda.
+  Also flipped now: Italy, Sweden, Vietnam, Argentina. Dropped: red spot, Mars canyon, Ceres, Enceladus, Germany, Turkey, Italy, Poland (on the USA); Africa, Antarctica, Egypt, New Zealand (on Russia).
+  Maps kit: base rings tagged "hi" are highlighted; "decor" in map.json paints craters or bands on a piece. Captions split numbers with a comma or a dot: write "31 thousand", not "31,000".
+  Reusable drawings: iyl15 `tip`, `under`, `tyre`; iyl16 `throat`; iyl17 `bladder`, `kid`, `fruit`; iyl18 `ball`, `cells`, `phos`; hbr15 `eleph`, `krill`, `bal`; hbr16 `roid`, `crater`, `ballB`; hbr17 `cubeM`, `bill`, `man2`; hbr18 `gal`, `hill`.
 
 ## The private dashboard (white, one page per channel)
 - Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.
