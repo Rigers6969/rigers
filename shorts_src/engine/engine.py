@@ -288,6 +288,12 @@ def load_spec(folder: Path):
 
 
 def build_plan(spec):
+    global VOICE, RATE, PITCH
+    if hasattr(spec, "VOICE"):
+        VOICE = spec.VOICE
+        RATE = getattr(spec, "RATE", RATE)
+        PITCH = getattr(spec, "PITCH", PITCH)
+        os.environ["SHORTS_VOICE"] = "edge"
     say("1/5  Voice...")
     parts, words, spans = [], [], []
     t = LEAD
