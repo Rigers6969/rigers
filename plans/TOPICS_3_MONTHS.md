@@ -17,14 +17,14 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Drink water after thirst
 - [ ] Eat too fast
 - [ ] Burp
-- [ ] Cry
+- [x] Cry
 - [ ] Laugh too hard
 - [ ] Get a paper cut
 - [ ] Get a bruise
 - [x] Hit your funny bone
 - [ ] Stub your toe
 - [ ] Bite your tongue
-- [ ] Get a cramp at night
+- [x] Get a cramp at night
 - [ ] Get a stitch while running
 - [ ] Run up the stairs
 - [ ] Lift something heavy
@@ -54,7 +54,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Daydream
 - [ ] Fall asleep
 - [ ] Have a nightmare
-- [ ] Jerk awake while falling asleep
+- [x] Jerk awake while falling asleep
 - [ ] Sleepwalk
 - [ ] Snore
 - [ ] Wake up too early
@@ -159,7 +159,8 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [x] The USA landed on Mars
 - [ ] All land on Mars compared with Earth's land
 - [x] Jupiter's red spot landed on Earth's map
-- [ ] Ceres landed on a country
+- [x] Ceres landed on a country (done inside Pluto on Russia)
+- [x] Pluto landed on Russia, worlds peeled flat
 - [ ] Mars's giant canyon landed on the USA
 - [ ] A Chicxulub-size crater on Europe
 - [ ] All the ice melted: Europe
@@ -169,7 +170,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The sea dropped 120 m: Europe
 - [ ] The sea dropped 120 m: Asia
 - [ ] The oceans drained
-- [ ] Land and sea swapped
+- [x] Land and sea swapped
 - [ ] Earth spun backwards: new deserts
 - [ ] Pangaea with today's countries
 - [ ] The world in 250 million years
@@ -179,7 +180,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Greenland at real size on the equator
 - [ ] Russia moved to the equator
 - [ ] Everyone lived in one city
-- [ ] Everyone lived in Texas
+- [x] Everyone lived in Texas
 - [ ] Half the world lives in this circle
 - [ ] Half of Canada lives below this line
 - [ ] Half of Australia lives in these cities
@@ -225,7 +226,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Mars
 - [ ] The Milky Way
 - [ ] The nearest star's distance
-- [ ] The biggest star
+- [x] The biggest star
 - [x] A neutron star
 - [ ] The International Space Station
 - [ ] A comet
@@ -312,13 +313,13 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Krakatoa's sound
 - [ ] Biggest volcano eruption
 - [ ] Yellowstone's magma
-- [ ] Biggest wave ever
+- [x] Biggest wave ever
 - [ ] Biggest hurricane
 - [ ] Lightning bolt
 - [ ] Biggest hailstone
 - [ ] Grand Canyon
 - [ ] Niagara against Angel Falls
-- [ ] The deepest hole
+- [x] The deepest hole
 - [ ] The biggest cave
 - [ ] The Dead Sea's depth
 - [x] All water on Earth in one ball

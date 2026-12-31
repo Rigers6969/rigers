@@ -47,7 +47,7 @@ def size(name):
     return 84 if len(name) > 12 else 92 if len(name) > 11 else 112 if len(name) > 9 else 132
 
 
-def drop(SHOT, M, FINALE, ASK, END=5):
+def drop(SHOT, M, FINALE, ASK, END=5, LABEL="DROPPED AT REAL SIZE"):
     def params(k, shot, ctx):
         return [], []
 
@@ -124,7 +124,7 @@ def drop(SHOT, M, FINALE, ASK, END=5):
         if shot.id not in SHOT or T < land_t(shot, ctx) - .1:
             return None
         _, _, _, _, _, col, _, name, size = SHOT[shot.id]
-        return dict(label="DROPPED AT REAL SIZE", value=name, color=YEL, vcolor=WHITE, sub=size, size=92 if len(name) > 11 else 112 if len(name) > 9 else 132)
+        return dict(label=LABEL, value=name, color=YEL, vcolor=WHITE, sub=size, size=92 if len(name) > 11 else 112 if len(name) > 9 else 132)
 
     def fx(ctx):
         L = [land_t(s, ctx) for s in ctx.shots if s.id in SHOT]

@@ -42,6 +42,10 @@ Every day, for tomorrow:
   Also flipped now: Italy, Sweden, Vietnam, Argentina. Dropped: red spot, Mars canyon, Ceres, Enceladus, Germany, Turkey, Italy, Poland (on the USA); Africa, Antarctica, Egypt, New Zealand (on Russia).
   Maps kit: base rings tagged "hi" are highlighted; "decor" in map.json paints craters or bands on a piece. Captions split numbers with a comma or a dot: write "31 thousand", not "31,000".
   Reusable drawings: iyl15 `tip`, `under`, `tyre`; iyl16 `throat`; iyl17 `bladder`, `kid`, `fruit`; iyl18 `ball`, `cells`, `phos`; hbr15 `eleph`, `krill`, `bal`; hbr16 `roid`, `crater`, `ballB`; hbr17 `cubeM`, `bill`, `man2`; hbr18 `gal`, `hill`.
+- Dec 31 (9:13, public numbers): Maps 25,674 views, Big 18,423, Inside 13,084 (YouTube counts late); subscribers 3 / 6 / 4. Best: Australia on the Moon 3,498, Yawn 2,935 in 19 h (fastest ever on Inside), flipped 2,807, dig through Earth 2,391, Foot asleep 2,380; dino asteroid 1,198 in 7 h. Weakest: Hiccups, neutron star, USA on Mars, Stomach growl.
+  Made for Jan 1 (3 each): Pluto on Russia (worlds peeled flat), land and sea swapped, everyone in Texas; leg cramp, cry, falling jerk; biggest star, biggest wave, deepest hole.
+  Maps kit: `drop(..., LABEL="...")` changes the small line over the name. Dropped: Pluto, the whole surface of Pluto (Russia), the Moon (Africa + Australia) and Ceres (Argentina); all people in Texas, California, Nebraska, Rhode Island.
+  Reusable drawings: iyl19 `leg`, `fibre`; iyl20 `drain` (eye with tear pipes); iyl21 `nerves`, `bed`, `night`; hbr19 `giant`; hbr20 `bigW`, `esb`, `slope`, `tree`; hbr21 `strata`, `derrick`, `plate2`; mgw20: a map with land and sea swapped. The head drawing needs `OPEN = 0.` set, or it turns white.
 
 ## The private dashboard (white, one page per channel)
 - Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.
