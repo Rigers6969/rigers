@@ -19,7 +19,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Burp
 - [x] Cry
 - [ ] Laugh too hard
-- [ ] Get a paper cut
+- [x] Get a paper cut
 - [ ] Get a bruise
 - [x] Hit your funny bone
 - [ ] Stub your toe
@@ -66,17 +66,17 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] See floaters
 - [ ] Walk into a dark room
 - [ ] Go underwater and your ears hurt
-- [ ] Fly and your ears pop
+- [x] Fly and your ears pop
 - [ ] Hear a loud concert
 - [ ] Get ringing ears
 - [ ] Ride a roller coaster
 - [ ] Get car sick
-- [ ] Jump into cold water
+- [x] Jump into cold water
 - [ ] Sit in a sauna
 - [ ] Stand in the snow barefoot
 - [x] Get wrinkly fingers
 - [ ] Get sunburned
-- [ ] Get a mosquito bite
+- [x] Get a mosquito bite
 - [ ] Itch
 - [ ] Get tickled
 - [ ] Get a blister
@@ -174,7 +174,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Earth spun backwards: new deserts
 - [ ] Pangaea with today's countries
 - [ ] The world in 250 million years
-- [ ] Africa splitting in two
+- [x] Africa splitting in two
 - [ ] Antarctica without ice
 - [ ] Greenland without ice
 - [ ] Greenland at real size on the equator
@@ -202,6 +202,8 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The farthest point from the sea
 - [ ] The loneliest place in the ocean
 - [x] Dig through Earth: where you come out
+- [x] Dig through Earth, part 2: from Africa
+- [x] Mars, Mercury, Europa and Mimas landed on the USA
 - [x] Cities on the same latitude: Rome and New York
 - [ ] London is farther north than you think
 - [ ] Africa is in all four hemispheres
@@ -215,7 +217,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The country with 11 time zones, and one with 12
 - [ ] China has one time zone
 - [ ] Mercator against the real map
-- [ ] The world with south on top
+- [x] The world with south on top
 - [ ] The world centred on the Pacific
 - [ ] Countries as puzzle pieces
 
@@ -252,9 +254,9 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] A human cell
 - [x] Blue whale
 - [ ] Blue whale's heart
-- [ ] Colossal squid's eye
+- [x] Colossal squid's eye
 - [ ] Giant squid
-- [ ] T. rex
+- [x] T. rex
 - [ ] Argentinosaurus
 - [x] Titanoboa
 - [ ] Spinosaurus
@@ -274,13 +276,13 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Biggest snake alive
 - [ ] Goliath birdeater
 - [ ] Giant isopod
-- [ ] Lion's mane jellyfish
+- [x] Lion's mane jellyfish
 - [ ] Biggest tree
 - [ ] Tallest tree
 - [ ] Biggest flower
 - [ ] The largest living thing: a fungus
 - [ ] Baobab
-- [ ] Titanic
+- [x] Titanic
 - [ ] Biggest cruise ship
 - [ ] Biggest container ship
 - [ ] Aircraft carrier

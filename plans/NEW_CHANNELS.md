@@ -46,6 +46,11 @@ Every day, for tomorrow:
   Made for Jan 1 (3 each): Pluto on Russia (worlds peeled flat), land and sea swapped, everyone in Texas; leg cramp, cry, falling jerk; biggest star, biggest wave, deepest hole.
   Maps kit: `drop(..., LABEL="...")` changes the small line over the name. Dropped: Pluto, the whole surface of Pluto (Russia), the Moon (Africa + Australia) and Ceres (Argentina); all people in Texas, California, Nebraska, Rhode Island.
   Reusable drawings: iyl19 `leg`, `fibre`; iyl20 `drain` (eye with tear pipes); iyl21 `nerves`, `bed`, `night`; hbr19 `giant`; hbr20 `bigW`, `esb`, `slope`, `tree`; hbr21 `strata`, `derrick`, `plate2`; mgw20: a map with land and sea swapped. The head drawing needs `OPEN = 0.` set, or it turns white.
+- Jan 1 (9:13, public numbers): Maps 30,908 views, Big 23,868, Inside 23,457; subscribers 5 / 7 / 4. Best: Australia on the Moon 3,518, Yawn 2,937, flipped 2,834, dig through Earth 2,401, Foot asleep 2,380; from Dec 31: blue whale 1,622, Italy flipped 1,529, Jupiter's storm 1,447, dino asteroid 1,355. Weakest: Andromeda 454, Wrinkly fingers 4 (stuck).
+  Lesson: animals and concrete things win on Big (far space loses); everyday feelings win on Inside; other worlds, flips, digging and USA drops win on Maps.
+  Made for Jan 2 (4 each): dig from Africa, Mars on the USA, the world upside down, Africa splitting; mosquito bite, paper cut, ears pop, cold water; jellyfish, squid eye, T. rex, Titanic.
+  Dug so far: Spain, China, USA, Greenland, Botswana, Peru, Borneo, Australia. Dropped: Mars, Mercury, Europa, Mimas (on the USA).
+  Reusable drawings: iyl22 `msq`, `skinCut`, `rbc`; iyl23 `paper`; iyl24 `earCut`, `skyP`; iyl25 `sea`, `above`, `floe`, `swim`; hbr22 `jelly`, `tower`; hbr23 `eyeQ`, `sball`, `squid`, `sperm`; hbr24 `rex`, `jung`, `tooth`, `stego`; hbr25 `tita`, `icon`, `prop`, `oce`; mgw24 and mgw25: map labels with `pin`.
 
 ## The private dashboard (white, one page per channel)
 - Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.
