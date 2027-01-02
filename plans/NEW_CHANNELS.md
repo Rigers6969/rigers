@@ -51,6 +51,11 @@ Every day, for tomorrow:
   Made for Jan 2 (4 each): dig from Africa, Mars on the USA, the world upside down, Africa splitting; mosquito bite, paper cut, ears pop, cold water; jellyfish, squid eye, T. rex, Titanic.
   Dug so far: Spain, China, USA, Greenland, Botswana, Peru, Borneo, Australia. Dropped: Mars, Mercury, Europa, Mimas (on the USA).
   Reusable drawings: iyl22 `msq`, `skinCut`, `rbc`; iyl23 `paper`; iyl24 `earCut`, `skyP`; iyl25 `sea`, `above`, `floe`, `swim`; hbr22 `jelly`, `tower`; hbr23 `eyeQ`, `sball`, `squid`, `sperm`; hbr24 `rex`, `jung`, `tooth`, `stego`; hbr25 `tita`, `icon`, `prop`, `oce`; mgw24 and mgw25: map labels with `pin`.
+- Jan 2 (9:13, public numbers): Maps 37,343 views, Inside 27,138, Big 24,505 (counted late); subscribers 6 / 4 / 8. Best new ones: land and sea swapped 3,821 in 18 h (20 likes, best of all maps), everyone in Texas 2,895 in 15 h (28 likes), deepest hole 2,192. Weakest: Andromeda 481, Pluto on Russia 821, Wrinkly fingers 9 (stuck).
+  Lesson: maps that change the whole world, and maps about people, now beat country drops.
+  Made for Jan 3 (3 each): all oceans drained, half the world in one circle, Russia slides to the equator; burp, butterflies in the stomach, door shock; Quetzalcoatlus, all people in one ball, the Great Pyramid.
+  Slid on the flat map so far: Russia, Greenland, India, Iceland, Canada. People maps used: the circle, Canada, Australia, Egypt, Bangladesh.
+  Reusable drawings: mgw26 `sea_map` (real sea depth PNGs, any water level), mgw28 `slide` + `merc` (move any country on a flat map), mgw27 circle and city dots; iyl26 `gate`, `bub`; iyl27 `bfly`; iyl28 `bolt`, `zap`, `finger`, `door`; hbr26 `qstand`, `qfly`, `jet`, `gir`; hbr27 `pball`, `cityB`; hbr28 `pyW`, `lib`, `pitch`.
 
 ## The private dashboard (white, one page per channel)
 - Page: `private_numbers/page.html`. Built files go in `content/dash/`, which stays out of git: this repo is public and the numbers are private.

@@ -16,7 +16,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Drink coffee
 - [ ] Drink water after thirst
 - [ ] Eat too fast
-- [ ] Burp
+- [x] Burp
 - [x] Cry
 - [ ] Laugh too hard
 - [x] Get a paper cut
@@ -41,7 +41,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Eat something sour
 - [ ] Eat garlic
 - [ ] Smell something disgusting
-- [ ] Get butterflies in your stomach
+- [x] Get butterflies in your stomach
 - [ ] Fall in love
 - [ ] Get scared
 - [ ] Get angry
@@ -93,7 +93,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Eat beetroot
 - [ ] Eat asparagus
 - [ ] Drink milk
-- [ ] Get an electric shock from a door
+- [x] Get an electric shock from a door
 - [ ] Hold your phone all day
 - [ ] Sit for 8 hours
 - [ ] Crack your back
@@ -169,7 +169,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] All the ice melted: South America
 - [ ] The sea dropped 120 m: Europe
 - [ ] The sea dropped 120 m: Asia
-- [ ] The oceans drained
+- [x] The oceans drained
 - [x] Land and sea swapped
 - [ ] Earth spun backwards: new deserts
 - [ ] Pangaea with today's countries
@@ -177,14 +177,14 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [x] Africa splitting in two
 - [ ] Antarctica without ice
 - [ ] Greenland without ice
-- [ ] Greenland at real size on the equator
-- [ ] Russia moved to the equator
+- [x] Greenland at real size on the equator
+- [x] Russia moved to the equator
 - [ ] Everyone lived in one city
 - [x] Everyone lived in Texas
-- [ ] Half the world lives in this circle
-- [ ] Half of Canada lives below this line
-- [ ] Half of Australia lives in these cities
-- [ ] Most of Egypt lives in this strip
+- [x] Half the world lives in this circle
+- [x] Half of Canada lives below this line
+- [x] Half of Australia lives in these cities
+- [x] Most of Egypt lives in this strip
 - [ ] Countries sized by people
 - [ ] Countries sized by money
 - [ ] Countries sized by coffee
@@ -260,7 +260,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Argentinosaurus
 - [x] Titanoboa
 - [ ] Spinosaurus
-- [ ] Quetzalcoatlus
+- [x] Quetzalcoatlus
 - [ ] Woolly mammoth
 - [ ] Giant sloth
 - [ ] Dunkleosteus
@@ -295,7 +295,7 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] Wind turbine
 - [x] Burj Khalifa
 - [ ] Eiffel Tower
-- [ ] Great Pyramid
+- [x] Great Pyramid
 - [ ] Statue of Liberty
 - [ ] Biggest statue
 - [ ] Golden Gate Bridge
@@ -325,6 +325,6 @@ drop styles that flop twice, and refill a list when under 20 are left. Never rep
 - [ ] The biggest cave
 - [ ] The Dead Sea's depth
 - [x] All water on Earth in one ball
-- [ ] All people in one ball
+- [x] All people in one ball
 - [ ] The internet's cables
 - [ ] Challenger Deep against buildings
